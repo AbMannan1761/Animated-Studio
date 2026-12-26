@@ -31,6 +31,69 @@ window.renderDMSlide = function (slide, idx, total, classMeta) {
     </div>
   `;
 
+  if (layout === 'thumbnail') {
+    const bnDigits = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const classNumBn = bnDigits(String(classMeta.num).padStart(2, '0'));
+    const agendaHtml = (slide.agenda || []).map((topic, i) => `
+      <div class="seq-box" style="animation-delay:${0.18 + i * 0.18}s; display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border-color); border-left:3px solid ${accent}; border-radius:10px; padding:8px 12px;">
+        <span style="width:24px; height:24px; border-radius:50%; background:rgba(0,240,255,0.16); color:${accent}; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${bnDigits(i + 1)}</span>
+        <span style="color:var(--text-main); font-size:13.5px; font-weight:700; line-height:1.3;">${topic}</span>
+      </div>
+    `).join('');
+
+    return `
+      <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; padding:10px 14px; position:relative;">
+        <!-- Top Thumbnail Ribbon -->
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="padding:6px 16px; border-radius:8px; background:linear-gradient(135deg, #00F0FF, #38bdf8); color:#060810; font-size:14px; font-weight:900; letter-spacing:0.4px; box-shadow:0 4px 16px rgba(0,240,255,0.35);">
+              🎬 ক্লাস ${classNumBn} • ${slide.ordinalBn || ''} ক্লাস
+            </span>
+            <span style="padding:5px 12px; border-radius:20px; background:rgba(192,132,252,0.14); border:1px solid #c084fc; color:#c084fc; font-size:12.5px; font-weight:700;">
+              ${classMeta.module}
+            </span>
+          </div>
+          <span style="padding:4px 12px; border-radius:20px; background:rgba(16,185,129,0.15); border:1px solid #10b981; color:#10b981; font-size:12px; font-weight:800;">
+            ABM Academy • SDM 2510
+          </span>
+        </div>
+
+        <!-- Main Thumbnail Split -->
+        <div style="display:flex; align-items:center; gap:24px; flex:1;">
+          <!-- Left: Big Poster Headline -->
+          <div style="flex:1.1; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:inline-flex; align-items:center; gap:10px;">
+              <span class="bob" style="font-size:46px; line-height:1;">${slide.heroEmoji || '🚀'}</span>
+              <span style="font-size:13px; font-weight:800; color:#f59e0b; text-transform:uppercase; letter-spacing:1px;">Digital Marketing Masterclass</span>
+            </div>
+            <h1 style="font-size:33px; font-weight:800; line-height:1.22; color:#FFF; margin:0; text-shadow:0 2px 18px rgba(0,240,255,0.18);">
+              ${slide.heading}
+            </h1>
+            <p style="font-size:14.5px; color:var(--text-secondary); line-height:1.5; margin:0;">
+              ${slide.subtitle || ''}
+            </p>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+              <span style="padding:7px 16px; border-radius:10px; background:linear-gradient(135deg, rgba(16,185,129,0.22), rgba(0,240,255,0.18)); border:1.5px solid #10b981; color:#10b981; font-size:13.5px; font-weight:800;">
+                ▶ চলুন ধাপে ধাপে শিখি (${bnDigits(total)}টি স্লাইড)
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: What We Will Learn Today Box -->
+          <div style="flex:1; background:rgba(14,19,34,0.65); border:1.5px solid var(--border-color); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:14.5px; font-weight:800; color:#f59e0b; display:flex; align-items:center; gap:8px; padding-bottom:6px; border-bottom:1px solid var(--border-color);">
+              <span>📋</span>
+              <span>আজকের ক্লাসে আমরা কী কী শিখবো:</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              ${agendaHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   if (layout === 'hero') {
     const highlights = (slide.points || []).map((pt, i) => `
       <div class="seq-box" style="animation-delay:${0.2 + i * 0.28}s; display:flex; align-items:flex-start; gap:10px; background:var(--bg-card); border:1px solid var(--border-color); border-left:3px solid ${accent}; border-radius:10px; padding:10px 14px;">
@@ -229,4 +292,47 @@ window.renderDMSlide = function (slide, idx, total, classMeta) {
       ` : ''}
     </div>
   `;
+};
+
+// Helper: Bengali ordinal label for Class 1..35
+window.getBnOrdinal = function (num) {
+  const map = {
+    1: '১ম', 2: '২য়', 3: '৩য়', 4: '৪র্থ', 5: '৫ম',
+    6: '৬ষ্ঠ', 7: '৭ম', 8: '৮ম', 9: '৯ম', 10: '১০ম'
+  };
+  if (map[num]) return map[num];
+  const bn = String(num).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  return bn + 'তম';
+};
+
+// Automatically builds full scenes array with a YouTube-style Intro Thumbnail Slide as Slide 01
+window.buildDMClassScenes = function (cls) {
+  const cleanTitle = (cls.title || '').replace(/^Class\s*\d+:\s*/i, '').trim();
+  const ordinalBn = window.getBnOrdinal(cls.num);
+  const firstHero = (cls.slides && cls.slides[0]) || {};
+  const agenda = (cls.slides || []).map(s => s.title || s.heading || '');
+  const bnDigits = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+  const agendaSpoken = agenda.map((t, i) => `${bnDigits(i + 1)}) ${t}`).join('। ');
+
+  const introSlide = {
+    layout: 'thumbnail',
+    title: `ক্লাস ${bnDigits(String(cls.num).padStart(2, '0'))} পরিচিতি ও থাম্বনেইল`,
+    ordinalBn: ordinalBn,
+    heading: cleanTitle,
+    subtitle: firstHero.subtitle || `${cls.module} — ধাপে ধাপে সহজ বাংলায় সম্পূর্ণ প্র্যাকটিক্যাল আলোচনা।`,
+    heroEmoji: firstHero.heroEmoji || '🎯',
+    accent: '#00F0FF',
+    agenda: agenda,
+    script: `আসসালামু আলাইকুম বন্ধুরা! স্বাগতম আমাদের ডিজিটাল মার্কেটিং মাস্টারক্লাসের ${ordinalBn} ক্লাসে। আজকের ক্লাসের মূল বিষয় হলো— "${cleanTitle}"। আজকের এই ক্লাসে আমরা ধাপে ধাপে যে বিষয়গুলো শিখবো তা হলো: ${agendaSpoken}। প্রতিটি বিষয় আমরা সহজ বাংলায় এবং বাস্তব উদাহরণ দিয়ে বুঝবো, যাতে আপনি নিজে শিখে অন্যদেরও শেখাতে পারেন। তাহলে আর দেরি না করে চলুন শুরু করা যাক!`
+  };
+
+  const allSlides = [introSlide, ...(cls.slides || [])];
+  const total = allSlides.length;
+
+  return allSlides.map((sl, idx) => ({
+    title: sl.title,
+    script: sl.script,
+    renderVisual: () => window.renderDMSlide(sl, idx, total, cls)
+  }));
 };

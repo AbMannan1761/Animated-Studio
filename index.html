@@ -2262,6 +2262,10 @@
       background: #f8fafc !important;
       border-color: #cbd5e1 !important;
     }
+    body.light-theme .scene-viewport [style*="rgba(14,19,34,0.65)"] {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+    }
   </style>
 </head>
 
@@ -5113,16 +5117,18 @@
       const classes = window.DM_COURSE_CLASSES || [];
       const cls = classes.find(c => c.id === classId);
       if (!cls) return;
-      const total = cls.slides.length;
+      const scenes = typeof window.buildDMClassScenes === 'function'
+        ? window.buildDMClassScenes(cls)
+        : cls.slides.map((sl, idx) => ({
+            title: sl.title,
+            script: sl.script,
+            renderVisual: () => window.renderDMSlide(sl, idx, cls.slides.length, cls)
+          }));
       const builtProject = {
         id: cls.id,
         title: cls.title,
         category: cls.module,
-        scenes: cls.slides.map((sl, idx) => ({
-          title: sl.title,
-          script: sl.script,
-          renderVisual: () => window.renderDMSlide(sl, idx, total, cls)
-        }))
+        scenes: scenes
       };
       currentProject = builtProject;
       currentSceneIndex = 0;
@@ -5162,7 +5168,7 @@
               <div>
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
                   <span style="padding:3px 10px; border-radius:12px; background:rgba(0,240,255,0.14); color:var(--accent); font-size:0.75rem; font-weight:800; font-family:'Fira Code', monospace;">CLASS ${numStr}</span>
-                  <span style="font-size:0.75rem; color:#10b981; font-weight:700;">🎞️ ${c.slides.length}টি স্লাইড</span>
+                  <span style="font-size:0.75rem; color:#10b981; font-weight:700;">🎞️ ${c.slides.length + 1}টি স্লাইড</span>
                 </div>
                 <div class="dm-title" style="font-size:0.95rem; font-weight:700; color:#FFF; line-height:1.35;">${c.title.replace(/^Class \d+:\s*/i, '')}</div>
               </div>
@@ -5185,7 +5191,7 @@
       const container = document.getElementById('projectListContainer');
       container.innerHTML = '';
       const dmClasses = window.DM_COURSE_CLASSES || [];
-      const totalSlides = dmClasses.reduce((sum, c) => sum + (c.slides ? c.slides.length : 0), 0);
+      const totalSlides = dmClasses.reduce((sum, c) => sum + (c.slides ? c.slides.length + 1 : 0), 0);
 
       if (dmFolderOpen && dmClasses.length > 0) {
         document.getElementById('libraryCount').innerText = `${dmClasses.length}টি ক্লাস • ${totalSlides}টি স্লাইড`;

@@ -1378,492 +1378,346 @@
     }
 
     /* ===== LIVE SLOW-MOTION MORPHING: DPDC-14 (Stages 0..4) ===== */
-    #dpdcSvg.stage-0 .wire-d0 { opacity: 1; }
-    #dpdcSvg.stage-1 .wire-d1 { opacity: 1; }
-    #dpdcSvg.stage-2 .wire-d2 { opacity: 1; }
-    #dpdcSvg.stage-3 .wire-d3 { opacity: 1; }
-    #dpdcSvg.stage-4 .wire-d4 { opacity: 1; }
+    #dpdcSvg.stage-0 .wire-d0 {
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-1 .wire-d1 {
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-2 .wire-d2 {
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-3 .wire-d3 {
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-4 .wire-d4 {
+      opacity: 1;
+    }
 
     /* 5Ω series */
-    #dpdcSvg.stage-0 .d-5 { transform: translate(118px, 115px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-0 .d-5 {
+      transform: translate(118px, 115px) rotate(0deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-1 .d-5,
     #dpdcSvg.stage-2 .d-5,
     #dpdcSvg.stage-3 .d-5,
-    #dpdcSvg.stage-4 .d-5 { transform: translate(118px, 80px) rotate(0deg); opacity: 1; }
-    #dpdcSvg .d-5 .morph-label { transform: translate(0px, -15px); }
+    #dpdcSvg.stage-4 .d-5 {
+      transform: translate(118px, 80px) rotate(0deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg .d-5 .morph-label {
+      transform: translate(0px, -15px);
+    }
 
     /* 15Ω vertical */
-    #dpdcSvg.stage-0 .d-15 { transform: translate(185px, 200px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-0 .d-15 {
+      transform: translate(185px, 200px) rotate(90deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-1 .d-15,
     #dpdcSvg.stage-2 .d-15,
-    #dpdcSvg.stage-3 .d-15 { transform: translate(185px, 175px) rotate(90deg); opacity: 1; }
-    #dpdcSvg.stage-4 .d-15 { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-15 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+    #dpdcSvg.stage-3 .d-15 {
+      transform: translate(185px, 175px) rotate(90deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-4 .d-15 {
+      transform: translate(270px, 175px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-15 .morph-label {
+      transform: rotate(-90deg) translate(-28px, 5px);
+    }
 
     /* 60Ω: Arching across TOP in Stage 0 -> Swings 90° down beside 15Ω in Stage 1 -> Merges in Stage 4! */
-    #dpdcSvg.stage-0 .d-60 { transform: translate(336px, 42px) rotate(0deg); opacity: 1; }
-    #dpdcSvg.stage-0 .d-60 .morph-label { transform: rotate(0deg) translate(0px, -15px); }
+    #dpdcSvg.stage-0 .d-60 {
+      transform: translate(336px, 42px) rotate(0deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-0 .d-60 .morph-label {
+      transform: rotate(0deg) translate(0px, -15px);
+    }
+
     #dpdcSvg.stage-1 .d-60,
     #dpdcSvg.stage-2 .d-60,
-    #dpdcSvg.stage-3 .d-60 { transform: translate(265px, 175px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-3 .d-60 {
+      transform: translate(265px, 175px) rotate(90deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-1 .d-60 .morph-label,
     #dpdcSvg.stage-2 .d-60 .morph-label,
-    #dpdcSvg.stage-3 .d-60 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
-    #dpdcSvg.stage-4 .d-60 { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg.stage-3 .d-60 .morph-label {
+      transform: rotate(-90deg) translate(28px, 5px);
+    }
+
+    #dpdcSvg.stage-4 .d-60 {
+      transform: translate(270px, 175px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
 
     /* 6Ω & 12Ω parallel pair -> Merge into 4Ω in Stage 2 */
-    #dpdcSvg.stage-0 .d-6 { transform: translate(298px, 90px) rotate(0deg); opacity: 1; }
-    #dpdcSvg.stage-1 .d-6 { transform: translate(352px, 54px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-0 .d-6 {
+      transform: translate(298px, 90px) rotate(0deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-1 .d-6 {
+      transform: translate(352px, 54px) rotate(0deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-2 .d-6,
     #dpdcSvg.stage-3 .d-6,
-    #dpdcSvg.stage-4 .d-6 { transform: translate(365px, 80px) rotate(0deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-6 .morph-label { transform: translate(0px, -14px); }
+    #dpdcSvg.stage-4 .d-6 {
+      transform: translate(365px, 80px) rotate(0deg) scale(0.3);
+      opacity: 0;
+    }
 
-    #dpdcSvg.stage-0 .d-12 { transform: translate(298px, 140px) rotate(0deg); opacity: 1; }
-    #dpdcSvg.stage-1 .d-12 { transform: translate(352px, 106px) rotate(0deg); opacity: 1; }
+    #dpdcSvg .d-6 .morph-label {
+      transform: translate(0px, -14px);
+    }
+
+    #dpdcSvg.stage-0 .d-12 {
+      transform: translate(298px, 140px) rotate(0deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-1 .d-12 {
+      transform: translate(352px, 106px) rotate(0deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-2 .d-12,
     #dpdcSvg.stage-3 .d-12,
-    #dpdcSvg.stage-4 .d-12 { transform: translate(365px, 80px) rotate(0deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-12 .morph-label { transform: translate(0px, 22px); }
+    #dpdcSvg.stage-4 .d-12 {
+      transform: translate(365px, 80px) rotate(0deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-12 .morph-label {
+      transform: translate(0px, 22px);
+    }
 
     /* 4Ω (= 6||12): Appears in Stage 2, glides into 20Ω in Stage 3 */
     #dpdcSvg.stage-0 .d-4,
-    #dpdcSvg.stage-1 .d-4 { transform: translate(365px, 80px) rotate(0deg) scale(0.25); opacity: 0; }
-    #dpdcSvg.stage-2 .d-4 { transform: translate(365px, 80px) rotate(0deg) scale(1); opacity: 1; }
+    #dpdcSvg.stage-1 .d-4 {
+      transform: translate(365px, 80px) rotate(0deg) scale(0.25);
+      opacity: 0;
+    }
+
+    #dpdcSvg.stage-2 .d-4 {
+      transform: translate(365px, 80px) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-3 .d-4,
-    #dpdcSvg.stage-4 .d-4 { transform: translate(360px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-4 .morph-label { transform: translate(0px, -15px); }
+    #dpdcSvg.stage-4 .d-4 {
+      transform: translate(360px, 175px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-4 .morph-label {
+      transform: translate(0px, -15px);
+    }
 
     /* 20Ω & 80Ω parallel pair -> Merge into 16Ω in Stage 2 */
-    #dpdcSvg.stage-0 .d-20 { transform: translate(395px, 208px) rotate(90deg); opacity: 1; }
-    #dpdcSvg.stage-1 .d-20 { transform: translate(422px, 176px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-0 .d-20 {
+      transform: translate(395px, 208px) rotate(90deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-1 .d-20 {
+      transform: translate(422px, 176px) rotate(90deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-2 .d-20,
     #dpdcSvg.stage-3 .d-20,
-    #dpdcSvg.stage-4 .d-20 { transform: translate(455px, 176px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-20 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+    #dpdcSvg.stage-4 .d-20 {
+      transform: translate(455px, 176px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
 
-    #dpdcSvg.stage-0 .d-80 { transform: translate(465px, 208px) rotate(90deg); opacity: 1; }
-    #dpdcSvg.stage-1 .d-80 { transform: translate(488px, 176px) rotate(90deg); opacity: 1; }
+    #dpdcSvg .d-20 .morph-label {
+      transform: rotate(-90deg) translate(-28px, 5px);
+    }
+
+    #dpdcSvg.stage-0 .d-80 {
+      transform: translate(465px, 208px) rotate(90deg);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-1 .d-80 {
+      transform: translate(488px, 176px) rotate(90deg);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-2 .d-80,
     #dpdcSvg.stage-3 .d-80,
-    #dpdcSvg.stage-4 .d-80 { transform: translate(455px, 176px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-80 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+    #dpdcSvg.stage-4 .d-80 {
+      transform: translate(455px, 176px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-80 .morph-label {
+      transform: rotate(-90deg) translate(28px, 5px);
+    }
 
     /* 16Ω (= 20||80): Appears in Stage 2, glides left into 20Ω in Stage 3 */
     #dpdcSvg.stage-0 .d-16,
-    #dpdcSvg.stage-1 .d-16 { transform: translate(455px, 176px) rotate(90deg) scale(0.25); opacity: 0; }
-    #dpdcSvg.stage-2 .d-16 { transform: translate(455px, 176px) rotate(90deg) scale(1); opacity: 1; }
+    #dpdcSvg.stage-1 .d-16 {
+      transform: translate(455px, 176px) rotate(90deg) scale(0.25);
+      opacity: 0;
+    }
+
+    #dpdcSvg.stage-2 .d-16 {
+      transform: translate(455px, 176px) rotate(90deg) scale(1);
+      opacity: 1;
+    }
+
     #dpdcSvg.stage-3 .d-16,
-    #dpdcSvg.stage-4 .d-16 { transform: translate(360px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-16 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+    #dpdcSvg.stage-4 .d-16 {
+      transform: translate(360px, 175px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-16 .morph-label {
+      transform: rotate(-90deg) translate(28px, 5px);
+    }
 
     /* 20Ω (= 4 + 16): Appears in Stage 3 beside 15Ω & 60Ω, glides left to merge into 7.5Ω in Stage 4 */
     #dpdcSvg.stage-0 .d-20eq,
     #dpdcSvg.stage-1 .d-20eq,
-    #dpdcSvg.stage-2 .d-20eq { transform: translate(360px, 175px) rotate(90deg) scale(0.25); opacity: 0; }
-    #dpdcSvg.stage-3 .d-20eq { transform: translate(360px, 175px) rotate(90deg) scale(1); opacity: 1; }
-    #dpdcSvg.stage-4 .d-20eq { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
-    #dpdcSvg .d-20eq .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+    #dpdcSvg.stage-2 .d-20eq {
+      transform: translate(360px, 175px) rotate(90deg) scale(0.25);
+      opacity: 0;
+    }
+
+    #dpdcSvg.stage-3 .d-20eq {
+      transform: translate(360px, 175px) rotate(90deg) scale(1);
+      opacity: 1;
+    }
+
+    #dpdcSvg.stage-4 .d-20eq {
+      transform: translate(270px, 175px) rotate(90deg) scale(0.3);
+      opacity: 0;
+    }
+
+    #dpdcSvg .d-20eq .morph-label {
+      transform: rotate(-90deg) translate(28px, 5px);
+    }
 
     /* 7.5Ω (= 15||60||20): Final merged branch in Stage 4! */
     #dpdcSvg.stage-0 .d-75,
     #dpdcSvg.stage-1 .d-75,
     #dpdcSvg.stage-2 .d-75,
-    #dpdcSvg.stage-3 .d-75 { transform: translate(270px, 175px) rotate(90deg) scale(0.25); opacity: 0; }
-    #dpdcSvg.stage-4 .d-75 { transform: translate(270px, 175px) rotate(90deg) scale(1.1); opacity: 1; }
-    #dpdcSvg .d-75 .morph-label { transform: rotate(-90deg) translate(32px, 5px); }
+    #dpdcSvg.stage-3 .d-75 {
+      transform: translate(270px, 175px) rotate(90deg) scale(0.25);
+      opacity: 0;
+    }
 
-    /* ===== LIVE SLOW-MOTION MORPHING: PGCB-15 (Stages 0..3) ===== */
+    #dpdcSvg.stage-4 .d-75 {
+      transform: translate(270px, 175px) rotate(90deg) scale(1.1);
+      opacity: 1;
+    }
+
+    #dpdcSvg .d-75 .morph-label {
+      transform: rotate(-90deg) translate(32px, 5px);
+    }
+
+    /* ===== LIVE SLOW-MOTION MORPHING: PGCB-15 (5 Stages 0..4, True Short-Circuit: 10.667 Ω) ===== */
     #pgcbSvg.stage-0 .wire-p0 { opacity: 1; }
     #pgcbSvg.stage-1 .wire-p1 { opacity: 1; }
     #pgcbSvg.stage-2 .wire-p2 { opacity: 1; }
     #pgcbSvg.stage-3 .wire-p3 { opacity: 1; }
+    #pgcbSvg.stage-4 .wire-p4 { opacity: 1; }
 
-    #pgcbSvg .p-10 { transform: translate(92px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-10,
+    #pgcbSvg.stage-1 .p-10,
+    #pgcbSvg.stage-2 .p-10,
+    #pgcbSvg.stage-3 .p-10 { transform: translate(102px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-4 .p-10 { transform: translate(225px, 154px) rotate(0deg) scale(0.35); opacity: 0; }
     #pgcbSvg .p-10 .morph-label { transform: translate(0px, -15px); }
 
-    #pgcbSvg.stage-0 .p-1a { transform: translate(232px, 60px) rotate(0deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-1a { transform: translate(250px, 60px) rotate(0deg); opacity: 1; }
-    #pgcbSvg.stage-2 .p-1a { transform: translate(275px, 60px) rotate(0deg); opacity: 1; }
-    #pgcbSvg.stage-3 .p-1a { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
-    #pgcbSvg .p-1a .morph-label { transform: translate(0px, -15px); }
+    #pgcbSvg.stage-0 .p-1a,
+    #pgcbSvg.stage-1 .p-1a { transform: translate(235px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-1a .morph-label,
+    #pgcbSvg.stage-1 .p-1a .morph-label { transform: rotate(0deg) translate(0px, -15px); }
+    #pgcbSvg.stage-2 .p-1a { transform: translate(315px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-1a .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+    #pgcbSvg.stage-3 .p-1a,
+    #pgcbSvg.stage-4 .p-1a { transform: translate(240px, 154px) rotate(90deg) scale(0.3); opacity: 0; }
 
     #pgcbSvg.stage-0 .p-1b { transform: translate(385px, 60px) rotate(0deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-1b { transform: translate(420px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-1b,
     #pgcbSvg.stage-2 .p-1b,
-    #pgcbSvg.stage-3 .p-1b { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg.stage-3 .p-1b,
+    #pgcbSvg.stage-4 .p-1b { transform: translate(385px, 60px) rotate(0deg) scale(0.5); opacity: 0; }
     #pgcbSvg .p-1b .morph-label { transform: translate(0px, -15px); }
 
-    #pgcbSvg.stage-0 .p-3 { transform: translate(162px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-3 { transform: translate(145px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-2 .p-3,
-    #pgcbSvg.stage-3 .p-3 { transform: translate(195px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
-    #pgcbSvg .p-3 .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
-
-    /* Diagonal 6Ω untangles from 54deg cross -> Vertical 90deg beside 3Ω -> Merges into 2Ω! */
-    #pgcbSvg.stage-0 .p-6 { transform: translate(218px, 128px) rotate(54deg); opacity: 1; }
-    #pgcbSvg.stage-0 .p-6 .morph-label { transform: rotate(-54deg) translate(20px, -8px); }
-    #pgcbSvg.stage-1 .p-6 { transform: translate(205px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-6 .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
-    #pgcbSvg.stage-2 .p-6,
-    #pgcbSvg.stage-3 .p-6 { transform: translate(195px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
-
-    /* Diagonal 12Ω untangles from -54deg cross -> Vertical 90deg beside 4Ω -> Merges into 2Ω! */
-    #pgcbSvg.stage-0 .p-12 { transform: translate(248px, 185px) rotate(-54deg); opacity: 1; }
-    #pgcbSvg.stage-0 .p-12 .morph-label { transform: rotate(54deg) translate(22px, 14px); }
-    #pgcbSvg.stage-1 .p-12 { transform: translate(310px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-12 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+    /* 12Ω DEAD-CENTER on diagonal (308,60)->(162,248) lower-left midpoint (198.5, 201) at -52.2deg! */
+    #pgcbSvg.stage-0 .p-12 { transform: translate(198.5px, 201px) rotate(-52.2deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-12 .morph-label { transform: rotate(52.2deg) translate(24px, 14px); }
+    #pgcbSvg.stage-1 .p-12,
     #pgcbSvg.stage-2 .p-12,
-    #pgcbSvg.stage-3 .p-12 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg.stage-3 .p-12,
+    #pgcbSvg.stage-4 .p-12 { transform: translate(198.5px, 201px) rotate(-52.2deg) scale(0.5); opacity: 0; }
 
-    #pgcbSvg.stage-0 .p-4 { transform: translate(308px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-4 { transform: translate(375px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-4 { transform: translate(308px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-4,
     #pgcbSvg.stage-2 .p-4,
-    #pgcbSvg.stage-3 .p-4 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg.stage-3 .p-4,
+    #pgcbSvg.stage-4 .p-4 { transform: translate(308px, 154px) rotate(90deg) scale(0.5); opacity: 0; }
     #pgcbSvg .p-4 .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
 
-    #pgcbSvg.stage-0 .p-5 { transform: translate(462px, 155px) rotate(90deg); opacity: 1; }
-    #pgcbSvg.stage-1 .p-5 { transform: translate(462px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-5 { transform: translate(462px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-5,
     #pgcbSvg.stage-2 .p-5,
-    #pgcbSvg.stage-3 .p-5 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg.stage-3 .p-5,
+    #pgcbSvg.stage-4 .p-5 { transform: translate(462px, 154px) rotate(90deg) scale(0.5); opacity: 0; }
     #pgcbSvg .p-5 .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
 
-    /* Merged 2Ω (A-G) & 2Ω (B-G) in Stage 2 -> Merge into 1.2Ω in Stage 3! */
-    #pgcbSvg.stage-0 .p-2l,
-    #pgcbSvg.stage-1 .p-2l { transform: translate(195px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
-    #pgcbSvg.stage-2 .p-2l { transform: translate(195px, 155px) rotate(90deg) scale(1); opacity: 1; }
-    #pgcbSvg.stage-3 .p-2l { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
-    #pgcbSvg .p-2l .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
+    #pgcbSvg.stage-0 .p-3,
+    #pgcbSvg.stage-1 .p-3 { transform: translate(162px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-3 { transform: translate(165px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-3 .p-3,
+    #pgcbSvg.stage-4 .p-3 { transform: translate(240px, 154px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-3 .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
 
-    #pgcbSvg.stage-0 .p-2r,
-    #pgcbSvg.stage-1 .p-2r { transform: translate(345px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
-    #pgcbSvg.stage-2 .p-2r { transform: translate(345px, 155px) rotate(90deg) scale(1); opacity: 1; }
-    #pgcbSvg.stage-3 .p-2r { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
-    #pgcbSvg .p-2r .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+    /* 6Ω DEAD-CENTER on diagonal (162,60)->(308,248) upper-left midpoint (198.5, 107) at +52.2deg! */
+    #pgcbSvg.stage-0 .p-6,
+    #pgcbSvg.stage-1 .p-6 { transform: translate(198.5px, 107px) rotate(52.2deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-6 .morph-label,
+    #pgcbSvg.stage-1 .p-6 .morph-label { transform: rotate(-52.2deg) translate(22px, -8px); }
+    #pgcbSvg.stage-2 .p-6 { transform: translate(240px, 154px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-6 .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+    #pgcbSvg.stage-3 .p-6,
+    #pgcbSvg.stage-4 .p-6 { transform: translate(240px, 154px) rotate(90deg) scale(0.3); opacity: 0; }
 
-    #pgcbSvg.stage-0 .p-12f,
-    #pgcbSvg.stage-1 .p-12f,
-    #pgcbSvg.stage-2 .p-12f { transform: translate(265px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
-    #pgcbSvg.stage-3 .p-12f { transform: translate(265px, 155px) rotate(90deg) scale(1.1); opacity: 1; }
-    #pgcbSvg .p-12f .morph-label { transform: rotate(-90deg) translate(32px, 5px); }
+    #pgcbSvg.stage-0 .p-067,
+    #pgcbSvg.stage-1 .p-067,
+    #pgcbSvg.stage-2 .p-067 { transform: translate(240px, 154px) rotate(90deg) scale(0.25); opacity: 0; }
+    #pgcbSvg.stage-3 .p-067 { transform: translate(250px, 154px) rotate(90deg) scale(1.05); opacity: 1; }
+    #pgcbSvg.stage-4 .p-067 { transform: translate(225px, 154px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-067 .morph-label { transform: rotate(-90deg) translate(42px, 5px); }
 
-    /* SPEAKER NOTE / TELEPROMPTER BOX - ALWAYS VISIBLE ABOVE TASKBAR */
-    .teleprompter-box {
-      flex-shrink: 0;
-      background: var(--bg-surface);
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      padding: 5px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      min-height: 0;
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 2px;
-    }
-
-    .tele-nav-btn {
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
-      white-space: nowrap;
-      font-family: inherit;
-    }
-
-    .tele-nav-btn:hover:not(:disabled) {
-      background: rgba(0, 240, 255, 0.15);
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .tele-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .tele-text-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      min-width: 0;
-    }
-
-    /* PAGINATION DOTS */
-    .dots-row {
-      flex-shrink: 0;
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 1px 0;
-      padding: 1px 0;
-    }
-
-    .dot-item {
-      width: 8px;
-      height: 8px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .dot-item.active {
-      width: 26px;
-      background: var(--accent-pink);
-      box-shadow: 0 0 10px var(--accent-pink);
-    }
-
-    /* GENERATOR TAB (TEXT TO SCENE MAKER) */
-    .generator-grid {
-      display: grid;
-      grid-template-columns: 480px 1fr;
-      gap: 24px;
-      min-height: 600px;
-    }
-
-    .gen-editor-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .gen-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .input-box {
-      width: 100%;
-      background: #090d18;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #fff;
-      font-size: 0.95rem;
-      font-family: inherit;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .input-box:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
-    }
-
-    .btn-create {
-      padding: 13px 22px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #000;
-      font-weight: 800;
-      font-size: 1rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-
-    .btn-create:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.5);
-    }
-
-    .project-library-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .proj-item {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-color);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .proj-item:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      background: #19233c;
-    }
-
-    .proj-badge {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.8rem;
-    }
-
-    /* ANIMATIONS */
-    @keyframes laserFlow {
-      0% {
-        stroke-dashoffset: 200;
-      }
-
-      100% {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    @keyframes pulseCircle {
-      0% {
-        r: 8px;
-        opacity: 1;
-      }
-
-      100% {
-        r: 35px;
-        opacity: 0;
-      }
-    }
-
-    @keyframes bobMotion {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-8px);
-      }
-    }
-
-    .laser-beam {
-      stroke-dasharray: 20 10;
-      animation: laserFlow 1.8s linear infinite;
-    }
-
-    .laser-fast {
-      stroke-dasharray: 24 12;
-      animation: laserFlow 0.9s linear infinite;
-    }
-
-    .pulse-ring {
-      animation: pulseCircle 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-      transform-origin: center;
-    }
-
-    .bob {
-      animation: bobMotion 3s ease-in-out infinite;
-    }
-
-    /* SEQUENTIAL PRESENTATION STEP-BY-STEP REVEAL */
-    @keyframes presentationReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(22px) scale(0.9);
-        filter: blur(4px);
-      }
-
-      65% {
-        transform: translateY(-3px) scale(1.02);
-        filter: blur(0);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    @keyframes arrowPulse {
-      0% {
-        opacity: 0;
-        transform: scale(0.3) translateX(-8px);
-      }
-
-      60% {
-        transform: scale(1.25) translateX(2px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: scale(1) translateX(0);
-      }
-    }
-
-    .seq-box {
-      opacity: 0;
-      animation: presentationReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .seq-arrow {
-      opacity: 0;
-      animation: arrowPulse 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .step-badge-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid var(--border-color);
-      border-radius: 14px;
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    }
-
-    .step-badge-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.3);
-    }
-
-    body.light-theme .step-badge-card {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    /* Audio Banner */
-    #audioBanner {
-      display: none;
-      padding: 10px 20px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--accent-emerald);
-      border-radius: 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+    #pgcbSvg.stage-0 .p-final,
+    #pgcbSvg.stage-1 .p-final,
+    #pgcbSvg.stage-2 .p-final,
+    #pgcbSvg.stage-3 .p-final { transform: translate(225px, 154px) rotate(90deg) scale(0.25); opacity: 0; }
+    #pgcbSvg.stage-4 .p-final { transform: translate(225px, 154px) rotate(90deg) scale(1.2); opacity: 1; }
+    #pgcbSvg .p-final .morph-label { transform: rotate(-90deg) translate(50px, 5px); }
   </style>
 </head>
 
@@ -2551,75 +2405,95 @@
     // Persistent Live-Morphing SVG for PGCB-15 (Stages 0..3)
     function buildPgcbMorphSvg(stageNum = 0) {
       return `
-        <svg id="pgcbSvg" class="morph-svg stage-${stageNum}" width="520" height="305" viewBox="0 0 520 305" fill="none">
-          <!-- STAGE 0 WIRES: Original Cross-Wired PGCB-15 -->
+        <svg id="pgcbSvg" class="morph-svg stage-${stageNum}" width="530" height="310" viewBox="0 0 530 310" fill="none">
+          <!-- Left Req -> Input Indicator (Always Visible!) -->
+          <g>
+            <text x="42" y="142" fill="#00F0FF" font-size="16" font-weight="900" text-anchor="middle" font-family="'Fira Code', monospace">R<tspan dy="4" font-size="11">eq</tspan></text>
+            <line x1="22" y1="158" x2="62" y2="158" stroke="#00F0FF" stroke-width="2.5"/>
+            <polygon points="62,152 72,158 62,164" fill="#00F0FF"/>
+          </g>
+
+          <!-- STAGE 0 WIRES: Exact Original PGCB-15 Cross-Wire Circuit -->
           <g class="morph-wire-layer wire-p0">
-            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="120" y1="60" x2="204" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="260" y1="60" x2="357" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="413" y1="60" x2="462" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="162" y1="60" x2="162" y2="127" stroke="#FACC15" stroke-width="2.5"/>
-            <line x1="162" y1="183" x2="162" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="308" y1="60" x2="308" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
-            <line x1="308" y1="183" x2="308" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="462" y1="60" x2="462" y2="127" stroke="#A855F7" stroke-width="2.5"/>
-            <line x1="462" y1="183" x2="462" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="162" y1="60" x2="308" y2="248" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="6 5"/>
-            <line x1="308" y1="60" x2="162" y2="248" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 5"/>
-            <line x1="462" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <line x1="36" y1="60" x2="74" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="130" y1="60" x2="207" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="263" y1="60" x2="357" y2="60" stroke="#38BDF8" stroke-width="2.8"/>
+            <line x1="413" y1="60" x2="462" y2="60" stroke="#A855F7" stroke-width="2.8"/>
+            <line x1="162" y1="60" x2="162" y2="126" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="162" y1="182" x2="162" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="308" y1="60" x2="308" y2="126" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="308" y1="182" x2="308" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="462" y1="60" x2="462" y2="126" stroke="#A855F7" stroke-width="2.5"/>
+            <line x1="462" y1="182" x2="462" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <!-- Diagonal 1: (162,60) -> (198.5,107)[6Ω] -> (235,154)[X] -> (308,248)[G] -->
+            <line x1="162" y1="60" x2="181" y2="85" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="216" y1="129" x2="235" y2="154" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="235" y1="154" x2="308" y2="248" stroke="#EF4444" stroke-width="3.2" class="ckt-flow"/>
+            <!-- Diagonal 2: (308,60)[B] -> (235,154)[X] -> (198.5,201)[12Ω] -> (162,248)[G] -->
+            <line x1="308" y1="60" x2="235" y2="154" stroke="#EF4444" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="235" y1="154" x2="216" y2="179" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="181" y1="223" x2="162" y2="248" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="462" y1="248" x2="36" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
             <circle cx="162" cy="60" r="6" fill="#FACC15"/>
-            <text x="162" y="42" fill="#FACC15" font-size="13" font-weight="900" text-anchor="middle">Node A</text>
-            <circle cx="308" cy="60" r="6" fill="#38BDF8"/>
-            <text x="308" y="42" fill="#38BDF8" font-size="13" font-weight="900" text-anchor="middle">Node B</text>
-            <text x="245" y="280" fill="#10B981" font-size="13.5" font-weight="800" text-anchor="middle">━━━ নিচের তারটি কমন গ্রাউন্ড (G) ━━━</text>
+            <text x="162" y="40" fill="#FACC15" font-size="13" font-weight="900" text-anchor="middle">Node A</text>
+            <circle cx="308" cy="60" r="6" fill="#EF4444" class="ckt-node-pulse"/>
+            <text x="308" y="40" fill="#EF4444" font-size="13" font-weight="900" text-anchor="middle">Node B (=G)</text>
+            <circle cx="235" cy="154" r="6" fill="#EF4444" class="ckt-node-pulse"/>
+            <text x="262" y="282" fill="#EF4444" font-size="13" font-weight="800" text-anchor="middle">⚡ লাল তার দিয়ে Node B সরাসরি গ্রাউন্ড (G)-এ শর্ট!</text>
           </g>
 
-          <!-- STAGE 1 WIRES: Cross Wires Untangled Straight into Parallel! -->
+          <!-- STAGE 1 WIRES: Shorted Right Side Eliminated! -->
           <g class="morph-wire-layer wire-p1">
-            <rect x="112" y="102" width="128" height="106" rx="14" fill="rgba(250,204,21,0.1)" stroke="#FACC15" stroke-dasharray="5 4" class="ckt-box-pulse"/>
-            <rect x="278" y="102" width="214" height="106" rx="14" fill="rgba(56,189,248,0.1)" stroke="#38BDF8" stroke-dasharray="5 4" class="ckt-box-pulse"/>
-            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="120" y1="60" x2="222" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="278" y1="60" x2="392" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="448" y1="60" x2="462" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
-            <line x1="145" y1="60" x2="145" y2="127" stroke="#FACC15" stroke-width="2.5"/>
-            <line x1="145" y1="183" x2="145" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="205" y1="60" x2="205" y2="127" stroke="#FACC15" stroke-width="2.5"/>
-            <line x1="205" y1="183" x2="205" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="310" y1="60" x2="310" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
-            <line x1="310" y1="183" x2="310" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="375" y1="60" x2="375" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
-            <line x1="375" y1="183" x2="375" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="462" y1="60" x2="462" y2="127" stroke="#A855F7" stroke-width="2.5"/>
-            <line x1="462" y1="183" x2="462" y2="248" stroke="#10B981" stroke-width="2.5"/>
-            <line x1="462" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-            <text x="175" y="280" fill="#FACC15" font-size="13.5" font-weight="800" text-anchor="middle">3∥6 = 2Ω</text>
-            <text x="385" y="280" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="middle">12∥4∥(1+5) = 2Ω</text>
+            <rect x="285" y="34" width="205" height="225" rx="14" fill="rgba(239,68,68,0.08)" stroke="#EF4444" stroke-dasharray="6 5" class="ckt-box-pulse"/>
+            <text x="388" y="150" fill="#EF4444" font-size="14" font-weight="900" text-anchor="middle">❌ শর্ট সার্কিট!</text>
+            <text x="388" y="172" fill="#FCA5A5" font-size="12" font-weight="700" text-anchor="middle">12Ω, 4Ω, 1Ω, 5Ω বাদ</text>
+            <line x1="36" y1="60" x2="74" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="130" y1="60" x2="207" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="263" y1="60" x2="308" y2="60" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="308" y1="60" x2="235" y2="154" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <line x1="235" y1="154" x2="308" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <line x1="162" y1="60" x2="162" y2="126" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="162" y1="182" x2="162" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="162" y1="60" x2="181" y2="85" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="216" y1="129" x2="235" y2="154" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="308" y1="248" x2="36" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <text x="255" y="282" fill="#10B981" font-size="13.5" font-weight="800" text-anchor="middle">✅ বাকি থাকল শুধু 3Ω, 6Ω এবং 1Ω!</text>
           </g>
 
-          <!-- STAGE 2 WIRES: Merged 2Ω (left) and 1Ω + 2Ω (right) -->
+          <!-- STAGE 2 WIRES: 3Ω || 6Ω || 1Ω Standing Straight in Parallel! -->
           <g class="morph-wire-layer wire-p2">
-            <rect x="155" y="34" width="230" height="190" rx="16" fill="rgba(0,240,255,0.09)" stroke="#00F0FF" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="3" class="ckt-flow"/>
-            <line x1="120" y1="60" x2="247" y2="60" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
-            <line x1="303" y1="60" x2="345" y2="60" stroke="#38BDF8" stroke-width="3" class="ckt-flow"/>
-            <line x1="195" y1="60" x2="195" y2="127" stroke="#FACC15" stroke-width="2.8"/>
-            <line x1="195" y1="183" x2="195" y2="248" stroke="#10B981" stroke-width="2.8"/>
-            <line x1="345" y1="60" x2="345" y2="127" stroke="#38BDF8" stroke-width="2.8"/>
-            <line x1="345" y1="183" x2="345" y2="248" stroke="#10B981" stroke-width="2.8"/>
-            <line x1="345" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-            <text x="270" y="280" fill="#00F0FF" font-size="14.5" font-weight="800" text-anchor="middle">2Ω ∥ (1Ω + 2Ω) = 2Ω ∥ 3Ω = 1.2Ω</text>
+            <rect x="132" y="96" width="222" height="118" rx="16" fill="rgba(0,240,255,0.09)" stroke="#00F0FF" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="36" y1="60" x2="74" y2="60" stroke="#F472B6" stroke-width="3" class="ckt-flow"/>
+            <line x1="130" y1="60" x2="315" y2="60" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
+            <line x1="165" y1="60" x2="165" y2="126" stroke="#FACC15" stroke-width="2.6"/>
+            <line x1="165" y1="182" x2="165" y2="248" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="240" y1="60" x2="240" y2="126" stroke="#FACC15" stroke-width="2.6"/>
+            <line x1="240" y1="182" x2="240" y2="248" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="315" y1="60" x2="315" y2="126" stroke="#00F0FF" stroke-width="2.6"/>
+            <line x1="315" y1="182" x2="315" y2="248" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="315" y1="248" x2="36" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <text x="242" y="282" fill="#00F0FF" font-size="14.5" font-weight="800" text-anchor="middle">3Ω ∥ 6Ω ∥ 1Ω = 2Ω ∥ 1Ω = 0.667 Ω</text>
           </g>
 
-          <!-- STAGE 3 WIRES: Final 10Ω + 1.2Ω = 11.2Ω -->
+          <!-- STAGE 3 WIRES: 10Ω in Series with 0.667Ω -->
           <g class="morph-wire-layer wire-p3">
-            <rect x="52" y="30" width="268" height="205" rx="18" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="3.2" class="ckt-flow"/>
-            <line x1="120" y1="60" x2="265" y2="60" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
-            <line x1="265" y1="60" x2="265" y2="124" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
-            <line x1="265" y1="186" x2="265" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
-            <line x1="265" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
-            <text x="188" y="282" fill="#10B981" font-size="16" font-weight="900" text-anchor="middle">🏆 10Ω + 1.2Ω = 11.2 Ω (Ans.)</text>
+            <rect x="64" y="30" width="246" height="202" rx="18" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="36" y1="60" x2="74" y2="60" stroke="#F472B6" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="130" y1="60" x2="250" y2="60" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="250" y1="60" x2="250" y2="124" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="250" y1="184" x2="250" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="250" y1="248" x2="36" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <text x="195" y="282" fill="#10B981" font-size="15.5" font-weight="900" text-anchor="middle">সিরিজ যোগ: 10Ω + 0.667Ω = 10.667 Ω</text>
+          </g>
+
+          <!-- STAGE 4 WIRES: Final Single Equivalent Resistor R_eq = 10.667 Ω! -->
+          <g class="morph-wire-layer wire-p4">
+            <rect x="130" y="72" width="220" height="164" rx="22" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-width="2.5" class="ckt-box-pulse"/>
+            <line x1="36" y1="60" x2="225" y2="60" stroke="#10B981" stroke-width="3.4" class="ckt-flow"/>
+            <line x1="225" y1="60" x2="225" y2="120" stroke="#10B981" stroke-width="3.4" class="ckt-flow"/>
+            <line x1="225" y1="188" x2="225" y2="248" stroke="#10B981" stroke-width="3.4" class="ckt-flow"/>
+            <line x1="225" y1="248" x2="36" y2="248" stroke="#10B981" stroke-width="3.4" class="ckt-flow"/>
+            <text x="235" y="284" fill="#10B981" font-size="17" font-weight="900" text-anchor="middle">🏆 চূড়ান্ত ফলাফল: R_eq = 10.667 Ω (Ans.)</text>
           </g>
 
           <!-- PERSISTENT MORPHING RESISTORS -->
@@ -2631,9 +2505,8 @@
           ${cktMorphRes('p-12', '12Ω', '#38BDF8')}
           ${cktMorphRes('p-4', '4Ω', '#38BDF8')}
           ${cktMorphRes('p-5', '5Ω', '#A855F7')}
-          ${cktMorphRes('p-2l', '2Ω', '#FACC15')}
-          ${cktMorphRes('p-2r', '2Ω', '#38BDF8')}
-          ${cktMorphRes('p-12f', '1.2Ω', '#10B981')}
+          ${cktMorphRes('p-067', '0.667Ω', '#00F0FF')}
+          ${cktMorphRes('p-final', '10.667Ω', '#10B981')}
         </svg>
       `;
     }
@@ -2745,7 +2618,7 @@
             morphGroup: "nwpgcl15",
             morphStage: 3,
             script: "অসাধারণ! ৪ ও ৬ মিলে হয়ে গেল বামপাশের ১০ ওহম, আর ডানপাশের ২৪, ১২ ও ২ মিলে হয়ে গেল আরেকটি ১০ ওহম! এখন এই দুটি ১০ ওহম একদম পাশাপাশি প্যারালালে আছে—তাই ১০ প্যারালাল ১০ সমান ৫ ওহম!",
-            renderLeftPanel:  () => `
+            renderLeftPanel: () => `
               <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.16); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ৩ • দুই শাখা 10Ω ∥ 10Ω</span>
               <h1 style="font-weight:800; color:#FFF;">দুই শাখাই এখন 10 Ω!</h1>
               <p style="color:var(--text-secondary);">বামের 4Ω+6Ω আর ডানের 2+(24∥12) মিলে এখন একদম সহজ দুটি সমান প্যারালাল রোধে পরিণত হয়েছে।</p>
@@ -2809,7 +2682,7 @@
                 👀 <strong style="color:#FACC15;">পরের ধাপে দেখুন:</strong> উপরের <strong>60Ω</strong> রোধটি কীভাবে ধীরে ধীরে ঘুরে নিচে নেমে ১৫ ওহমের পাশে প্যারালালে দাঁড়ায়!
               </div>
             `,
-            renderVisual: function() {
+            renderVisual: function () {
               return `
                 <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
@@ -2834,7 +2707,7 @@
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
-            renderVisual: function() {
+            renderVisual: function () {
               return `
                 <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
@@ -2856,7 +2729,7 @@
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
-            renderVisual: function() {
+            renderVisual: function () {
               return `
                 <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
@@ -2879,7 +2752,7 @@
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
-            renderVisual: function() {
+            renderVisual: function () {
               return `
                 <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
@@ -2902,7 +2775,7 @@
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
-            renderVisual: function() {
+            renderVisual: function () {
               return `
                 <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
@@ -3014,20 +2887,20 @@
       },
       {
         id: "proj_eee_p1_v3_pgcb15",
-        title: "⚡ Part-1 • Video 03 — PGCB-15: ক্রস-ওয়্যার সার্কিট সমাধান (R_eq = 11.2 Ω)",
+        title: "⚡ Part-1 • Video 03 — PGCB-15: শর্ট-সার্কিট ট্রিক সমাধান (R_eq = 10.667 Ω)",
         category: "Part-1 • Electrical Circuit",
         scenes: [
           {
-            title: "প্রবলেম ৩ (PGCB-15): মূল ক্রস-ওয়্যার সার্কিট পরিচিতি",
+            title: "ধাপ ১ • মূল প্রশ্ন ও শর্ট-সার্কিট ট্রিক (PGCB-15)",
             morphGroup: "pgcb15",
             morphStage: 0,
-            script: "এবার আমাদের শেষ প্রবলেম—PGCB-15 এর বিখ্যাত ক্রস-ওয়্যার সার্কিট! মূল প্রশ্নপত্রে ৬ ওহম আর ১২ ওহম মাঝখানে ক্রস আকারে দেওয়া থাকে। অনেকেই ভয় পেয়ে ডেল্টা-ওয়াই করতে যান, কিন্তু পরের ধাপে দেখুন ক্রস তার দুটি কীভাবে নিজে নিজে খুলে সোজা প্যারালাল হয়ে যায়!",
+            script: "আসসালামু আলাইকুম! আজ আমরা PGCB-15 জব পরীক্ষায় আসা সবচেয়ে বুদ্ধিদীপ্ত একটি সার্কিট সমাধান করব। প্রথম দেখায় মাঝখানে ৬ ওহম আর ১২ ওহম ক্রস দেখে কঠিন মনে হতে পারে—কিন্তু একটু খেয়াল করুন! মাঝখানের ক্রস বিন্দু দিয়ে Node B সরাসরি নিচের গ্রাউন্ড (G)-এর সাথে শর্ট-সার্কিট হয়ে আছে!",
             renderLeftPanel: () => `
-              <span style="padding:5px 14px; border-radius:14px; background:rgba(168,85,247,0.18); color:#C084FC; font-size:13px; font-weight:800; align-self:flex-start;">📋 প্রবলেম ৩ • PGCB-15 (মূল প্রশ্ন)</span>
-              <h1 style="font-weight:800; color:#FFF;">ক্রস-ওয়্যার দেখে ভয় পাবেন না!</h1>
-              <p style="color:var(--text-secondary);">কোনো ডেল্টা-ওয়াই লাগবে না! নিচের পুরো তারটি একই গ্রাউন্ড <strong style="color:#10B981;">G</strong>—তাই ক্রস তার দুটি আসলে সোজা প্যারালাল!</p>
-              <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #FACC15; font-size:13.5px; color:#E2E8F0;">
-                👀 পরের ধাপে দেখুন <strong>6Ω</strong> ও <strong>12Ω</strong> কীভাবে ধীরে ধীরে সোজা হয়ে প্যারালালে বসে!
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(168,85,247,0.18); color:#C084FC; font-size:13px; font-weight:800; align-self:flex-start;">📋 Part-1 • Video 03 (PGCB-15)</span>
+              <h1 style="font-weight:800; color:#FFF;">ক্রস-ওয়্যার শর্ট-সার্কিট ট্রিক!</h1>
+              <p style="color:var(--text-secondary);">বামদিক থেকে <strong style="color:#00F0FF;">R<sub>eq</sub></strong> বের করতে হবে। লাল তারটি খেয়াল করুন—<strong>Node B</strong> সরাসরি নিচের গ্রাউন্ডে শর্ট হয়ে গেছে!</p>
+              <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #EF4444; font-size:13.5px; color:#E2E8F0;">
+                ⚡ পরের ধাপে দেখুন শর্ট-সার্কিটের কারণে ডানদিকের ৪টি রোধ কীভাবে বাদ পড়ে যায়!
               </div>
             `,
             renderVisual: function() {
@@ -3040,18 +2913,16 @@
             }
           },
           {
-            title: "প্রবলেম ৩ • ধাপ ১: ক্রস খুলে সোজা প্যারালাল!",
+            title: "ধাপ ২ • শর্ট-সার্কিটে ডানপাশ সম্পূর্ণ বাদ!",
             morphGroup: "pgcb15",
             morphStage: 1,
-            script: "দেখুন ম্যাজিক! বাঁকা ৬ ওহম সোজা হয়ে ৩ ওহমের পাশে প্যারালাল হয়ে গেল, আর বাঁকা ১২ ওহম সোজা হয়ে ৪ ওহম ও (১+৫) ওহমের সাথে প্যারালাল হয়ে গেল! এখন বামে ৩ প্যারালাল ৬ সমান ২ ওহম, আর ডানে ১২ প্যারালাল ৪ প্যারালাল ৬ সমান ২ ওহম!",
+            script: "দেখুন ম্যাজিক! Node B যেহেতু সরাসরি গ্রাউন্ডের সাথে শর্ট, তাই ১২ ওহম, ৪ ওহম, ডানের ১ ওহম এবং ৫ ওহম—সবগুলোর দুই প্রান্তেই ভোল্টেজ শূন্য! ফলে কোনো কারেন্টই ওদিকে যাবে না—ওগুলো সার্কিট থেকে পুরোপুরি বাদ!",
             renderLeftPanel: () => `
-              <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ১ • ক্রস খুলে রি-অ্যারেঞ্জ</span>
-              <h1 style="font-weight:800; color:#FFF;">ক্রস খুলে সোজা প্যারালাল!</h1>
-              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(250,204,21,0.1); border:1.5px solid #FACC15; font-family:'Fira Code', monospace; font-size:16px; font-weight:800; color:#FFF;">
-                Node A–G: 3Ω ∥ 6Ω = 2 Ω
-              </div>
-              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1.5px solid #38BDF8; font-family:'Fira Code', monospace; font-size:15px; font-weight:800; color:#FFF; animation-delay:0.5s;">
-                Node B–G: 12∥4∥(1+5) = 2 Ω
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(239,68,68,0.16); color:#F87171; font-size:13px; font-weight:800; align-self:flex-start;">❌ ধাপ ২ • শর্ট-সার্কিট এলিমিনেশন</span>
+              <h1 style="font-weight:800; color:#FFF;">৪টি রোধ একসাথে বাদ!</h1>
+              <p style="color:var(--text-secondary);">Node B = Ground (G) হওয়ায় <strong style="color:#F87171;">12Ω, 4Ω, 1Ω ও 5Ω</strong> সবই শর্ট-সার্কিট হয়ে গেছে।</p>
+              <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #10B981; font-size:13.5px; color:#E2E8F0;">
+                ✅ এখন বাকি থাকল শুধু <strong>10Ω</strong> এবং Node A থেকে গ্রাউন্ডে <strong>3Ω, 6Ω ও 1Ω</strong>!
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
@@ -3065,16 +2936,16 @@
             }
           },
           {
-            title: "প্রবলেম ৩ • ধাপ ২: মার্জ হয়ে 2Ω ∥ (1Ω + 2Ω)!",
+            title: "ধাপ ৩ • রি-অ্যারেঞ্জ: 3Ω ∥ 6Ω ∥ 1Ω প্যারালাল!",
             morphGroup: "pgcb15",
             morphStage: 2,
-            script: "সবগুলো মিলে কত ছোট হয়ে গেল দেখুন! বামে ২ ওহম, আর ডানে ১ ওহমের সাথে ২ ওহম সিরিজে হয়ে ৩ ওহম। এবার ২ ওহম আর ৩ ওহম প্যারালাল করলেই পাই ১.২ ওহম!",
+            script: "এবার দেখুন বাকি থাকা ৬ ওহম আর ১ ওহম কীভাবে ধীরে ধীরে ঘুরে ৩ ওহমের পাশে একদম সোজা প্যারালাল হয়ে দাঁড়িয়ে গেল! এখন ৩ প্যারালাল ৬ সমান ২ ওহম, আর ২ প্যারালাল ১ সমান ০.৬৬৭ ওহম!",
             renderLeftPanel: () => `
-              <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.16); color:#00F0FF; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ২ • শাখা মার্জ</span>
-              <h1 style="font-weight:800; color:#FFF;">2Ω ∥ (1Ω + 2Ω) = 1.2Ω</h1>
-              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #00F0FF; font-family:'Fira Code', monospace; font-size:16px; line-height:1.8; color:#E2E8F0;">
-                <div>• ডান শাখা: 1Ω + 2Ω = 3 Ω</div>
-                <div style="color:#00F0FF; font-weight:900;">• 2Ω ∥ 3Ω = (2×3)/5 = 1.2 Ω</div>
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.16); color:#00F0FF; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ৩ • স্লো-মোশন রি-অ্যারেঞ্জ</span>
+              <h1 style="font-weight:800; color:#FFF;">3Ω ∥ 6Ω ∥ 1Ω প্যারালাল!</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #00F0FF; font-family:'Fira Code', monospace; font-size:15px; line-height:1.85; color:#E2E8F0;">
+                <div>• 3Ω ∥ 6Ω = (3×6)/9 = 2 Ω</div>
+                <div style="color:#00F0FF; font-weight:900;">• 2Ω ∥ 1Ω = 2/3 = 0.667 Ω</div>
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
@@ -3088,17 +2959,15 @@
             }
           },
           {
-            title: "প্রবলেম ৩ • চূড়ান্ত উত্তর: 11.2 Ω ও ৩টি এক্সাম সামারি",
+            title: "ধাপ ৪ • মার্জ হয়ে 10Ω + 0.667Ω (সিরিজ)!",
             morphGroup: "pgcb15",
             morphStage: 3,
-            script: "চূড়ান্ত মার্জ হয়ে গেল ১.২ ওহম—আর শুরুর ১০ ওহম যোগ করলেই আমাদের উত্তর ১১.২ ওহম! আশা করি আজকের তিনটি জব এক্সামের সার্কিটই একদম পানির মতো পরিষ্কার হয়ে গেছে। ধন্যবাদ সবাইকে!",
+            script: "তিনটি প্যারালাল রোধ একসাথে মিশে হয়ে গেল ০.৬৬৭ ওহম! এবার শুরুর ১০ ওহম আর এই ০.৬৬৭ ওহম সরাসরি সিরিজে যুক্ত আছে!",
             renderLeftPanel: () => `
-              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🏆 ৩টি জব এক্সাম সম্পন্ন</span>
-              <h1 style="font-weight:800; color:#FFF;">PGCB-15: <span style="color:#10B981;">11.2 Ω</span></h1>
-              <div style="display:flex; flex-direction:column; gap:7px; font-size:13.5px;">
-                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #38BDF8; display:flex; justify-content:space-between;"><span>১. NWPGCL-15</span><strong style="color:#38BDF8; font-family:'Fira Code', monospace;">12 Ω</strong></div>
-                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #FACC15; display:flex; justify-content:space-between;"><span>২. DPDC-14</span><strong style="color:#FACC15; font-family:'Fira Code', monospace;">12.5 Ω | 3.2 A</strong></div>
-                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #10B981; display:flex; justify-content:space-between;"><span>৩. PGCB-15</span><strong style="color:#10B981; font-family:'Fira Code', monospace;">11.2 Ω</strong></div>
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.16); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ৪ • প্যারালাল মার্জ</span>
+              <h1 style="font-weight:800; color:#FFF;">10Ω + 0.667Ω (সিরিজ)</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #10B981; font-family:'Fira Code', monospace; font-size:18px; font-weight:800; color:#10B981;">
+                R<sub>eq</sub> = 10 + 0.667 Ω
               </div>
               <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
             `,
@@ -3107,6 +2976,31 @@
                 <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
                   <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
                   <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(3)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "ধাপ ৫ • চূড়ান্ত ফলাফল: R_eq = 10.667 Ω (PGCB-15)",
+            morphGroup: "pgcb15",
+            morphStage: 4,
+            script: "এবং ফাইনালি ১০ ওহম আর ০.৬৬৭ ওহম একসাথে মিশে আমাদের চূড়ান্ত উত্তর চলে এল—R_eq সমান ১০.৬৬৭ ওহম! আশা করি শর্ট-সার্কিটের এই দারুণ ট্রিকটা সবার একদম পরিষ্কার হয়ে গেছে। দেখা হবে পরের ভিডিওতে!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.2); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🏆 PGCB-15 • চূড়ান্ত উত্তর</span>
+              <h1 style="font-weight:800; color:#FFF;">R<sub>eq</sub> = <span style="color:#10B981;">10.667 Ω</span></h1>
+              <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:12px 16px; font-family:'Fira Code', monospace; font-size:13.5px; line-height:1.8; color:#E2E8F0;">
+                <div style="color:#F87171;">• Node B = G ➔ 12Ω, 4Ω, 1Ω, 5Ω শর্ট</div>
+                <div style="color:#FACC15;">• R<sub>eq</sub> = 10 + (3 ∥ 6 ∥ 1)</div>
+                <div style="color:#38BDF8;">&nbsp;&nbsp;&nbsp;&nbsp;= 10 + (2 ∥ 1) = 10 + 0.667</div>
+                <div style="color:#10B981; font-size:17px; font-weight:900;">&nbsp;&nbsp;&nbsp;&nbsp;= 10.667 Ω (Ans.)</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(4)}</div>
                 </div>
               `;
             }
@@ -3536,7 +3430,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v6.3_part1_video_series';
+    const STUDIO_STORAGE_VERSION = 'v6.4_pgcb15_short_circuit_10667';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);

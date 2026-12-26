@@ -2261,17 +2261,15 @@
       `;
     }
 
-    // Moving Current Arrow + Upright Floating Ampere Pill (100% GPU SMIL animateMotion, zero JS loop!)
-    function cktMovingCurrent(pathD, label, color, dur = 3.6, begin = 0, dy = -13) {
-      const w = Math.max(36, label.length * 7.2 + 12);
+    // Moving Current Arrow + Clean Borderless Floating Ampere Text (Slow, Smooth GPU SMIL animateMotion!)
+    function cktMovingCurrent(pathD, label, color, dur = 8.0, begin = 0, dy = -12, dx = 0) {
       return `
         <g>
           <polygon points="-7,-4.5 7,0 -7,4.5" fill="${color}">
             <animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" rotate="auto" path="${pathD}"/>
           </polygon>
           <g>
-            <rect x="${-w/2}" y="${dy - 9}" width="${w}" height="17" rx="8.5" fill="#080C16" stroke="${color}" stroke-width="1.3"/>
-            <text x="0" y="${dy + 3}" fill="${color}" font-size="10.5" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>
+            <text x="${dx}" y="${dy}" fill="${color}" stroke="#080C16" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-size="11.5" font-weight="900" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>
             <animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${pathD}"/>
           </g>
         </g>
@@ -2975,29 +2973,29 @@
                     <circle cx="285" cy="285" r="5" fill="#00F0FF"/>
                     <circle cx="195" cy="285" r="5" fill="#FACC15"/>
 
-                    <!-- LIVE SLOW-MOVING CURRENT ARROWS + FLOATING AMPERE LABELS ON EVERY WIRE! -->
+                    <!-- LIVE EXTRA-SLOW MOVING CURRENT ARROWS + CLEAN BORDERLESS AMPERE LABELS! -->
                     <!-- 1. Main current leaving 40V (+): I = 3.2A -->
-                    ${cktMovingCurrent('M 58 152 L 58 78 L 195 78', 'I=3.2A', '#FACC15', 4.4, 0, -14)}
+                    ${cktMovingCurrent('M 58 152 L 58 78 L 195 78', 'I=3.2A', '#FACC15', 9.0, 0, -12, 0)}
                     <!-- 2. Split into 15Ω: 1.6A -->
-                    ${cktMovingCurrent('M 195 78 L 195 285', '1.6A', '#38BDF8', 4.2, 0.3, -12)}
+                    ${cktMovingCurrent('M 195 78 L 195 285', '1.6A', '#38BDF8', 8.5, 1.2, 4, 22)}
                     <!-- 3. Continuing right to 60Ω node: 1.6A -->
-                    ${cktMovingCurrent('M 195 78 L 285 78', '1.6A', '#00F0FF', 3.4, 0.4, -14)}
+                    ${cktMovingCurrent('M 195 78 L 285 78', '1.6A', '#00F0FF', 7.0, 0.8, -12, 0)}
                     <!-- 4. Split into 60Ω: 0.4A -->
-                    ${cktMovingCurrent('M 285 78 L 285 285', '0.4A', '#FACC15', 4.8, 0.6, -12)}
+                    ${cktMovingCurrent('M 285 78 L 285 285', '0.4A', '#FACC15', 9.5, 2.0, 4, -22)}
                     <!-- 5. Continuing right into (6||12): 1.2A -->
-                    ${cktMovingCurrent('M 285 78 L 352 78', '1.2A', '#F472B6', 3.2, 0.2, -14)}
+                    ${cktMovingCurrent('M 285 78 L 352 78', '1.2A', '#F472B6', 6.8, 0.4, -12, 0)}
                     <!-- 6. Split inside 6Ω (0.8A) & 12Ω (0.4A) -->
-                    ${cktMovingCurrent('M 352 78 L 352 46 L 436 46 L 436 78', '0.8A', '#F472B6', 4.0, 0.1, -13)}
-                    ${cktMovingCurrent('M 352 78 L 352 110 L 436 110 L 436 78', '0.4A', '#C084FC', 4.6, 0.8, 17)}
+                    ${cktMovingCurrent('M 352 78 L 352 46 L 436 46 L 436 78', '0.8A', '#F472B6', 8.2, 0.2, -11, 0)}
+                    ${cktMovingCurrent('M 352 78 L 352 110 L 436 110 L 436 78', '0.4A', '#C084FC', 9.2, 2.2, 18, 0)}
                     <!-- 7. Recombined 1.2A entering (20||80) -->
-                    ${cktMovingCurrent('M 436 78 L 502 78 L 502 142', '1.2A', '#10B981', 3.6, 0.4, -13)}
+                    ${cktMovingCurrent('M 436 78 L 502 78 L 502 142', '1.2A', '#10B981', 7.4, 1.0, -11, 0)}
                     <!-- 8. Split inside 20Ω (0.96A) & 80Ω (0.24A) -->
-                    ${cktMovingCurrent('M 502 142 L 465 142 L 465 242 L 502 242', '0.96A', '#10B981', 4.4, 0.2, -13)}
-                    ${cktMovingCurrent('M 502 142 L 540 142 L 540 242 L 502 242', '0.24A', '#38BDF8', 5.2, 1.0, -13)}
+                    ${cktMovingCurrent('M 502 142 L 465 142 L 465 242 L 502 242', '0.96A', '#10B981', 8.8, 0.4, 4, -24)}
+                    ${cktMovingCurrent('M 502 142 L 540 142 L 540 242 L 502 242', '0.24A', '#38BDF8', 10.2, 2.5, 4, 24)}
                     <!-- 9. Bottom Return Rail: 1.2A -> +0.4A = 1.6A -> +1.6A = 3.2A back into 40V (-) -->
-                    ${cktMovingCurrent('M 502 242 L 502 285 L 285 285', '1.2A', '#10B981', 4.6, 0.5, 17)}
-                    ${cktMovingCurrent('M 285 285 L 195 285', '1.6A', '#00F0FF', 3.4, 0.2, 17)}
-                    ${cktMovingCurrent('M 195 285 L 58 285 L 58 205', 'I=3.2A', '#FACC15', 4.4, 0.6, 17)}
+                    ${cktMovingCurrent('M 502 242 L 502 285 L 285 285', '1.2A', '#10B981', 9.2, 1.2, 18, 0)}
+                    ${cktMovingCurrent('M 285 285 L 195 285', '1.6A', '#00F0FF', 7.0, 0.4, 18, 0)}
+                    ${cktMovingCurrent('M 195 285 L 58 285 L 58 205', 'I=3.2A', '#FACC15', 9.0, 1.5, 18, 0)}
 
                     <text x="290" y="324" fill="#10B981" font-size="12.5" font-weight="800" text-anchor="middle">━━━ ব্যাটারি থেকে বের হলো 3.2A ➔ প্রতিটি শাখায় ভাগ হয়ে ➔ আবার ফিরে এল ঠিক 3.2A! ━━━</text>
                   </svg>
@@ -3524,7 +3522,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v6.0_all_circuits_live_morph';
+    const STUDIO_STORAGE_VERSION = 'v6.1_clean_slow_current_labels';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);

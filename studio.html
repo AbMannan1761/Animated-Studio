@@ -2130,10 +2130,17 @@
       `;
     }
 
-    // Centered Movable Resistor for Live Morphing SVG (Zero heavy drop-shadow for silky 60fps!)
-    function cktMorphRes(cls, label, color = '#00F0FF') {
+    // Centered Movable Resistor + Attached Moving Wire Leads (Entire branch swings & slides together!)
+    function cktMorphRes(cls, label, color = '#00F0FF', leadLen = 0) {
       const p = `M -28 0 L -20 0 L -16 -8 L -8 8 L 0 -8 L 8 8 L 16 -8 L 20 0 L 28 0`;
+      const leads = leadLen > 0
+        ? `<line x1="${-28 - leadLen}" y1="0" x2="-28" y2="0" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
+           <line x1="28" y1="0" x2="${28 + leadLen}" y2="0" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
+           <circle cx="${-28 - leadLen}" cy="0" r="3.6" fill="${color}"/>
+           <circle cx="${28 + leadLen}" cy="0" r="3.6" fill="${color}"/>`
+        : '';
       return `<g class="morph-res ${cls}">
+                ${leads}
                 <path d="${p}" stroke="${color}" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
                 <g class="morph-label">
                   <text x="0" y="0" fill="${color}" font-size="14" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>
@@ -2237,20 +2244,20 @@
             <line x1="275" y1="260" x2="35" y2="260" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
           </g>
 
-          <!-- ===== PERSISTENT MORPHING RESISTORS (Smooth GPU Glide & Rotate!) ===== -->
-          ${cktMorphRes('r-7', '7Ω', '#FACC15')}
-          ${cktMorphRes('r-4', '4Ω', '#38BDF8')}
-          ${cktMorphRes('r-12l', '12Ω', '#F472B6')}
-          ${cktMorphRes('r-12r', '12Ω', '#F472B6')}
-          ${cktMorphRes('r-6', '6Ω', '#F472B6')}
-          ${cktMorphRes('r-10l', '10Ω', '#38BDF8')}
-          ${cktMorphRes('r-2a', '2Ω', '#00F0FF')}
-          ${cktMorphRes('r-24', '24Ω', '#38BDF8')}
-          ${cktMorphRes('r-2b', '2Ω', '#A855F7')}
-          ${cktMorphRes('r-10s', '10Ω', '#A855F7')}
-          ${cktMorphRes('r-12s', '12Ω', '#A855F7')}
-          ${cktMorphRes('r-10r', '10Ω', '#10B981')}
-          ${cktMorphRes('r-5', '5Ω', '#10B981')}
+          <!-- ===== PERSISTENT MORPHING BRANCHES (Resistor + Full Attached Wires!) ===== -->
+          ${cktMorphRes('r-7', '7Ω', '#FACC15', 24)}
+          ${cktMorphRes('r-4', '4Ω', '#38BDF8', 24)}
+          ${cktMorphRes('r-12l', '12Ω', '#F472B6', 22)}
+          ${cktMorphRes('r-12r', '12Ω', '#F472B6', 22)}
+          ${cktMorphRes('r-6', '6Ω', '#F472B6', 26)}
+          ${cktMorphRes('r-10l', '10Ω', '#38BDF8', 70)}
+          ${cktMorphRes('r-2a', '2Ω', '#00F0FF', 24)}
+          ${cktMorphRes('r-24', '24Ω', '#38BDF8', 70)}
+          ${cktMorphRes('r-2b', '2Ω', '#A855F7', 24)}
+          ${cktMorphRes('r-10s', '10Ω', '#A855F7', 70)}
+          ${cktMorphRes('r-12s', '12Ω', '#A855F7', 70)}
+          ${cktMorphRes('r-10r', '10Ω', '#10B981', 70)}
+          ${cktMorphRes('r-5', '5Ω', '#10B981', 70)}
 
           <!-- ===== TERMINALS a & b ===== -->
           <g transform="translate(35, 60)">
@@ -2386,18 +2393,18 @@
             <text x="190" y="302" fill="#10B981" font-size="15.5" font-weight="900" text-anchor="middle">🏆 5Ω + 7.5Ω = 12.5Ω  |  I = 3.2A</text>
           </g>
 
-          <!-- PERSISTENT MORPHING RESISTORS -->
-          ${cktMorphRes('d-5', '5Ω', '#FACC15')}
-          ${cktMorphRes('d-15', '15Ω', '#38BDF8')}
-          ${cktMorphRes('d-60', '60Ω', '#FACC15')}
-          ${cktMorphRes('d-6', '6Ω', '#F472B6')}
-          ${cktMorphRes('d-12', '12Ω', '#C084FC')}
-          ${cktMorphRes('d-4', '4Ω', '#F472B6')}
-          ${cktMorphRes('d-20', '20Ω', '#10B981')}
-          ${cktMorphRes('d-80', '80Ω', '#38BDF8')}
-          ${cktMorphRes('d-16', '16Ω', '#10B981')}
-          ${cktMorphRes('d-20eq', '20Ω', '#10B981')}
-          ${cktMorphRes('d-75', '7.5Ω', '#00F0FF')}
+          <!-- PERSISTENT MORPHING BRANCHES (Resistor + Full Attached Wires!) -->
+          ${cktMorphRes('d-5', '5Ω', '#FACC15', 24)}
+          ${cktMorphRes('d-15', '15Ω', '#38BDF8', 62)}
+          ${cktMorphRes('d-60', '60Ω', '#FACC15', 62)}
+          ${cktMorphRes('d-6', '6Ω', '#F472B6', 18)}
+          ${cktMorphRes('d-12', '12Ω', '#C084FC', 18)}
+          ${cktMorphRes('d-4', '4Ω', '#F472B6', 28)}
+          ${cktMorphRes('d-20', '20Ω', '#10B981', 26)}
+          ${cktMorphRes('d-80', '80Ω', '#38BDF8', 26)}
+          ${cktMorphRes('d-16', '16Ω', '#10B981', 62)}
+          ${cktMorphRes('d-20eq', '20Ω', '#10B981', 62)}
+          ${cktMorphRes('d-75', '7.5Ω', '#00F0FF', 62)}
         </svg>
       `;
     }
@@ -2496,17 +2503,17 @@
             <text x="235" y="284" fill="#10B981" font-size="17" font-weight="900" text-anchor="middle">🏆 চূড়ান্ত ফলাফল: R_eq = 10.667 Ω (Ans.)</text>
           </g>
 
-          <!-- PERSISTENT MORPHING RESISTORS -->
-          ${cktMorphRes('p-10', '10Ω', '#F472B6')}
-          ${cktMorphRes('p-1a', '1Ω', '#00F0FF')}
-          ${cktMorphRes('p-1b', '1Ω', '#A855F7')}
-          ${cktMorphRes('p-3', '3Ω', '#FACC15')}
-          ${cktMorphRes('p-6', '6Ω', '#FACC15')}
-          ${cktMorphRes('p-12', '12Ω', '#38BDF8')}
-          ${cktMorphRes('p-4', '4Ω', '#38BDF8')}
-          ${cktMorphRes('p-5', '5Ω', '#A855F7')}
-          ${cktMorphRes('p-067', '0.667Ω', '#00F0FF')}
-          ${cktMorphRes('p-final', '10.667Ω', '#10B981')}
+          <!-- PERSISTENT MORPHING BRANCHES (Resistor + Full Attached Wires Swing & Merge Together!) -->
+          ${cktMorphRes('p-10', '10Ω', '#F472B6', 28)}
+          ${cktMorphRes('p-1a', '1Ω', '#00F0FF', 66)}
+          ${cktMorphRes('p-1b', '1Ω', '#A855F7', 38)}
+          ${cktMorphRes('p-3', '3Ω', '#FACC15', 66)}
+          ${cktMorphRes('p-6', '6Ω', '#FACC15', 66)}
+          ${cktMorphRes('p-12', '12Ω', '#38BDF8', 32)}
+          ${cktMorphRes('p-4', '4Ω', '#38BDF8', 66)}
+          ${cktMorphRes('p-5', '5Ω', '#A855F7', 66)}
+          ${cktMorphRes('p-067', '0.667Ω', '#00F0FF', 66)}
+          ${cktMorphRes('p-final', '10.667Ω', '#10B981', 56)}
         </svg>
       `;
     }
@@ -3430,7 +3437,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v6.4_pgcb15_short_circuit_10667';
+    const STUDIO_STORAGE_VERSION = 'v6.5_full_wire_branch_morph';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);

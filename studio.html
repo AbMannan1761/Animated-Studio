@@ -1585,27 +1585,27 @@
                 </div>
                 <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">
                   <svg width="520" height="320" viewBox="0 0 520 320" fill="none">
-                    <!-- Main Wires -->
-                    <line x1="40" y1="60" x2="72" y2="60" stroke="#94A3B8" stroke-width="2.8"/>
+                    <!-- Main Wires (Current flows a -> right -> down branches -> bottom rail right-to-left -> up to b) -->
+                    <line x1="40" y1="60" x2="72" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
                     <line x1="128" y1="60" x2="205" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
                     <line x1="261" y1="60" x2="355" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
                     <line x1="411" y1="60" x2="465" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- Vertical drop 4 ohm -->
-                    <line x1="168" y1="60" x2="168" y2="95" stroke="#94A3B8" stroke-width="2.5"/>
-                    <line x1="168" y1="151" x2="168" y2="195" stroke="#94A3B8" stroke-width="2.5"/>
+                    <!-- Vertical drop 4 ohm (downward) -->
+                    <line x1="168" y1="60" x2="168" y2="95" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+                    <line x1="168" y1="151" x2="168" y2="195" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
                     <!-- Middle horizontal 12 ohm & 12 ohm -->
-                    <line x1="40" y1="195" x2="78" y2="195" stroke="#10B981" stroke-width="2.8"/>
+                    <line x1="78" y1="195" x2="40" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
                     <line x1="134" y1="195" x2="202" y2="195" stroke="#F472B6" stroke-width="2.8"/>
-                    <line x1="258" y1="195" x2="310" y2="195" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- Vertical drop 24 ohm -->
-                    <line x1="310" y1="60" x2="310" y2="95" stroke="#94A3B8" stroke-width="2.5"/>
-                    <line x1="310" y1="151" x2="310" y2="270" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- Vertical drop 10 ohm -->
-                    <line x1="465" y1="60" x2="465" y2="120" stroke="#94A3B8" stroke-width="2.5"/>
-                    <line x1="465" y1="176" x2="465" y2="270" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- Bottom common b-rail -->
-                    <line x1="60" y1="195" x2="60" y2="270" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    <line x1="60" y1="270" x2="465" y2="270" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+                    <line x1="258" y1="195" x2="310" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+                    <!-- Vertical drop 24 ohm (downward) -->
+                    <line x1="310" y1="60" x2="310" y2="95" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+                    <line x1="310" y1="151" x2="310" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+                    <!-- Vertical drop 10 ohm (downward) -->
+                    <line x1="465" y1="60" x2="465" y2="120" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
+                    <line x1="465" y1="176" x2="465" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+                    <!-- Bottom common b-rail (Right -> Left -> Up into b) -->
+                    <line x1="465" y1="270" x2="60" y2="270" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+                    <line x1="60" y1="270" x2="60" y2="195" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
                     <!-- Resistors -->
                     ${cktResH(72, 60, '7Ω', '#FACC15', -16)}
                     ${cktResH(205, 60, '2Ω', '#00F0FF', -16)}
@@ -1676,8 +1676,8 @@
                     <!-- 10 ohm vertical -->
                     <line x1="465" y1="60" x2="465" y2="122" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
                     <line x1="465" y1="178" x2="465" y2="262" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- Bottom rail b -->
-                    <line x1="35" y1="262" x2="465" y2="262" stroke="#10B981" stroke-width="3"/>
+                    <!-- Bottom rail b (Right -> Left back to b) -->
+                    <line x1="465" y1="262" x2="35" y2="262" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
                     <!-- Resistors -->
                     ${cktResH(65, 60, '7Ω', '#FACC15', -16)}
                     ${cktResH(225, 60, '2Ω', '#00F0FF', -16)}
@@ -1735,8 +1735,8 @@
                     <line x1="345" y1="171" x2="345" y2="255" stroke="#10B981" stroke-width="2.5"/>
                     <line x1="430" y1="60" x2="430" y2="115" stroke="#10B981" stroke-width="2.5"/>
                     <line x1="430" y1="171" x2="430" y2="255" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- Bottom rail -->
-                    <line x1="35" y1="255" x2="430" y2="255" stroke="#10B981" stroke-width="3"/>
+                    <!-- Bottom rail (Right -> Left back to b) -->
+                    <line x1="430" y1="255" x2="35" y2="255" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
                     ${cktResH(70, 60, '7Ω', '#FACC15', -16)}
                     ${cktResH(255, 60, '2Ω', '#10B981', -16)}
                     ${cktResV(200, 85, '4Ω', '#38BDF8', 14)}
@@ -1776,7 +1776,7 @@
                     <line x1="230" y1="171" x2="230" y2="215" stroke="#10B981" stroke-width="2.8"/>
                     <line x1="340" y1="70" x2="340" y2="115" stroke="#10B981" stroke-width="2.8"/>
                     <line x1="340" y1="171" x2="340" y2="215" stroke="#10B981" stroke-width="2.8"/>
-                    <line x1="40" y1="215" x2="340" y2="215" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+                    <line x1="340" y1="215" x2="40" y2="215" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
                     <rect x="195" y="96" width="185" height="100" rx="14" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
                     <text x="287" y="246" fill="#10B981" font-size="15" font-weight="800" text-anchor="middle">10Ω ∥ 10Ω = 5Ω</text>
                     ${cktResH(90, 70, '7Ω', '#FACC15', -16)}
@@ -1847,8 +1847,8 @@
                     <line x1="488" y1="204" x2="488" y2="222" stroke="#10B981" stroke-width="2.5"/>
                     <line x1="422" y1="222" x2="488" y2="222" stroke="#10B981" stroke-width="2.5"/>
                     <line x1="455" y1="222" x2="455" y2="265" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- Bottom Return Rail -->
-                    <line x1="65" y1="265" x2="455" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+                    <!-- Bottom Return Rail (Right -> Left back to battery negative) -->
+                    <line x1="455" y1="265" x2="65" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
                     <circle cx="185" cy="80" r="5" fill="#00F0FF"/>
                     <circle cx="265" cy="80" r="5" fill="#FACC15"/>
                   </svg>
@@ -1879,7 +1879,7 @@
                   </div>
                   <svg width="260" height="110" viewBox="0 0 260 110" fill="none">
                     <line x1="40" y1="22" x2="210" y2="22" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
-                    <line x1="40" y1="90" x2="210" y2="90" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+                    <line x1="210" y1="90" x2="40" y2="90" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
                     ${cktBatteryV(40, 32, '40V', '#FACC15')}
                     <line x1="40" y1="22" x2="40" y2="32" stroke="#FACC15" stroke-width="2.5"/>
                     <line x1="40" y1="80" x2="40" y2="90" stroke="#94A3B8" stroke-width="2.5"/>
@@ -1938,8 +1938,8 @@
                     <line x1="305" y1="55" x2="165" y2="245" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
                     <rect x="226" y="176" width="42" height="22" rx="6" fill="#080C16" stroke="#38BDF8" stroke-width="1.5"/>
                     <text x="247" y="192" fill="#38BDF8" font-size="13" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">12Ω</text>
-                    <!-- Bottom Ground Rail G -->
-                    <line x1="30" y1="245" x2="465" y2="245" stroke="#10B981" stroke-width="3.2"/>
+                    <!-- Bottom Ground Rail G (Right -> Left return) -->
+                    <line x1="465" y1="245" x2="30" y2="245" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
                     <!-- Nodes -->
                     <circle cx="165" cy="55" r="7" fill="#FACC15" class="ckt-node-pulse"/>
                     <text x="165" y="38" fill="#FACC15" font-size="15" font-weight="900" text-anchor="middle">Node A</text>
@@ -2411,7 +2411,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v5.4_eee_circuit_masterclass';
+    const STUDIO_STORAGE_VERSION = 'v5.5_eee_circuit_flow_fixed';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);

@@ -923,6 +923,158 @@
       animation: cktNodePulse 1.8s ease-in-out infinite;
     }
 
+    /* ===== LIVE SLOW-MOTION CIRCUIT MORPHING ENGINE (NWPGCL-15) ===== */
+    .morph-res {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+    }
+    .morph-label {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .morph-wire-layer {
+      transition: opacity 1.15s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .morph-b-node {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Wire Layers per Stage */
+    #nwpgclSvg.stage-0 .wire-s0 { opacity: 1; }
+    #nwpgclSvg.stage-1 .wire-s1 { opacity: 1; }
+    #nwpgclSvg.stage-2 .wire-s2 { opacity: 1; }
+    #nwpgclSvg.stage-3 .wire-s3 { opacity: 1; }
+    #nwpgclSvg.stage-4 .wire-s4 { opacity: 1; }
+
+    /* Terminal b glides down smoothly as bottom rope straightens */
+    #nwpgclSvg.stage-0 .morph-b-node { transform: translate(35px, 195px); }
+    #nwpgclSvg.stage-1 .morph-b-node,
+    #nwpgclSvg.stage-2 .morph-b-node,
+    #nwpgclSvg.stage-3 .morph-b-node,
+    #nwpgclSvg.stage-4 .morph-b-node { transform: translate(35px, 260px); }
+
+    /* R_7 (7Ω) stays steady at top-left */
+    #nwpgclSvg .r-7 { transform: translate(98px, 60px) rotate(0deg); opacity: 1; }
+
+    /* R_4 (4Ω) */
+    #nwpgclSvg.stage-0 .r-4 { transform: translate(172px, 126px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-4 { transform: translate(192px, 112px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-2 .r-4 { transform: translate(192px, 112px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-3 .r-4 { transform: translate(205px, 160px) rotate(90deg) scale(0.35); opacity: 0; }
+    #nwpgclSvg.stage-4 .r-4 { transform: translate(205px, 160px) rotate(90deg) scale(0.35); opacity: 0; }
+    #nwpgclSvg .r-4 .morph-label { transform: rotate(-90deg) translate(22px, 5px); }
+
+    /* R_12L (Left 12Ω): Horizontal -> Swings 90° like a rope into vertical parallel -> Glides into center to merge! */
+    #nwpgclSvg.stage-0 .r-12l { transform: translate(112px, 195px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-0 .r-12l .morph-label { transform: rotate(0deg) translate(0px, 24px); }
+    #nwpgclSvg.stage-1 .r-12l { transform: translate(148px, 212px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-12l .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+    #nwpgclSvg.stage-2 .r-12l,
+    #nwpgclSvg.stage-3 .r-12l,
+    #nwpgclSvg.stage-4 .r-12l { transform: translate(192px, 210px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg.stage-2 .r-12l .morph-label { transform: rotate(-90deg) translate(0px, 5px); }
+
+    /* R_12R (Right 12Ω): Horizontal -> Swings 90° into vertical parallel -> Glides left into center to merge! */
+    #nwpgclSvg.stage-0 .r-12r { transform: translate(234px, 195px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-0 .r-12r .morph-label { transform: rotate(0deg) translate(0px, 24px); }
+    #nwpgclSvg.stage-1 .r-12r { transform: translate(236px, 212px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-12r .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+    #nwpgclSvg.stage-2 .r-12r,
+    #nwpgclSvg.stage-3 .r-12r,
+    #nwpgclSvg.stage-4 .r-12r { transform: translate(192px, 210px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg.stage-2 .r-12r .morph-label { transform: rotate(-90deg) translate(0px, 5px); }
+
+    /* R_6 (6Ω = 12||12): Emerges in Stage 2, glides up to merge with 4Ω in Stage 3 */
+    #nwpgclSvg.stage-0 .r-6,
+    #nwpgclSvg.stage-1 .r-6 { transform: translate(192px, 212px) rotate(90deg) scale(0.25); opacity: 0; }
+    #nwpgclSvg.stage-2 .r-6 { transform: translate(192px, 206px) rotate(90deg) scale(1); opacity: 1; }
+    #nwpgclSvg.stage-3 .r-6,
+    #nwpgclSvg.stage-4 .r-6 { transform: translate(205px, 160px) rotate(90deg) scale(0.35); opacity: 0; }
+    #nwpgclSvg .r-6 .morph-label { transform: rotate(-90deg) translate(22px, 5px); }
+
+    /* R_10L (10Ω = 4+6): Emerges in Stage 3, glides right to merge with R_10R in Stage 4 */
+    #nwpgclSvg.stage-0 .r-10l,
+    #nwpgclSvg.stage-1 .r-10l,
+    #nwpgclSvg.stage-2 .r-10l { transform: translate(192px, 160px) rotate(90deg) scale(0.25); opacity: 0; }
+    #nwpgclSvg.stage-3 .r-10l { transform: translate(210px, 160px) rotate(90deg) scale(1); opacity: 1; }
+    #nwpgclSvg.stage-4 .r-10l { transform: translate(275px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-10l .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+
+    /* R_2A (Middle top 2Ω) */
+    #nwpgclSvg.stage-0 .r-2a { transform: translate(240px, 60px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-2a { transform: translate(256px, 60px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-2 .r-2a { transform: translate(268px, 60px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-3 .r-2a,
+    #nwpgclSvg.stage-4 .r-2a { transform: translate(340px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-2a .morph-label { transform: rotate(0deg) translate(0px, -16px); }
+
+    /* R_24 (24Ω) */
+    #nwpgclSvg.stage-0 .r-24 { transform: translate(310px, 126px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-24 { transform: translate(325px, 160px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-2 .r-24 { transform: translate(340px, 160px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-3 .r-24,
+    #nwpgclSvg.stage-4 .r-24 { transform: translate(340px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-24 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+
+    /* R_2B (Right top 2Ω): Glides right & down to merge with 10Ω in Stage 2! */
+    #nwpgclSvg.stage-0 .r-2b { transform: translate(390px, 60px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-2b { transform: translate(400px, 60px) rotate(0deg); opacity: 1; }
+    #nwpgclSvg.stage-2 .r-2b,
+    #nwpgclSvg.stage-3 .r-2b,
+    #nwpgclSvg.stage-4 .r-2b { transform: translate(432px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-2b .morph-label { transform: rotate(0deg) translate(0px, -16px); }
+
+    /* R_10S (Far right 10Ω): Glides left to merge with 2Ω into 12Ω in Stage 2! */
+    #nwpgclSvg.stage-0 .r-10s { transform: translate(465px, 152px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-1 .r-10s { transform: translate(465px, 160px) rotate(90deg); opacity: 1; }
+    #nwpgclSvg.stage-2 .r-10s,
+    #nwpgclSvg.stage-3 .r-10s,
+    #nwpgclSvg.stage-4 .r-10s { transform: translate(432px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-10s .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* R_12S (12Ω = 2+10): Emerges in Stage 2, glides left into R_24 to merge into R_10R in Stage 3! */
+    #nwpgclSvg.stage-0 .r-12s,
+    #nwpgclSvg.stage-1 .r-12s { transform: translate(432px, 160px) rotate(90deg) scale(0.25); opacity: 0; }
+    #nwpgclSvg.stage-2 .r-12s { transform: translate(432px, 160px) rotate(90deg) scale(1); opacity: 1; }
+    #nwpgclSvg.stage-3 .r-12s,
+    #nwpgclSvg.stage-4 .r-12s { transform: translate(340px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-12s .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* R_10R (10Ω = 2 + 24||12): Emerges in Stage 3, glides left to merge with R_10L in Stage 4! */
+    #nwpgclSvg.stage-0 .r-10r,
+    #nwpgclSvg.stage-1 .r-10r,
+    #nwpgclSvg.stage-2 .r-10r { transform: translate(340px, 160px) rotate(90deg) scale(0.25); opacity: 0; }
+    #nwpgclSvg.stage-3 .r-10r { transform: translate(340px, 160px) rotate(90deg) scale(1); opacity: 1; }
+    #nwpgclSvg.stage-4 .r-10r { transform: translate(275px, 160px) rotate(90deg) scale(0.3); opacity: 0; }
+    #nwpgclSvg .r-10r .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* R_5 (5Ω = 10||10): Final merged branch in Stage 4! */
+    #nwpgclSvg.stage-0 .r-5,
+    #nwpgclSvg.stage-1 .r-5,
+    #nwpgclSvg.stage-2 .r-5,
+    #nwpgclSvg.stage-3 .r-5 { transform: translate(275px, 160px) rotate(90deg) scale(0.25); opacity: 0; }
+    #nwpgclSvg.stage-4 .r-5 { transform: translate(275px, 160px) rotate(90deg) scale(1.1); opacity: 1; }
+    #nwpgclSvg .r-5 .morph-label { transform: rotate(-90deg) translate(26px, 5px); }
+
+    .btn-replay-morph {
+      margin-top: 4px;
+      align-self: flex-start;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: var(--accent, #00f0ff);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-replay-morph:hover {
+      background: var(--accent, #00f0ff);
+      color: #000;
+    }
+
     /* SPEAKER NOTE / TELEPROMPTER BOX - ALWAYS VISIBLE ABOVE TASKBAR */
     .teleprompter-box {
       flex-shrink: 0;
@@ -1558,6 +1710,153 @@
       `;
     }
 
+    // Centered Movable Resistor for Live Morphing SVG
+    function cktMorphRes(cls, label, color = '#00F0FF') {
+      const p = `M -28 0 L -20 0 L -16 -8 L -8 8 L 0 -8 L 8 8 L 16 -8 L 20 0 L 28 0`;
+      return `<g class="morph-res ${cls}">
+                <path d="${p}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="drop-shadow(0 0 7px ${color}77)"/>
+                <g class="morph-label">
+                  <text x="0" y="0" fill="${color}" font-size="14" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>
+                </g>
+              </g>`;
+    }
+
+    // Persistent Live-Morphing SVG for NWPGCL-15 (Stages 0..4)
+    function buildNwpgclMorphSvg(stageNum = 0) {
+      return `
+        <svg id="nwpgclSvg" class="stage-${stageNum}" width="530" height="320" viewBox="0 0 530 320" fill="none">
+          <!-- ===== STAGE 0 WIRES: Original Textbook Circuit ===== -->
+          <g class="morph-wire-layer wire-s0">
+            <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="126" y1="60" x2="212" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="268" y1="60" x2="362" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="418" y1="60" x2="465" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="172" y1="60" x2="172" y2="98" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="172" y1="154" x2="172" y2="195" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="84" y1="195" x2="35" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="140" y1="195" x2="206" y2="195" stroke="#F472B6" stroke-width="2.8"/>
+            <line x1="262" y1="195" x2="310" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="310" y1="60" x2="310" y2="98" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="310" y1="154" x2="310" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="465" y1="60" x2="465" y2="124" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="465" y1="180" x2="465" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="465" y1="270" x2="60" y2="270" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <line x1="60" y1="270" x2="60" y2="195" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <circle cx="172" cy="60" r="5" fill="#38BDF8"/>
+            <circle cx="310" cy="60" r="5" fill="#38BDF8"/>
+            <circle cx="172" cy="195" r="5" fill="#F472B6"/>
+            <circle cx="310" cy="195" r="5" fill="#10B981"/>
+            <circle cx="60" cy="195" r="5" fill="#10B981"/>
+            <text x="262" y="298" fill="#10B981" font-size="13" font-weight="800" text-anchor="middle">━━━ সম্পূর্ণ নিচের তারটিই একই নোড (b) ━━━</text>
+          </g>
+
+          <!-- ===== STAGE 1 WIRES: Rope-Morphed Parallel Redraw ===== -->
+          <g class="morph-wire-layer wire-s1">
+            <rect x="108" y="168" width="168" height="86" rx="14" fill="rgba(244,114,182,0.1)" stroke="#F472B6" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <text x="192" y="296" fill="#F472B6" font-size="13.5" font-weight="800" text-anchor="middle">12Ω ∥ 12Ω = 6Ω</text>
+            <rect x="366" y="34" width="138" height="220" rx="14" fill="rgba(168,85,247,0.1)" stroke="#A855F7" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <text x="435" y="296" fill="#C084FC" font-size="13.5" font-weight="800" text-anchor="middle">2Ω + 10Ω = 12Ω</text>
+            <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="126" y1="60" x2="228" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="284" y1="60" x2="372" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="428" y1="60" x2="465" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="192" y1="60" x2="192" y2="84" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="192" y1="140" x2="192" y2="176" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="148" y1="176" x2="236" y2="176" stroke="#F472B6" stroke-width="2.5"/>
+            <line x1="148" y1="176" x2="148" y2="184" stroke="#F472B6" stroke-width="2.5"/>
+            <line x1="148" y1="240" x2="148" y2="260" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="236" y1="176" x2="236" y2="184" stroke="#F472B6" stroke-width="2.5"/>
+            <line x1="236" y1="240" x2="236" y2="260" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="325" y1="60" x2="325" y2="132" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="325" y1="188" x2="325" y2="260" stroke="#10B981" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="465" y1="60" x2="465" y2="132" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="465" y1="188" x2="465" y2="260" stroke="#10B981" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="465" y1="260" x2="35" y2="260" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+          </g>
+
+          <!-- ===== STAGE 2 WIRES: After 12||12->6Ω and 2+10->12Ω ===== -->
+          <g class="morph-wire-layer wire-s2">
+            <rect x="150" y="76" width="92" height="172" rx="14" fill="rgba(56,189,248,0.1)" stroke="#38BDF8" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <text x="196" y="294" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="middle">4Ω + 6Ω = 10Ω</text>
+            <rect x="296" y="102" width="178" height="122" rx="14" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <text x="385" y="294" fill="#10B981" font-size="13.5" font-weight="800" text-anchor="middle">24∥12 = 8Ω ➔ +2Ω = 10Ω</text>
+            <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="126" y1="60" x2="240" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="296" y1="60" x2="432" y2="60" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="192" y1="60" x2="192" y2="84" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="192" y1="140" x2="192" y2="178" stroke="#F472B6" stroke-width="2.5"/>
+            <line x1="192" y1="234" x2="192" y2="260" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="340" y1="60" x2="340" y2="132" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="340" y1="188" x2="340" y2="260" stroke="#10B981" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="432" y1="60" x2="432" y2="132" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="432" y1="188" x2="432" y2="260" stroke="#10B981" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="432" y1="260" x2="35" y2="260" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+          </g>
+
+          <!-- ===== STAGE 3 WIRES: Two 10Ω Parallel Branches ===== -->
+          <g class="morph-wire-layer wire-s3">
+            <rect x="160" y="102" width="230" height="122" rx="16" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <text x="275" y="294" fill="#10B981" font-size="15" font-weight="800" text-anchor="middle">10Ω ∥ 10Ω = 5Ω</text>
+            <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
+            <line x1="126" y1="60" x2="340" y2="60" stroke="#00F0FF" stroke-width="3" class="ckt-flow"/>
+            <line x1="210" y1="60" x2="210" y2="132" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="210" y1="188" x2="210" y2="260" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="340" y1="60" x2="340" y2="132" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="340" y1="188" x2="340" y2="260" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="340" y1="260" x2="35" y2="260" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+          </g>
+
+          <!-- ===== STAGE 4 WIRES: Final Simple Series 7Ω + 5Ω = 12Ω ===== -->
+          <g class="morph-wire-layer wire-s4">
+            <rect x="60" y="28" width="265" height="218" rx="18" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="7 5" class="ckt-box-pulse"/>
+            <text x="192" y="294" fill="#10B981" font-size="16" font-weight="900" text-anchor="middle">🏆 7Ω + 5Ω = 12 Ω (Ans.)</text>
+            <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="126" y1="60" x2="275" y2="60" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="275" y1="60" x2="275" y2="130" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="275" y1="190" x2="275" y2="260" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="275" y1="260" x2="35" y2="260" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+          </g>
+
+          <!-- ===== PERSISTENT MORPHING RESISTORS (Smooth GPU Glide & Rotate!) ===== -->
+          ${cktMorphRes('r-7', '7Ω', '#FACC15')}
+          ${cktMorphRes('r-4', '4Ω', '#38BDF8')}
+          ${cktMorphRes('r-12l', '12Ω', '#F472B6')}
+          ${cktMorphRes('r-12r', '12Ω', '#F472B6')}
+          ${cktMorphRes('r-6', '6Ω', '#F472B6')}
+          ${cktMorphRes('r-10l', '10Ω', '#38BDF8')}
+          ${cktMorphRes('r-2a', '2Ω', '#00F0FF')}
+          ${cktMorphRes('r-24', '24Ω', '#38BDF8')}
+          ${cktMorphRes('r-2b', '2Ω', '#A855F7')}
+          ${cktMorphRes('r-10s', '10Ω', '#A855F7')}
+          ${cktMorphRes('r-12s', '12Ω', '#A855F7')}
+          ${cktMorphRes('r-10r', '10Ω', '#10B981')}
+          ${cktMorphRes('r-5', '5Ω', '#10B981')}
+
+          <!-- ===== TERMINALS a & b ===== -->
+          <g transform="translate(35, 60)">
+            <circle cx="0" cy="0" r="6.5" fill="#FACC15" class="ckt-node-pulse"/>
+            <text x="-18" y="6" fill="#FACC15" font-size="18" font-weight="900">a</text>
+          </g>
+          <g class="morph-b-node">
+            <circle cx="0" cy="0" r="6.5" fill="#10B981" class="ckt-node-pulse"/>
+            <text x="-18" y="6" fill="#10B981" font-size="18" font-weight="900">b</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function replayCurrentMorph() {
+      const svg = document.getElementById('nwpgclSvg');
+      const scene = currentProject && currentProject.scenes[currentSceneIndex];
+      if (!svg || !scene || typeof scene.morphStage !== 'number' || scene.morphStage <= 0) return;
+      const prevStage = scene.morphStage - 1;
+      svg.className.baseVal = `stage-${prevStage}`;
+      void svg.getBoundingClientRect();
+      setTimeout(() => {
+        svg.className.baseVal = `stage-${scene.morphStage}`;
+      }, 220);
+    }
+
     // PRELOADED EDUCATIONAL PROJECTS
     let defaultProjects = [
       {
@@ -1567,229 +1866,134 @@
         scenes: [
           {
             title: "প্রবলেম ১ (NWPGCL-15): মূল সার্কিট ও নোড পরিচিতি",
+            morphGroup: "nwpgcl15",
+            morphStage: 0,
             script: "আসসালামু আলাইকুম! আজ আমরা EEE জব এক্সামের খুবই গুরুত্বপূর্ণ তিনটি ইকুইভ্যালেন্ট রেজিস্ট্যান্স বা তুল্য রোধের সার্কিট একদম অ্যানিমেশনের মাধ্যমে সহজে সমাধান করব। প্রথমেই দেখছি NWPGCL-15 এ আসা সার্কিটটি—আমাদের a এবং b প্রান্তের মধ্যে মোট রোধ R_ab বের করতে হবে। একটু খেয়াল করলেই দেখবেন, নিচের দুটি ১২ ওহম রোধ কিন্তু সরাসরি একই b নোডে যুক্ত আছে!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
-                <div style="flex:0.95; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.14); color:var(--accent); font-size:13px; font-weight:800; align-self:flex-start;">⚡ প্রবলেম ১ • NWPGCL-15</span>
-                  <h1 style="font-weight:800; color:#FFF;">a–b প্রান্তের তুল্য রোধ (R<sub>ab</sub>) নির্ণয়</h1>
-                  <p style="color:var(--text-secondary);">সার্কিট দেখে ঘাবড়ানোর কিছু নেই! আগে একই রঙের নোডগুলো চিনে নিলেই কোন রোধ সিরিজ আর কোনটা প্যারালাল—তা চোখের পলকে ধরা পড়ে।</p>
-                  <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-                    <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #38BDF8; font-size:14px; color:#E2E8F0;">
-                      🔵 <strong style="color:#38BDF8;">নোড b (নিচের তার):</strong> দুইটি 12Ω, 24Ω এবং 10Ω — সবই একসাথে b-তে যুক্ত!
-                    </div>
-                    <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #F472B6; font-size:14px; color:#E2E8F0;">
-                      🎯 <strong style="color:#F472B6;">লক্ষ্য:</strong> ডান দিক ও নিচের দিক থেকে ধাপে ধাপে সার্কিট ছোট করা।
-                    </div>
-                  </div>
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.14); color:var(--accent); font-size:13px; font-weight:800; align-self:flex-start;">⚡ প্রবলেম ১ • NWPGCL-15</span>
+              <h1 style="font-weight:800; color:#FFF;">a–b প্রান্তের তুল্য রোধ (R<sub>ab</sub>) নির্ণয়</h1>
+              <p style="color:var(--text-secondary);">সার্কিট দেখে ঘাবড়ানোর কিছু নেই! আগে একই রঙের নোডগুলো চিনে নিলেই কোন রোধ সিরিজ আর কোনটা প্যারালাল—তা চোখের পলকে ধরা পড়ে।</p>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+                <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #10B981; font-size:14px; color:#E2E8F0;">
+                  🟢 <strong style="color:#10B981;">নোড b (সবুজ রশি):</strong> দুইটি 12Ω, 24Ω এবং 10Ω — সবই একসাথে b-তে যুক্ত!
                 </div>
-                <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">
-                  <svg width="520" height="320" viewBox="0 0 520 320" fill="none">
-                    <!-- Main Wires (Current flows a -> right -> down branches -> bottom rail right-to-left -> up to b) -->
-                    <line x1="40" y1="60" x2="72" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
-                    <line x1="128" y1="60" x2="205" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <line x1="261" y1="60" x2="355" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <line x1="411" y1="60" x2="465" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- Vertical drop 4 ohm (downward) -->
-                    <line x1="168" y1="60" x2="168" y2="95" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
-                    <line x1="168" y1="151" x2="168" y2="195" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
-                    <!-- Middle horizontal 12 ohm & 12 ohm -->
-                    <line x1="78" y1="195" x2="40" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
-                    <line x1="134" y1="195" x2="202" y2="195" stroke="#F472B6" stroke-width="2.8"/>
-                    <line x1="258" y1="195" x2="310" y2="195" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- Vertical drop 24 ohm (downward) -->
-                    <line x1="310" y1="60" x2="310" y2="95" stroke="#38BDF8" stroke-width="2.5" class="ckt-flow"/>
-                    <line x1="310" y1="151" x2="310" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- Vertical drop 10 ohm (downward) -->
-                    <line x1="465" y1="60" x2="465" y2="120" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
-                    <line x1="465" y1="176" x2="465" y2="270" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- Bottom common b-rail (Right -> Left -> Up into b) -->
-                    <line x1="465" y1="270" x2="60" y2="270" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    <line x1="60" y1="270" x2="60" y2="195" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    <!-- Resistors -->
-                    ${cktResH(72, 60, '7Ω', '#FACC15', -16)}
-                    ${cktResH(205, 60, '2Ω', '#00F0FF', -16)}
-                    ${cktResH(355, 60, '2Ω', '#A855F7', -16)}
-                    ${cktResV(168, 95, '4Ω', '#38BDF8', 16)}
-                    ${cktResV(310, 95, '24Ω', '#38BDF8', 16)}
-                    ${cktResV(465, 120, '10Ω', '#A855F7', -16)}
-                    ${cktResH(78, 195, '12Ω', '#F472B6', 26)}
-                    ${cktResH(202, 195, '12Ω', '#F472B6', 26)}
-                    <!-- Terminal Nodes -->
-                    <circle cx="40" cy="60" r="6" fill="#FACC15" class="ckt-node-pulse"/>
-                    <text x="22" y="65" fill="#FACC15" font-size="18" font-weight="900">a</text>
-                    <circle cx="40" cy="195" r="6" fill="#10B981" class="ckt-node-pulse"/>
-                    <text x="22" y="200" fill="#10B981" font-size="18" font-weight="900">b</text>
-                    <circle cx="168" cy="60" r="5" fill="#38BDF8"/>
-                    <circle cx="310" cy="60" r="5" fill="#38BDF8"/>
-                    <circle cx="168" cy="195" r="5" fill="#F472B6"/>
-                    <circle cx="310" cy="195" r="5" fill="#10B981"/>
-                    <circle cx="60" cy="195" r="5" fill="#10B981"/>
-                    <text x="260" y="298" fill="#10B981" font-size="13" font-weight="800" text-anchor="middle">━━━ সম্পূর্ণ নিচের তারটিই একই নোড (b) ━━━</text>
-                  </svg>
+                <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #F472B6; font-size:14px; color:#E2E8F0;">
+                  🎯 <strong style="color:#F472B6;">লক্ষ্য:</strong> পরের ধাপে দেখুন রশিটা কীভাবে সোজা হয়ে 12Ω দুটি প্যারালালে চলে আসে!
                 </div>
               </div>
-            `
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="nwpgcl15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
+                  <div id="morphLeftPanel" style="flex:0.95; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">${buildNwpgclMorphSvg(0)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ১ • ধাপ ১: রি-ড্র, (12∥12) ও (2+10)",
-            script: "এবার সার্কিটটা একটু সোজা করে রি-ড্র করে দেখুন! নিচের দুটি ১২ ওহম রোধ একই দুটি বিন্দুর মাঝে থাকায় তারা প্যারালাল—তাই ১২ প্যারালাল ১২ সমান ৬ ওহম। আর একদম ডানপাশে দেখুন, ২ ওহম আর ১০ ওহম একই তারে সিরিজে আছে—তাই ২ যোগ ১০ সমান ১২ ওহম!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
-                <div style="flex:0.95; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(244,114,182,0.16); color:#F472B6; font-size:13px; font-weight:800; align-self:flex-start;">🔧 ধাপ ১ • সহজ রি-ড্র</span>
-                  <h1 style="font-weight:800; color:#FFF;">প্রথম দুটি গ্রুপ ছোট করি</h1>
-                  <div class="bob" style="padding:12px 16px; border-radius:14px; background:rgba(244,114,182,0.1); border:1.5px solid #F472B6;">
-                    <div style="font-size:13px; color:#F472B6; font-weight:700;">প্যারালাল গ্রুপ (নিচে):</div>
-                    <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">12Ω ∥ 12Ω = 6 Ω</div>
-                  </div>
-                  <div class="bob" style="padding:12px 16px; border-radius:14px; background:rgba(168,85,247,0.12); border:1.5px solid #A855F7; animation-delay:0.8s;">
-                    <div style="font-size:13px; color:#C084FC; font-weight:700;">সিরিজ গ্রুপ (ডানে):</div>
-                    <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">2Ω + 10Ω = 12 Ω</div>
-                  </div>
-                </div>
-                <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">
-                  <svg width="520" height="320" viewBox="0 0 520 320" fill="none">
-                    <!-- Highlight Box 1: 12||12 -->
-                    <rect x="115" y="168" width="165" height="96" rx="14" fill="rgba(244,114,182,0.1)" stroke="#F472B6" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-                    <text x="197" y="286" fill="#F472B6" font-size="14" font-weight="800" text-anchor="middle">12Ω ∥ 12Ω = 6Ω</text>
-                    <!-- Highlight Box 2: 2+10 -->
-                    <rect x="358" y="34" width="138" height="225" rx="14" fill="rgba(168,85,247,0.1)" stroke="#A855F7" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-                    <text x="427" y="286" fill="#C084FC" font-size="14" font-weight="800" text-anchor="middle">2Ω + 10Ω = 12Ω</text>
-                    <!-- Redrawn Clean Circuit -->
-                    <line x1="35" y1="60" x2="65" y2="60" stroke="#94A3B8" stroke-width="2.8"/>
-                    <line x1="121" y1="60" x2="225" y2="60" stroke="#38BDF8" stroke-width="2.8"/>
-                    <line x1="281" y1="60" x2="372" y2="60" stroke="#38BDF8" stroke-width="2.8"/>
-                    <line x1="428" y1="60" x2="465" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- 4 ohm vertical -->
-                    <line x1="196" y1="60" x2="196" y2="84" stroke="#94A3B8" stroke-width="2.5"/>
-                    <line x1="196" y1="140" x2="196" y2="178" stroke="#94A3B8" stroke-width="2.5"/>
-                    <!-- Parallel 12 & 12 below 4 ohm -->
-                    <line x1="145" y1="178" x2="247" y2="178" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="145" y1="178" x2="145" y2="190" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="145" y1="246" x2="145" y2="262" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="247" y1="178" x2="247" y2="190" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="247" y1="246" x2="247" y2="262" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 24 ohm vertical -->
-                    <line x1="325" y1="60" x2="325" y2="122" stroke="#94A3B8" stroke-width="2.5"/>
-                    <line x1="325" y1="178" x2="325" y2="262" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 10 ohm vertical -->
-                    <line x1="465" y1="60" x2="465" y2="122" stroke="#A855F7" stroke-width="2.5" class="ckt-flow"/>
-                    <line x1="465" y1="178" x2="465" y2="262" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- Bottom rail b (Right -> Left back to b) -->
-                    <line x1="465" y1="262" x2="35" y2="262" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    <!-- Resistors -->
-                    ${cktResH(65, 60, '7Ω', '#FACC15', -16)}
-                    ${cktResH(225, 60, '2Ω', '#00F0FF', -16)}
-                    ${cktResH(372, 60, '2Ω', '#A855F7', -16)}
-                    ${cktResV(196, 84, '4Ω', '#38BDF8', 16)}
-                    ${cktResV(145, 190, '12Ω', '#F472B6', -14)}
-                    ${cktResV(247, 190, '12Ω', '#F472B6', 14)}
-                    ${cktResV(325, 122, '24Ω', '#38BDF8', 14)}
-                    ${cktResV(465, 122, '10Ω', '#A855F7', -14)}
-                    <circle cx="35" cy="60" r="6" fill="#FACC15"/>
-                    <text x="18" y="65" fill="#FACC15" font-size="18" font-weight="900">a</text>
-                    <circle cx="35" cy="262" r="6" fill="#10B981"/>
-                    <text x="18" y="267" fill="#10B981" font-size="18" font-weight="900">b</text>
-                  </svg>
-                </div>
+            title: "প্রবলেম ১ • ধাপ ১: রশি সোজা করে রি-ড্র (12∥12 ও 2+10)",
+            morphGroup: "nwpgcl15",
+            morphStage: 1,
+            script: "দেখুন তো চোখের সামনে কী ঘটল! নিচের সবুজ তারটা রশির মতো টেনে সোজা করতেই দুটি ১২ ওহম রোধ ঘুরে গিয়ে একদম পাশাপাশি প্যারালাল হয়ে দাঁড়িয়ে গেল! আর ডানপাশে ২ ওহম আর ১০ ওহম একই তারে সিরিজে আছে।",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(244,114,182,0.16); color:#F472B6; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ১ • স্লো-মোশন রি-ড্র</span>
+              <h1 style="font-weight:800; color:#FFF;">12Ω দুটি ঘুরে প্যারালালে এল!</h1>
+              <div class="bob" style="padding:12px 16px; border-radius:14px; background:rgba(244,114,182,0.1); border:1.5px solid #F472B6;">
+                <div style="font-size:13px; color:#F472B6; font-weight:700;">প্যারালাল গ্রুপ (নিচে):</div>
+                <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">12Ω ∥ 12Ω = 6 Ω</div>
               </div>
-            `
+              <div class="bob" style="padding:12px 16px; border-radius:14px; background:rgba(168,85,247,0.12); border:1.5px solid #A855F7; animation-delay:0.8s;">
+                <div style="font-size:13px; color:#C084FC; font-weight:700;">সিরিজ গ্রুপ (ডানে):</div>
+                <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">2Ω + 10Ω = 12 Ω</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="nwpgcl15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
+                  <div id="morphLeftPanel" style="flex:0.95; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">${buildNwpgclMorphSvg(1)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ১ • ধাপ ২: (4+6) এবং 2 + (24∥12)",
-            script: "অসাধারণ! এখন সার্কিটটা আরও ছোট হয়ে গেল। বাম শাখায় ৪ ওহম আর ৬ ওহম সিরিজে যুক্ত হয়ে হয় ১০ ওহম। আর ডান শাখায় ২৪ ওহম ও ১২ ওহম প্যারালাল হয়ে হয় ৮ ওহম—তার সাথে উপরের ২ ওহম যোগ করলে সেটাও হয়ে যায় ১০ ওহম!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
-                <div style="flex:0.95; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(56,189,248,0.16); color:#38BDF8; font-size:13px; font-weight:800; align-self:flex-start;">⚙️ ধাপ ২ • শাখা সরলীকরণ</span>
-                  <h1 style="font-weight:800; color:#FFF;">দুই শাখাই এখন 10 Ω!</h1>
-                  <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #38BDF8;">
-                    <div style="font-size:13px; color:#38BDF8; font-weight:700;">বাম শাখা (সিরিজ):</div>
-                    <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">4Ω + 6Ω = 10 Ω</div>
-                  </div>
-                  <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #10B981;">
-                    <div style="font-size:13px; color:#10B981; font-weight:700;">ডান শাখা (প্যারালাল + সিরিজ):</div>
-                    <div style="font-size:18px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">24Ω ∥ 12Ω = 8 Ω</div>
-                    <div style="font-size:18px; font-weight:800; color:#10B981; font-family:'Fira Code', monospace; margin-top:4px;">➔ 2Ω + 8Ω = 10 Ω</div>
-                  </div>
-                </div>
-                <div style="flex:1.2; display:flex; justify-content:center; align-items:center;">
-                  <svg width="500" height="310" viewBox="0 0 500 310" fill="none">
-                    <!-- Highlight Left Branch -->
-                    <rect x="155" y="75" width="90" height="175" rx="14" fill="rgba(56,189,248,0.1)" stroke="#38BDF8" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-                    <text x="200" y="278" fill="#38BDF8" font-size="14" font-weight="800" text-anchor="middle">4+6 = 10Ω</text>
-                    <!-- Highlight Right Parallel 24||12 -->
-                    <rect x="315" y="88" width="150" height="150" rx="14" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-                    <text x="390" y="278" fill="#10B981" font-size="14" font-weight="800" text-anchor="middle">24∥12 = 8Ω ➔ +2 = 10Ω</text>
-                    <!-- Wires -->
-                    <line x1="35" y1="60" x2="70" y2="60" stroke="#94A3B8" stroke-width="2.8"/>
-                    <line x1="126" y1="60" x2="255" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <line x1="311" y1="60" x2="430" y2="60" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- 4 & 6 series -->
-                    <line x1="200" y1="60" x2="200" y2="85" stroke="#38BDF8" stroke-width="2.5"/>
-                    <line x1="200" y1="141" x2="200" y2="168" stroke="#38BDF8" stroke-width="2.5"/>
-                    <line x1="200" y1="224" x2="200" y2="255" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 24 & 12 parallel -->
-                    <line x1="345" y1="60" x2="345" y2="115" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="345" y1="171" x2="345" y2="255" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="430" y1="60" x2="430" y2="115" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="430" y1="171" x2="430" y2="255" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- Bottom rail (Right -> Left back to b) -->
-                    <line x1="430" y1="255" x2="35" y2="255" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    ${cktResH(70, 60, '7Ω', '#FACC15', -16)}
-                    ${cktResH(255, 60, '2Ω', '#10B981', -16)}
-                    ${cktResV(200, 85, '4Ω', '#38BDF8', 14)}
-                    ${cktResV(200, 168, '6Ω', '#F472B6', 14)}
-                    ${cktResV(345, 115, '24Ω', '#38BDF8', -12)}
-                    ${cktResV(430, 115, '12Ω', '#A855F7', 12)}
-                    <circle cx="35" cy="60" r="6" fill="#FACC15"/>
-                    <text x="18" y="65" fill="#FACC15" font-size="18" font-weight="900">a</text>
-                    <circle cx="35" cy="255" r="6" fill="#10B981"/>
-                    <text x="18" y="260" fill="#10B981" font-size="18" font-weight="900">b</text>
-                  </svg>
-                </div>
+            title: "প্রবলেম ১ • ধাপ ২: মার্জ হয়ে 6Ω ও 12Ω তৈরি!",
+            morphGroup: "nwpgcl15",
+            morphStage: 2,
+            script: "এবার দেখুন, দুটি ১২ ওহম একসাথে মিশে গিয়ে হয়ে গেল একটি মাত্র ৬ ওহম রোধ! আর ডানপাশের ২ ওহম ও ১০ ওহম মিলে হয়ে গেল ১২ ওহম। এখন বামে ৪ ও ৬ সিরিজে, আর ডানে ২৪ ও ১২ প্যারালালে!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(56,189,248,0.16); color:#38BDF8; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ২ • প্রথম মার্জ সম্পন্ন</span>
+              <h1 style="font-weight:800; color:#FFF;">এবার পরের দুটি গ্রুপ মেলাই</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #38BDF8;">
+                <div style="font-size:13px; color:#38BDF8; font-weight:700;">বাম শাখা (সিরিজ):</div>
+                <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">4Ω + 6Ω = 10 Ω</div>
               </div>
-            `
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #10B981;">
+                <div style="font-size:13px; color:#10B981; font-weight:700;">ডান শাখা (প্যারালাল + সিরিজ):</div>
+                <div style="font-size:18px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">24Ω ∥ 12Ω = 8 Ω</div>
+                <div style="font-size:18px; font-weight:800; color:#10B981; font-family:'Fira Code', monospace; margin-top:4px;">➔ 2Ω + 8Ω = 10 Ω</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="nwpgcl15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
+                  <div id="morphLeftPanel" style="flex:0.95; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">${buildNwpgclMorphSvg(2)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ১ • চূড়ান্ত উত্তর: R_ab = 12 Ω (NWPGCL-15)",
-            script: "এবার শেষ ধাপ! দুটি ১০ ওহম রোধ প্যারালাল থাকায় ১০ প্যারালাল ১০ সমান ৫ ওহম। আর একদম শুরুতে যে ৭ ওহম সিরিজে ছিল, তার সাথে এই ৫ ওহম যোগ করলেই আমাদের ফাইনাল উত্তর চলে এল—R_ab সমান ১২ ওহম!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:28px;">
-                <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ NWPGCL-15 • সম্পূর্ণ সমাধান</span>
-                  <h1 style="font-weight:800; color:#FFF;">চূড়ান্ত উত্তর: <span style="color:#10B981;">R<sub>ab</sub> = 12 Ω</span></h1>
-                  <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:14px 18px; font-family:'Fira Code', monospace; font-size:14px; line-height:1.85; color:#E2E8F0;">
-                    <div>R<sub>ab</sub> = 7 + [ (4 + 12∥12) ∥ (2 + 24∥(2+10)) ]</div>
-                    <div style="color:#38BDF8;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + [ (4 + 6) ∥ (2 + 24∥12) ]</div>
-                    <div style="color:#C084FC;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + [ 10 ∥ 10 ]</div>
-                    <div style="color:#10B981; font-size:18px; font-weight:800;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + 5 = 12 Ω (Ans.)</div>
-                  </div>
-                </div>
-                <div style="flex:1; display:flex; justify-content:center; align-items:center;">
-                  <svg width="420" height="280" viewBox="0 0 420 280" fill="none">
-                    <!-- Final simple 7 + (10||10) -->
-                    <line x1="40" y1="70" x2="90" y2="70" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
-                    <line x1="146" y1="70" x2="340" y2="70" stroke="#00F0FF" stroke-width="3" class="ckt-flow"/>
-                    <line x1="230" y1="70" x2="230" y2="115" stroke="#38BDF8" stroke-width="2.8"/>
-                    <line x1="230" y1="171" x2="230" y2="215" stroke="#10B981" stroke-width="2.8"/>
-                    <line x1="340" y1="70" x2="340" y2="115" stroke="#10B981" stroke-width="2.8"/>
-                    <line x1="340" y1="171" x2="340" y2="215" stroke="#10B981" stroke-width="2.8"/>
-                    <line x1="340" y1="215" x2="40" y2="215" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
-                    <rect x="195" y="96" width="185" height="100" rx="14" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
-                    <text x="287" y="246" fill="#10B981" font-size="15" font-weight="800" text-anchor="middle">10Ω ∥ 10Ω = 5Ω</text>
-                    ${cktResH(90, 70, '7Ω', '#FACC15', -16)}
-                    ${cktResV(230, 115, '10Ω', '#38BDF8', -12)}
-                    ${cktResV(340, 115, '10Ω', '#10B981', 12)}
-                    <circle cx="40" cy="70" r="7" fill="#FACC15" class="ckt-node-pulse"/>
-                    <text x="20" y="75" fill="#FACC15" font-size="19" font-weight="900">a</text>
-                    <circle cx="40" cy="215" r="7" fill="#10B981" class="ckt-node-pulse"/>
-                    <text x="20" y="220" fill="#10B981" font-size="19" font-weight="900">b</text>
-                  </svg>
-                </div>
+            title: "প্রবলেম ১ • ধাপ ৩: দুই শাখাই মিলে 10Ω ∥ 10Ω!",
+            morphGroup: "nwpgcl15",
+            morphStage: 3,
+            script: "অসাধারণ! ৪ ও ৬ মিলে হয়ে গেল বামপাশের ১০ ওহম, আর ডানপাশের ২৪, ১২ ও ২ মিলে হয়ে গেল আরেকটি ১০ ওহম! এখন এই দুটি ১০ ওহম একদম পাশাপাশি প্যারালালে আছে—তাই ১০ প্যারালাল ১০ সমান ৫ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.16); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ৩ • দুই শাখা 10Ω ∥ 10Ω</span>
+              <h1 style="font-weight:800; color:#FFF;">দুই শাখাই এখন 10 Ω!</h1>
+              <p style="color:var(--text-secondary);">বামের 4Ω+6Ω আর ডানের 2+(24∥12) মিলে এখন একদম সহজ দুটি সমান প্যারালাল রোধে পরিণত হয়েছে।</p>
+              <div class="bob" style="padding:14px 18px; border-radius:14px; background:rgba(16,185,129,0.12); border:1.5px solid #10B981;">
+                <div style="font-size:13px; color:#10B981; font-weight:700;">সমান রোধের প্যারালাল নিয়ম:</div>
+                <div style="font-size:22px; font-weight:900; color:#FFF; font-family:'Fira Code', monospace;">10Ω ∥ 10Ω = 5 Ω</div>
               </div>
-            `
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="nwpgcl15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
+                  <div id="morphLeftPanel" style="flex:0.95; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">${buildNwpgclMorphSvg(3)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "প্রবলেম ১ • চূড়ান্ত উত্তর: 7Ω + 5Ω = 12 Ω (NWPGCL-15)",
+            morphGroup: "nwpgcl15",
+            morphStage: 4,
+            script: "দেখুন ১০ আর ১০ মিলে একদম ছোট্ট ৫ ওহম হয়ে গেল! এবার শুরুর ৭ ওহম আর এই ৫ ওহম সরাসরি সিরিজে—যোগ করলেই আমাদের চূড়ান্ত উত্তর R_ab সমান ১২ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ NWPGCL-15 • চূড়ান্ত উত্তর</span>
+              <h1 style="font-weight:800; color:#FFF;">R<sub>ab</sub> = <span style="color:#10B981;">12 Ω</span></h1>
+              <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:12px 16px; font-family:'Fira Code', monospace; font-size:13.5px; line-height:1.8; color:#E2E8F0;">
+                <div>R<sub>ab</sub> = 7 + [ (4 + 12∥12) ∥ (2 + 24∥(2+10)) ]</div>
+                <div style="color:#38BDF8;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + [ (4 + 6) ∥ (2 + 24∥12) ]</div>
+                <div style="color:#C084FC;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + [ 10 ∥ 10 ]</div>
+                <div style="color:#10B981; font-size:17px; font-weight:900;">&nbsp;&nbsp;&nbsp;&nbsp;= 7 + 5 = 12 Ω (Ans.)</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="nwpgcl15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
+                  <div id="morphLeftPanel" style="flex:0.95; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">${buildNwpgclMorphSvg(4)}</div>
+                </div>
+              `;
+            }
           },
           {
             title: "প্রবলেম ২ (DPDC-14): সার্কিট ও 60Ω এর ট্রিক",
@@ -2411,7 +2615,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v5.5_eee_circuit_flow_fixed';
+    const STUDIO_STORAGE_VERSION = 'v5.6_eee_live_morph_circuit';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);
@@ -2712,13 +2916,32 @@
           updateKaraokeText(scene.script || '');
         }
 
-        // Render Visual with smooth animation transition
+        // Render Visual — Live Morphing if staying inside the same morphGroup!
         const viewport = document.getElementById('sceneViewport');
         if (viewport) {
-          viewport.classList.remove('scene-fade-in');
-          void viewport.offsetWidth;
-          viewport.classList.add('scene-fade-in');
-          viewport.innerHTML = scene.renderVisual ? scene.renderVisual() : buildDynamicSceneVisual(scene, currentSceneIndex, currentProject.category);
+          const existingMorph = viewport.querySelector('[data-morph-group]');
+          if (scene.morphGroup && existingMorph && existingMorph.getAttribute('data-morph-group') === scene.morphGroup) {
+            // Smoothly update left explanation panel without destroying the live SVG!
+            const leftPanel = document.getElementById('morphLeftPanel');
+            if (leftPanel && typeof scene.renderLeftPanel === 'function') {
+              leftPanel.style.opacity = '0.25';
+              leftPanel.innerHTML = scene.renderLeftPanel();
+              requestAnimationFrame(() => {
+                leftPanel.style.transition = 'opacity 0.55s ease';
+                leftPanel.style.opacity = '1';
+              });
+            }
+            // Trigger slow-motion GPU morph on the persistent SVG!
+            const morphSvg = document.getElementById('nwpgclSvg');
+            if (morphSvg && typeof scene.morphStage === 'number') {
+              morphSvg.className.baseVal = `stage-${scene.morphStage}`;
+            }
+          } else {
+            viewport.classList.remove('scene-fade-in');
+            void viewport.offsetWidth;
+            viewport.classList.add('scene-fade-in');
+            viewport.innerHTML = scene.renderVisual ? scene.renderVisual() : buildDynamicSceneVisual(scene, currentSceneIndex, currentProject.category);
+          }
         }
 
         // Buttons

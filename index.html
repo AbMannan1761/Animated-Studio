@@ -1377,6 +1377,176 @@
       color: #000;
     }
 
+    /* ===== LIVE SLOW-MOTION MORPHING: DPDC-14 (Stages 0..4) ===== */
+    #dpdcSvg.stage-0 .wire-d0 { opacity: 1; }
+    #dpdcSvg.stage-1 .wire-d1 { opacity: 1; }
+    #dpdcSvg.stage-2 .wire-d2 { opacity: 1; }
+    #dpdcSvg.stage-3 .wire-d3 { opacity: 1; }
+    #dpdcSvg.stage-4 .wire-d4 { opacity: 1; }
+
+    /* 5Ω series */
+    #dpdcSvg.stage-0 .d-5 { transform: translate(118px, 115px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-5,
+    #dpdcSvg.stage-2 .d-5,
+    #dpdcSvg.stage-3 .d-5,
+    #dpdcSvg.stage-4 .d-5 { transform: translate(118px, 80px) rotate(0deg); opacity: 1; }
+    #dpdcSvg .d-5 .morph-label { transform: translate(0px, -15px); }
+
+    /* 15Ω vertical */
+    #dpdcSvg.stage-0 .d-15 { transform: translate(185px, 200px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-15,
+    #dpdcSvg.stage-2 .d-15,
+    #dpdcSvg.stage-3 .d-15 { transform: translate(185px, 175px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-4 .d-15 { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-15 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+
+    /* 60Ω: Arching across TOP in Stage 0 -> Swings 90° down beside 15Ω in Stage 1 -> Merges in Stage 4! */
+    #dpdcSvg.stage-0 .d-60 { transform: translate(336px, 42px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-0 .d-60 .morph-label { transform: rotate(0deg) translate(0px, -15px); }
+    #dpdcSvg.stage-1 .d-60,
+    #dpdcSvg.stage-2 .d-60,
+    #dpdcSvg.stage-3 .d-60 { transform: translate(265px, 175px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-60 .morph-label,
+    #dpdcSvg.stage-2 .d-60 .morph-label,
+    #dpdcSvg.stage-3 .d-60 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+    #dpdcSvg.stage-4 .d-60 { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+
+    /* 6Ω & 12Ω parallel pair -> Merge into 4Ω in Stage 2 */
+    #dpdcSvg.stage-0 .d-6 { transform: translate(298px, 90px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-6 { transform: translate(352px, 54px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-2 .d-6,
+    #dpdcSvg.stage-3 .d-6,
+    #dpdcSvg.stage-4 .d-6 { transform: translate(365px, 80px) rotate(0deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-6 .morph-label { transform: translate(0px, -14px); }
+
+    #dpdcSvg.stage-0 .d-12 { transform: translate(298px, 140px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-12 { transform: translate(352px, 106px) rotate(0deg); opacity: 1; }
+    #dpdcSvg.stage-2 .d-12,
+    #dpdcSvg.stage-3 .d-12,
+    #dpdcSvg.stage-4 .d-12 { transform: translate(365px, 80px) rotate(0deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-12 .morph-label { transform: translate(0px, 22px); }
+
+    /* 4Ω (= 6||12): Appears in Stage 2, glides into 20Ω in Stage 3 */
+    #dpdcSvg.stage-0 .d-4,
+    #dpdcSvg.stage-1 .d-4 { transform: translate(365px, 80px) rotate(0deg) scale(0.25); opacity: 0; }
+    #dpdcSvg.stage-2 .d-4 { transform: translate(365px, 80px) rotate(0deg) scale(1); opacity: 1; }
+    #dpdcSvg.stage-3 .d-4,
+    #dpdcSvg.stage-4 .d-4 { transform: translate(360px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-4 .morph-label { transform: translate(0px, -15px); }
+
+    /* 20Ω & 80Ω parallel pair -> Merge into 16Ω in Stage 2 */
+    #dpdcSvg.stage-0 .d-20 { transform: translate(395px, 208px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-20 { transform: translate(422px, 176px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-2 .d-20,
+    #dpdcSvg.stage-3 .d-20,
+    #dpdcSvg.stage-4 .d-20 { transform: translate(455px, 176px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-20 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+
+    #dpdcSvg.stage-0 .d-80 { transform: translate(465px, 208px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-1 .d-80 { transform: translate(488px, 176px) rotate(90deg); opacity: 1; }
+    #dpdcSvg.stage-2 .d-80,
+    #dpdcSvg.stage-3 .d-80,
+    #dpdcSvg.stage-4 .d-80 { transform: translate(455px, 176px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-80 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* 16Ω (= 20||80): Appears in Stage 2, glides left into 20Ω in Stage 3 */
+    #dpdcSvg.stage-0 .d-16,
+    #dpdcSvg.stage-1 .d-16 { transform: translate(455px, 176px) rotate(90deg) scale(0.25); opacity: 0; }
+    #dpdcSvg.stage-2 .d-16 { transform: translate(455px, 176px) rotate(90deg) scale(1); opacity: 1; }
+    #dpdcSvg.stage-3 .d-16,
+    #dpdcSvg.stage-4 .d-16 { transform: translate(360px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-16 .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* 20Ω (= 4 + 16): Appears in Stage 3 beside 15Ω & 60Ω, glides left to merge into 7.5Ω in Stage 4 */
+    #dpdcSvg.stage-0 .d-20eq,
+    #dpdcSvg.stage-1 .d-20eq,
+    #dpdcSvg.stage-2 .d-20eq { transform: translate(360px, 175px) rotate(90deg) scale(0.25); opacity: 0; }
+    #dpdcSvg.stage-3 .d-20eq { transform: translate(360px, 175px) rotate(90deg) scale(1); opacity: 1; }
+    #dpdcSvg.stage-4 .d-20eq { transform: translate(270px, 175px) rotate(90deg) scale(0.3); opacity: 0; }
+    #dpdcSvg .d-20eq .morph-label { transform: rotate(-90deg) translate(28px, 5px); }
+
+    /* 7.5Ω (= 15||60||20): Final merged branch in Stage 4! */
+    #dpdcSvg.stage-0 .d-75,
+    #dpdcSvg.stage-1 .d-75,
+    #dpdcSvg.stage-2 .d-75,
+    #dpdcSvg.stage-3 .d-75 { transform: translate(270px, 175px) rotate(90deg) scale(0.25); opacity: 0; }
+    #dpdcSvg.stage-4 .d-75 { transform: translate(270px, 175px) rotate(90deg) scale(1.1); opacity: 1; }
+    #dpdcSvg .d-75 .morph-label { transform: rotate(-90deg) translate(32px, 5px); }
+
+    /* ===== LIVE SLOW-MOTION MORPHING: PGCB-15 (Stages 0..3) ===== */
+    #pgcbSvg.stage-0 .wire-p0 { opacity: 1; }
+    #pgcbSvg.stage-1 .wire-p1 { opacity: 1; }
+    #pgcbSvg.stage-2 .wire-p2 { opacity: 1; }
+    #pgcbSvg.stage-3 .wire-p3 { opacity: 1; }
+
+    #pgcbSvg .p-10 { transform: translate(92px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg .p-10 .morph-label { transform: translate(0px, -15px); }
+
+    #pgcbSvg.stage-0 .p-1a { transform: translate(232px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-1a { transform: translate(250px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-1a { transform: translate(275px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-3 .p-1a { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-1a .morph-label { transform: translate(0px, -15px); }
+
+    #pgcbSvg.stage-0 .p-1b { transform: translate(385px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-1b { transform: translate(420px, 60px) rotate(0deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-1b,
+    #pgcbSvg.stage-3 .p-1b { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-1b .morph-label { transform: translate(0px, -15px); }
+
+    #pgcbSvg.stage-0 .p-3 { transform: translate(162px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-3 { transform: translate(145px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-3,
+    #pgcbSvg.stage-3 .p-3 { transform: translate(195px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-3 .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
+
+    /* Diagonal 6Ω untangles from 54deg cross -> Vertical 90deg beside 3Ω -> Merges into 2Ω! */
+    #pgcbSvg.stage-0 .p-6 { transform: translate(218px, 128px) rotate(54deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-6 .morph-label { transform: rotate(-54deg) translate(20px, -8px); }
+    #pgcbSvg.stage-1 .p-6 { transform: translate(205px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-6 .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+    #pgcbSvg.stage-2 .p-6,
+    #pgcbSvg.stage-3 .p-6 { transform: translate(195px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+
+    /* Diagonal 12Ω untangles from -54deg cross -> Vertical 90deg beside 4Ω -> Merges into 2Ω! */
+    #pgcbSvg.stage-0 .p-12 { transform: translate(248px, 185px) rotate(-54deg); opacity: 1; }
+    #pgcbSvg.stage-0 .p-12 .morph-label { transform: rotate(54deg) translate(22px, 14px); }
+    #pgcbSvg.stage-1 .p-12 { transform: translate(310px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-12 .morph-label { transform: rotate(-90deg) translate(-28px, 5px); }
+    #pgcbSvg.stage-2 .p-12,
+    #pgcbSvg.stage-3 .p-12 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+
+    #pgcbSvg.stage-0 .p-4 { transform: translate(308px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-4 { transform: translate(375px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-4,
+    #pgcbSvg.stage-3 .p-4 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-4 .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+
+    #pgcbSvg.stage-0 .p-5 { transform: translate(462px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-1 .p-5 { transform: translate(462px, 155px) rotate(90deg); opacity: 1; }
+    #pgcbSvg.stage-2 .p-5,
+    #pgcbSvg.stage-3 .p-5 { transform: translate(345px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-5 .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
+
+    /* Merged 2Ω (A-G) & 2Ω (B-G) in Stage 2 -> Merge into 1.2Ω in Stage 3! */
+    #pgcbSvg.stage-0 .p-2l,
+    #pgcbSvg.stage-1 .p-2l { transform: translate(195px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
+    #pgcbSvg.stage-2 .p-2l { transform: translate(195px, 155px) rotate(90deg) scale(1); opacity: 1; }
+    #pgcbSvg.stage-3 .p-2l { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-2l .morph-label { transform: rotate(-90deg) translate(-24px, 5px); }
+
+    #pgcbSvg.stage-0 .p-2r,
+    #pgcbSvg.stage-1 .p-2r { transform: translate(345px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
+    #pgcbSvg.stage-2 .p-2r { transform: translate(345px, 155px) rotate(90deg) scale(1); opacity: 1; }
+    #pgcbSvg.stage-3 .p-2r { transform: translate(265px, 155px) rotate(90deg) scale(0.3); opacity: 0; }
+    #pgcbSvg .p-2r .morph-label { transform: rotate(-90deg) translate(24px, 5px); }
+
+    #pgcbSvg.stage-0 .p-12f,
+    #pgcbSvg.stage-1 .p-12f,
+    #pgcbSvg.stage-2 .p-12f { transform: translate(265px, 155px) rotate(90deg) scale(0.25); opacity: 0; }
+    #pgcbSvg.stage-3 .p-12f { transform: translate(265px, 155px) rotate(90deg) scale(1.1); opacity: 1; }
+    #pgcbSvg .p-12f .morph-label { transform: rotate(-90deg) translate(32px, 5px); }
+
     /* SPEAKER NOTE / TELEPROMPTER BOX - ALWAYS VISIBLE ABOVE TASKBAR */
     .teleprompter-box {
       flex-shrink: 0;
@@ -2067,26 +2237,26 @@
   <script>
     // SVG CIRCUIT HELPERS (Clean GPU-Friendly Zigzag Resistors & DC Battery)
     function cktResH(x, y, label, color = '#00F0FF', labelYOffset = -14) {
-      const p = `M ${x} ${y} L ${x + 8} ${y} L ${x + 12} ${y - 8} L ${x + 20} ${y + 8} L ${x + 28} ${y - 8} L ${x + 36} ${y + 8} L ${x + 44} ${y - 8} L ${x + 48} ${y} L ${x + 56} ${y}`;
+      const p = `M ${x} ${y} L ${x   + 8} ${y} L $ { x + 12}   ${y - 8}   L ${x +   20} ${y  +  8} L $ { x + 28}  $ {y - 8}   L ${x +  3 6} ${y  +  8} L ${ x  + 44} ${y - 8 }  L ${x + 48} ${y} L ${x + 56} ${y}`;
       return `<path d="${p}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-              <text x="${x + 28}" y="${y + labelYOffset}" fill="${color}" font-size="14" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>`;
+                <text x="${x + 28}" y="${y + labelYOffset}" fill="${color}" font-size="14" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">${label}</text>`;
     }
 
     function cktResV(x, y, label, color = '#00F0FF', labelXOffset = 22) {
-      const p = `M ${x} ${y} L ${x} ${y + 8} L ${x - 8} ${y + 12} L ${x + 8} ${y + 20} L ${x - 8} ${y + 28} L ${x + 8} ${y + 36} L ${x - 8} ${y + 44} L ${x} ${y + 48} L ${x} ${y + 56}`;
+      const   p = `M $ { x} ${y }  L ${x} $ { y + 8}   L ${x - 8 }  ${y +   12} L ${x   + 8} $ { y + 20} L   ${x -  8 } ${y + 28} L  $ {x + 8} ${y +  3 6} L ${x - 8} ${y + 44} L ${x} ${y + 48} L ${x} ${y + 56}`;
       const anchor = labelXOffset >= 0 ? 'start' : 'end';
-      return `<path d="${p}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      return `<path d="${p}" stroke="${color}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round " />
               <text x="${x + labelXOffset}" y="${y + 33}" fill="${color}" font-size="14" font-weight="800" text-anchor="${anchor}" font-family="'Fira Code', monospace">${label}</text>`;
     }
 
     function cktBatteryV(x, y, label, color = '#FACC15') {
-      return `
-        <line x1="${x}" y1="${y}" x2="${x}" y2="${y + 18}" stroke="#94A3B8" stroke-width="2.5"/>
-        <line x1="${x - 16}" y1="${y + 18}" x2="${x + 16}" y2="${y + 18}" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>
-        <line x1="${x - 8}" y1="${y + 28}" x2="${x + 8}" y2="${y + 28}" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>
-        <line x1="${x}" y1="${y + 28}" x2="${x}" y2="${y + 48}" stroke="#94A3B8" stroke-width="2.5"/>
-        <text x="${x - 22}" y="${y + 28}" fill="${color}" font-size="14" font-weight="800" text-anchor="end" font-family="'Fira Code', monospace">${label}</text>
-        <text x="${x + 18}" y="${y + 16}" fill="${color}" font-size="13" font-weight="800">+</text>
+      retu r n `
+        <line x1="${x}" y1="${y}" x2="${x}" y2="${y + 18}" s t roke="#94A3B 8 " stroke-wid t h="2.5"/>
+          <line x1="${x - 16}" y1="${y + 18}" x2="${x + 16}" y2="${y + 18}" stroke="${color}"   stroke-widt h ="3.5" strok e -linecap="r o und"/>
+        <line x1="${x - 8}" y1="${y + 28}" x2="${x + 8}" y2="${y + 28}" stroke="${color}" s t roke-width="3.5" strok e -linecap="round"/>
+        <line x1="${x}" y1="${y + 28}" x2="$ { x}" y2="${y   + 48}" stroke="#94A3B8" stroke-width="2.5"/>
+        <text x="${x - 22}" y="${y + 28}" fill="${color}" font-size="14" font-weight="800" text-anch o r="end" fon t -family="'Fira Code', monospace">${label}</text>
+        <text x="${x + 18}" y="${y   + 16}" fill = "${color}" font-size="13" font-weight="800">+</text>
         <text x="${x + 18}" y="${y + 36}" fill="#94A3B8" font-size="13" font-weight="800">−</text>
       `;
     }
@@ -2122,7 +2292,7 @@
     // Persistent Live-Morphing SVG for NWPGCL-15 (Stages 0..4)
     function buildNwpgclMorphSvg(stageNum = 0) {
       return `
-        <svg id="nwpgclSvg" class="stage-${stageNum}" width="530" height="320" viewBox="0 0 530 320" fill="none">
+        <svg id="nwpgclSvg" class="morph-svg stage-${stageNum}" width="530" height="320" viewBox="0 0 530 320" fill="none">
           <!-- ===== STAGE 0 WIRES: Original Textbook Circuit ===== -->
           <g class="morph-wire-layer wire-s0">
             <line x1="35" y1="60" x2="70" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
@@ -2243,16 +2413,243 @@
       `;
     }
 
+    // Persistent Live-Morphing SVG for DPDC-14 (Stages 0..4)
+    function buildDpdcMorphSvg(stageNum = 0) {
+      return `
+        <svg id="dpdcSvg" class="morph-svg stage-${stageNum}" width="550" height="325" viewBox="0 0 550 325" fill="none">
+          <!-- STAGE 0 WIRES: Original DPDC-14 Exam Circuit (60Ω arching over top!) -->
+          <g class="morph-wire-layer wire-d0">
+            <rect x="275" y="14" width="122" height="54" rx="12" fill="rgba(250,204,21,0.1)" stroke="#FACC15" stroke-dasharray="5 4" class="ckt-box-pulse"/>
+            <line x1="185" y1="115" x2="185" y2="42" stroke="#FACC15" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="185" y1="42" x2="308" y2="42" stroke="#FACC15" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="364" y1="42" x2="518" y2="42" stroke="#FACC15" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="518" y1="42" x2="518" y2="282" stroke="#FACC15" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="65" y1="115" x2="65" y2="172" stroke="#FACC15" stroke-width="2.5"/>
+            ${cktBatteryV(65, 172, '40V', '#FACC15')}
+            <line x1="65" y1="220" x2="65" y2="282" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="65" y1="115" x2="90" y2="115" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="146" y1="115" x2="255" y2="115" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="185" y1="115" x2="185" y2="172" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="185" y1="228" x2="185" y2="282" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="255" y1="90" x2="255" y2="140" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="342" y1="90" x2="342" y2="140" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="255" y1="90" x2="270" y2="90" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="326" y1="90" x2="342" y2="90" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="255" y1="140" x2="270" y2="140" stroke="#C084FC" stroke-width="2.4"/>
+            <line x1="326" y1="140" x2="342" y2="140" stroke="#C084FC" stroke-width="2.4"/>
+            <line x1="342" y1="115" x2="430" y2="115" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="430" y1="115" x2="430" y2="165" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="395" y1="165" x2="465" y2="165" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="395" y1="165" x2="395" y2="180" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="395" y1="236" x2="395" y2="254" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="465" y1="165" x2="465" y2="180" stroke="#38BDF8" stroke-width="2.4"/>
+            <line x1="465" y1="236" x2="465" y2="254" stroke="#38BDF8" stroke-width="2.4"/>
+            <line x1="395" y1="254" x2="465" y2="254" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="430" y1="254" x2="430" y2="282" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="518" y1="282" x2="65" y2="282" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+            <circle cx="185" cy="115" r="5.5" fill="#00F0FF"/>
+            <text x="292" y="308" fill="#FACC15" font-size="13" font-weight="800" text-anchor="middle">━━━ উপরের 60Ω নিচে নেমে 15Ω-এর প্যারালাল হবে! ━━━</text>
+          </g>
+
+          <!-- STAGE 1 WIRES: 60Ω Swung Down Beside 15Ω -->
+          <g class="morph-wire-layer wire-d1">
+            <rect x="308" y="30" width="88" height="96" rx="12" fill="rgba(244,114,182,0.1)" stroke="#F472B6" stroke-dasharray="5 4" class="ckt-box-pulse"/>
+            <rect x="394" y="132" width="122" height="96" rx="12" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="5 4" class="ckt-box-pulse"/>
+            <line x1="65" y1="80" x2="65" y2="145" stroke="#FACC15" stroke-width="2.5"/>
+            ${cktBatteryV(65, 145, '40V', '#FACC15')}
+            <line x1="65" y1="193" x2="65" y2="265" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="65" y1="80" x2="90" y2="80" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="146" y1="80" x2="315" y2="80" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="185" y1="80" x2="185" y2="147" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="185" y1="203" x2="185" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="265" y1="80" x2="265" y2="147" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="265" y1="203" x2="265" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="315" y1="54" x2="315" y2="106" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="388" y1="54" x2="388" y2="106" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="315" y1="54" x2="324" y2="54" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="380" y1="54" x2="388" y2="54" stroke="#F472B6" stroke-width="2.4"/>
+            <line x1="315" y1="106" x2="324" y2="106" stroke="#C084FC" stroke-width="2.4"/>
+            <line x1="380" y1="106" x2="388" y2="106" stroke="#C084FC" stroke-width="2.4"/>
+            <line x1="388" y1="80" x2="455" y2="80" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="455" y1="80" x2="455" y2="136" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="422" y1="136" x2="488" y2="136" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="422" y1="136" x2="422" y2="148" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="422" y1="204" x2="422" y2="222" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="488" y1="136" x2="488" y2="148" stroke="#38BDF8" stroke-width="2.4"/>
+            <line x1="488" y1="204" x2="488" y2="222" stroke="#38BDF8" stroke-width="2.4"/>
+            <line x1="422" y1="222" x2="488" y2="222" stroke="#10B981" stroke-width="2.4"/>
+            <line x1="455" y1="222" x2="455" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="455" y1="265" x2="65" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+            <text x="275" y="298" fill="#F472B6" font-size="13" font-weight="800" text-anchor="middle">6∥12 = 4Ω  &amp;  20∥80 = 16Ω</text>
+          </g>
+
+          <!-- STAGE 2 WIRES: Merged 4Ω & 16Ω in Series -->
+          <g class="morph-wire-layer wire-d2">
+            <rect x="325" y="48" width="175" height="196" rx="16" fill="rgba(16,185,129,0.09)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="65" y1="80" x2="65" y2="145" stroke="#FACC15" stroke-width="2.5"/>
+            ${cktBatteryV(65, 145, '40V', '#FACC15')}
+            <line x1="65" y1="193" x2="65" y2="265" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="65" y1="80" x2="90" y2="80" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="146" y1="80" x2="337" y2="80" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="393" y1="80" x2="455" y2="80" stroke="#10B981" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="185" y1="80" x2="185" y2="147" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="185" y1="203" x2="185" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="265" y1="80" x2="265" y2="147" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="265" y1="203" x2="265" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="455" y1="80" x2="455" y2="148" stroke="#10B981" stroke-width="2.5" class="ckt-flow"/>
+            <line x1="455" y1="204" x2="455" y2="265" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="455" y1="265" x2="65" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+            <text x="410" y="298" fill="#10B981" font-size="14" font-weight="800" text-anchor="middle">সিরিজ: 4Ω + 16Ω = 20Ω</text>
+          </g>
+
+          <!-- STAGE 3 WIRES: Three Parallel Branches 15Ω || 60Ω || 20Ω -->
+          <g class="morph-wire-layer wire-d3">
+            <rect x="148" y="114" width="256" height="122" rx="16" fill="rgba(0,240,255,0.09)" stroke="#00F0FF" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="65" y1="80" x2="65" y2="145" stroke="#FACC15" stroke-width="2.8"/>
+            ${cktBatteryV(65, 145, '40V', '#FACC15')}
+            <line x1="65" y1="193" x2="65" y2="265" stroke="#94A3B8" stroke-width="2.8"/>
+            <line x1="65" y1="80" x2="90" y2="80" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
+            <line x1="146" y1="80" x2="360" y2="80" stroke="#00F0FF" stroke-width="3" class="ckt-flow"/>
+            <line x1="185" y1="80" x2="185" y2="147" stroke="#38BDF8" stroke-width="2.6"/>
+            <line x1="185" y1="203" x2="185" y2="265" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="265" y1="80" x2="265" y2="147" stroke="#FACC15" stroke-width="2.6"/>
+            <line x1="265" y1="203" x2="265" y2="265" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="360" y1="80" x2="360" y2="147" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="360" y1="203" x2="360" y2="265" stroke="#10B981" stroke-width="2.6"/>
+            <line x1="360" y1="265" x2="65" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
+            <text x="275" y="298" fill="#00F0FF" font-size="14.5" font-weight="800" text-anchor="middle">15Ω ∥ 60Ω ∥ 20Ω = 7.5Ω</text>
+          </g>
+
+          <!-- STAGE 4 WIRES: Final 5Ω + 7.5Ω = 12.5Ω & I = 3.2A -->
+          <g class="morph-wire-layer wire-d4">
+            <rect x="44" y="42" width="290" height="236" rx="18" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="65" y1="80" x2="65" y2="145" stroke="#FACC15" stroke-width="3"/>
+            ${cktBatteryV(65, 145, '40V', '#FACC15')}
+            <line x1="65" y1="193" x2="65" y2="265" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="65" y1="80" x2="90" y2="80" stroke="#FACC15" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="146" y1="80" x2="270" y2="80" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="270" y1="80" x2="270" y2="144" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="270" y1="206" x2="270" y2="265" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="270" y1="265" x2="65" y2="265" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <text x="190" y="302" fill="#10B981" font-size="15.5" font-weight="900" text-anchor="middle">🏆 5Ω + 7.5Ω = 12.5Ω  |  I = 3.2A</text>
+          </g>
+
+          <!-- PERSISTENT MORPHING RESISTORS -->
+          ${cktMorphRes('d-5', '5Ω', '#FACC15')}
+          ${cktMorphRes('d-15', '15Ω', '#38BDF8')}
+          ${cktMorphRes('d-60', '60Ω', '#FACC15')}
+          ${cktMorphRes('d-6', '6Ω', '#F472B6')}
+          ${cktMorphRes('d-12', '12Ω', '#C084FC')}
+          ${cktMorphRes('d-4', '4Ω', '#F472B6')}
+          ${cktMorphRes('d-20', '20Ω', '#10B981')}
+          ${cktMorphRes('d-80', '80Ω', '#38BDF8')}
+          ${cktMorphRes('d-16', '16Ω', '#10B981')}
+          ${cktMorphRes('d-20eq', '20Ω', '#10B981')}
+          ${cktMorphRes('d-75', '7.5Ω', '#00F0FF')}
+        </svg>
+      `;
+    }
+
+    // Persistent Live-Morphing SVG for PGCB-15 (Stages 0..3)
+    function buildPgcbMorphSvg(stageNum = 0) {
+      return `
+        <svg id="pgcbSvg" class="morph-svg stage-${stageNum}" width="520" height="305" viewBox="0 0 520 305" fill="none">
+          <!-- STAGE 0 WIRES: Original Cross-Wired PGCB-15 -->
+          <g class="morph-wire-layer wire-p0">
+            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="120" y1="60" x2="204" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="260" y1="60" x2="357" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="413" y1="60" x2="462" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="162" y1="60" x2="162" y2="127" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="162" y1="183" x2="162" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="308" y1="60" x2="308" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="308" y1="183" x2="308" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="462" y1="60" x2="462" y2="127" stroke="#A855F7" stroke-width="2.5"/>
+            <line x1="462" y1="183" x2="462" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="162" y1="60" x2="308" y2="248" stroke="#FACC15" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <line x1="308" y1="60" x2="162" y2="248" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <line x1="462" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <circle cx="162" cy="60" r="6" fill="#FACC15"/>
+            <text x="162" y="42" fill="#FACC15" font-size="13" font-weight="900" text-anchor="middle">Node A</text>
+            <circle cx="308" cy="60" r="6" fill="#38BDF8"/>
+            <text x="308" y="42" fill="#38BDF8" font-size="13" font-weight="900" text-anchor="middle">Node B</text>
+            <text x="245" y="280" fill="#10B981" font-size="13.5" font-weight="800" text-anchor="middle">━━━ নিচের তারটি কমন গ্রাউন্ড (G) ━━━</text>
+          </g>
+
+          <!-- STAGE 1 WIRES: Cross Wires Untangled Straight into Parallel! -->
+          <g class="morph-wire-layer wire-p1">
+            <rect x="112" y="102" width="128" height="106" rx="14" fill="rgba(250,204,21,0.1)" stroke="#FACC15" stroke-dasharray="5 4" class="ckt-box-pulse"/>
+            <rect x="278" y="102" width="214" height="106" rx="14" fill="rgba(56,189,248,0.1)" stroke="#38BDF8" stroke-dasharray="5 4" class="ckt-box-pulse"/>
+            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="120" y1="60" x2="222" y2="60" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="278" y1="60" x2="392" y2="60" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="448" y1="60" x2="462" y2="60" stroke="#A855F7" stroke-width="2.8" class="ckt-flow"/>
+            <line x1="145" y1="60" x2="145" y2="127" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="145" y1="183" x2="145" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="205" y1="60" x2="205" y2="127" stroke="#FACC15" stroke-width="2.5"/>
+            <line x1="205" y1="183" x2="205" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="310" y1="60" x2="310" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="310" y1="183" x2="310" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="375" y1="60" x2="375" y2="127" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="375" y1="183" x2="375" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="462" y1="60" x2="462" y2="127" stroke="#A855F7" stroke-width="2.5"/>
+            <line x1="462" y1="183" x2="462" y2="248" stroke="#10B981" stroke-width="2.5"/>
+            <line x1="462" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <text x="175" y="280" fill="#FACC15" font-size="13.5" font-weight="800" text-anchor="middle">3∥6 = 2Ω</text>
+            <text x="385" y="280" fill="#38BDF8" font-size="13.5" font-weight="800" text-anchor="middle">12∥4∥(1+5) = 2Ω</text>
+          </g>
+
+          <!-- STAGE 2 WIRES: Merged 2Ω (left) and 1Ω + 2Ω (right) -->
+          <g class="morph-wire-layer wire-p2">
+            <rect x="155" y="34" width="230" height="190" rx="16" fill="rgba(0,240,255,0.09)" stroke="#00F0FF" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="3" class="ckt-flow"/>
+            <line x1="120" y1="60" x2="247" y2="60" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
+            <line x1="303" y1="60" x2="345" y2="60" stroke="#38BDF8" stroke-width="3" class="ckt-flow"/>
+            <line x1="195" y1="60" x2="195" y2="127" stroke="#FACC15" stroke-width="2.8"/>
+            <line x1="195" y1="183" x2="195" y2="248" stroke="#10B981" stroke-width="2.8"/>
+            <line x1="345" y1="60" x2="345" y2="127" stroke="#38BDF8" stroke-width="2.8"/>
+            <line x1="345" y1="183" x2="345" y2="248" stroke="#10B981" stroke-width="2.8"/>
+            <line x1="345" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3" class="ckt-flow"/>
+            <text x="270" y="280" fill="#00F0FF" font-size="14.5" font-weight="800" text-anchor="middle">2Ω ∥ (1Ω + 2Ω) = 2Ω ∥ 3Ω = 1.2Ω</text>
+          </g>
+
+          <!-- STAGE 3 WIRES: Final 10Ω + 1.2Ω = 11.2Ω -->
+          <g class="morph-wire-layer wire-p3">
+            <rect x="52" y="30" width="268" height="205" rx="18" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="6 4" class="ckt-box-pulse"/>
+            <line x1="28" y1="60" x2="64" y2="60" stroke="#F472B6" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="120" y1="60" x2="265" y2="60" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="265" y1="60" x2="265" y2="124" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="265" y1="186" x2="265" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <line x1="265" y1="248" x2="28" y2="248" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
+            <text x="188" y="282" fill="#10B981" font-size="16" font-weight="900" text-anchor="middle">🏆 10Ω + 1.2Ω = 11.2 Ω (Ans.)</text>
+          </g>
+
+          <!-- PERSISTENT MORPHING RESISTORS -->
+          ${cktMorphRes('p-10', '10Ω', '#F472B6')}
+          ${cktMorphRes('p-1a', '1Ω', '#00F0FF')}
+          ${cktMorphRes('p-1b', '1Ω', '#A855F7')}
+          ${cktMorphRes('p-3', '3Ω', '#FACC15')}
+          ${cktMorphRes('p-6', '6Ω', '#FACC15')}
+          ${cktMorphRes('p-12', '12Ω', '#38BDF8')}
+          ${cktMorphRes('p-4', '4Ω', '#38BDF8')}
+          ${cktMorphRes('p-5', '5Ω', '#A855F7')}
+          ${cktMorphRes('p-2l', '2Ω', '#FACC15')}
+          ${cktMorphRes('p-2r', '2Ω', '#38BDF8')}
+          ${cktMorphRes('p-12f', '1.2Ω', '#10B981')}
+        </svg>
+      `;
+    }
+
     function replayCurrentMorph() {
-      const svg = document.getElementById('nwpgclSvg');
+      const svg = document.querySelector('#sceneViewport .morph-svg');
       const scene = currentProject && currentProject.scenes[currentSceneIndex];
       if (!svg || !scene || typeof scene.morphStage !== 'number' || scene.morphStage <= 0) return;
       const prevStage = scene.morphStage - 1;
-      svg.className.baseVal = `stage-${prevStage}`;
+      svg.className.baseVal = `morph-svg stage-${prevStage}`;
       void svg.getBoundingClientRect();
       setTimeout(() => {
         playTransitionSound('next');
-        svg.className.baseVal = `stage-${scene.morphStage}`;
+        svg.className.baseVal = `morph-svg stage-${scene.morphStage}`;
       }, 220);
     }
 
@@ -2270,7 +2667,7 @@
             script: "আসসালামু আলাইকুম! আজ আমরা EEE জব এক্সামের খুবই গুরুত্বপূর্ণ তিনটি ইকুইভ্যালেন্ট রেজিস্ট্যান্স বা তুল্য রোধের সার্কিট একদম অ্যানিমেশনের মাধ্যমে সহজে সমাধান করব। প্রথমেই দেখছি NWPGCL-15 এ আসা সার্কিটটি—আমাদের a এবং b প্রান্তের মধ্যে মোট রোধ R_ab বের করতে হবে। একটু খেয়াল করলেই দেখবেন, নিচের দুটি ১২ ওহম রোধ কিন্তু সরাসরি একই b নোডে যুক্ত আছে!",
             renderLeftPanel: () => `
               <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.14); color:var(--accent); font-size:13px; font-weight:800; align-self:flex-start;">⚡ প্রবলেম ১ • NWPGCL-15</span>
-              <h1 style="font-weight:800; color:#FFF;">a–b প্রান্তের তুল্য রোধ (R<sub>ab</sub>) নির্ণয়</h1>
+              <h1 style="font-weight:800; color:#FFF;" >a–b প্রান্তের তুল্য রোধ (R<sub>ab</sub>) নির্ণয়</h1>
               <p style="color:var(--text-secondary);">সার্কিট দেখে ঘাবড়ানোর কিছু নেই! আগে একই রঙের নোডগুলো চিনে নিলেই কোন রোধ সিরিজ আর কোনটা প্যারালাল—তা চোখের পলকে ধরা পড়ে।</p>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
                 <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #10B981; font-size:14px; color:#E2E8F0;">
@@ -2297,7 +2694,7 @@
             script: "দেখুন তো চোখের সামনে কী ঘটল! নিচের সবুজ তারটা রশির মতো টেনে সোজা করতেই দুটি ১২ ওহম রোধ ঘুরে গিয়ে একদম পাশাপাশি প্যারালাল হয়ে দাঁড়িয়ে গেল! আর ডানপাশে ২ ওহম আর ১০ ওহম একই তারে সিরিজে আছে।",
             renderLeftPanel: () => `
               <span style="padding:5px 14px; border-radius:14px; background:rgba(244,114,182,0.16); color:#F472B6; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ১ • স্লো-মোশন রি-ড্র</span>
-              <h1 style="font-weight:800; color:#FFF;">12Ω দুটি ঘুরে প্যারালালে এল!</h1>
+              <h1 style="font-weight:800; color:#FFF;">12Ω দুটি ঘ ুরে প্যারালালে এল!</h1>
               <div class="bob" style="padding:12px 16px; border-radius:14px; background:rgba(244,114,182,0.1); border:1.5px solid #F472B6;">
                 <div style="font-size:13px; color:#F472B6; font-weight:700;">প্যারালাল গ্রুপ (নিচে):</div>
                 <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">12Ω ∥ 12Ω = 6 Ω</div>
@@ -2325,7 +2722,7 @@
             renderLeftPanel: () => `
               <span style="padding:5px 14px; border-radius:14px; background:rgba(56,189,248,0.16); color:#38BDF8; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ২ • প্রথম মার্জ সম্পন্ন</span>
               <h1 style="font-weight:800; color:#FFF;">এবার পরের দুটি গ্রুপ মেলাই</h1>
-              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #38BDF8;">
+              <div style="padding:12px 16px; border-radius:14px; backg round:var(--bg-card); border:1.5px solid #38BDF8;">
                 <div style="font-size:13px; color:#38BDF8; font-weight:700;">বাম শাখা (সিরিজ):</div>
                 <div style="font-size:20px; font-weight:800; color:#FFF; font-family:'Fira Code', monospace;">4Ω + 6Ω = 10 Ω</div>
               </div>
@@ -2350,7 +2747,7 @@
             morphGroup: "nwpgcl15",
             morphStage: 3,
             script: "অসাধারণ! ৪ ও ৬ মিলে হয়ে গেল বামপাশের ১০ ওহম, আর ডানপাশের ২৪, ১২ ও ২ মিলে হয়ে গেল আরেকটি ১০ ওহম! এখন এই দুটি ১০ ওহম একদম পাশাপাশি প্যারালালে আছে—তাই ১০ প্যারালাল ১০ সমান ৫ ওহম!",
-            renderLeftPanel: () => `
+            renderLeftPanel:  () => `
               <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.16); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ৩ • দুই শাখা 10Ω ∥ 10Ω</span>
               <h1 style="font-weight:800; color:#FFF;">দুই শাখাই এখন 10 Ω!</h1>
               <p style="color:var(--text-secondary);">বামের 4Ω+6Ω আর ডানের 2+(24∥12) মিলে এখন একদম সহজ দুটি সমান প্যারালাল রোধে পরিণত হয়েছে।</p>
@@ -2375,7 +2772,7 @@
             morphStage: 4,
             script: "দেখুন ১০ আর ১০ মিলে একদম ছোট্ট ৫ ওহম হয়ে গেল! এবার শুরুর ৭ ওহম আর এই ৫ ওহম সরাসরি সিরিজে—যোগ করলেই আমাদের চূড়ান্ত উত্তর R_ab সমান ১২ ওহম!",
             renderLeftPanel: () => `
-              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ NWPGCL-15 • চূড়ান্ত উত্তর</span>
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:1 3px; font-weight:800; align-self:flex-start;">✅ NWPGCL-15 • চূড়ান্ত উত্তর</span>
               <h1 style="font-weight:800; color:#FFF;">R<sub>ab</sub> = <span style="color:#10B981;">12 Ω</span></h1>
               <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:12px 16px; font-family:'Fira Code', monospace; font-size:13.5px; line-height:1.8; color:#E2E8F0;">
                 <div>R<sub>ab</sub> = 7 + [ (4 + 12∥12) ∥ (2 + 24∥(2+10)) ]</div>
@@ -2396,181 +2793,118 @@
           },
           {
             title: "প্রবলেম ২ (DPDC-14): মূল প্রশ্ন ও সার্কিট পরিচিতি",
-            script: "এবার চলে আসি ২ নম্বর সার্কিটে—যেটা এসেছিল DPDC-14 জব পরীক্ষায়। প্রথমেই মূল পরীক্ষার সার্কিটটা ভালো করে দেখে নিন! এখানে ৪০ ভোল্ট সোর্স, একটি ৫ ওহম রোধ, আর একদম উপরে ছাদের মতো হয়ে বসে আছে ৬০ ওহম রোধটি। আমাদের এই সার্কিটের মোট রোধ R_eq এবং কারেন্ট I বের করতে হবে। একটু খেয়াল করুন—উপরের ৬০ ওহমের বাম মাথা ১৫ ওহমের উপরে, আর ডান মাথা নিচে নেমে সরাসরি গ্রাউন্ডে যুক্ত!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
-                <div style="flex:0.9; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">📋 প্রবলেম ২ • DPDC-14 (মূল প্রশ্ন)</span>
-                  <h1 style="font-weight:800; color:#FFF;">মূল সার্কিটটি আগে ভালো করে দেখি</h1>
-                  <p style="color:var(--text-secondary);">পরীক্ষার প্রশ্নপত্রে সার্কিটটি ঠিক এভাবেই দেওয়া ছিল। আমাদের বের করতে হবে <strong style="color:#00F0FF;">R<sub>eq</sub></strong> এবং <strong style="color:#FACC15;">I</strong>।</p>
-                  <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #FACC15; font-size:13.5px; color:#E2E8F0;">
-                    👀 <strong style="color:#FACC15;">লক্ষ্য করুন:</strong> উপরের <strong>60Ω</strong> রোধটির এক মাথা Node 1-এ, অন্য মাথা সরাসরি নিচের গ্রাউন্ডে!
-                  </div>
-                </div>
-                <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">
-                  <svg width="550" height="325" viewBox="0 0 550 325" fill="none">
-                    <!-- Top Arch Wire for 60 ohm (Exact Original DPDC-14 Exam Layout!) -->
-                    <rect x="275" y="14" width="122" height="54" rx="12" fill="rgba(250,204,21,0.1)" stroke="#FACC15" stroke-dasharray="5 4" class="ckt-box-pulse"/>
-                    <line x1="185" y1="115" x2="185" y2="42" stroke="#FACC15" stroke-width="2.6" class="ckt-flow"/>
-                    <line x1="185" y1="42" x2="308" y2="42" stroke="#FACC15" stroke-width="2.6" class="ckt-flow"/>
-                    ${cktResH(308, 42, '60Ω', '#FACC15', -13)}
-                    <line x1="364" y1="42" x2="518" y2="42" stroke="#FACC15" stroke-width="2.6" class="ckt-flow"/>
-                    <line x1="518" y1="42" x2="518" y2="282" stroke="#FACC15" stroke-width="2.6" class="ckt-flow"/>
-
-                    <!-- 40V Battery -->
-                    <line x1="65" y1="115" x2="65" y2="172" stroke="#FACC15" stroke-width="2.6"/>
-                    ${cktBatteryV(65, 172, '40V', '#FACC15')}
-                    <line x1="65" y1="220" x2="65" y2="282" stroke="#94A3B8" stroke-width="2.6"/>
-
-                    <!-- Main Middle Top Rail: 5 ohm -> Node 1 -> (6||12) -->
-                    <line x1="65" y1="115" x2="90" y2="115" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
-                    <text x="78" y="103" fill="#FACC15" font-size="13" font-weight="900">I ➔</text>
-                    ${cktResH(90, 115, '5Ω', '#FACC15', -13)}
-                    <line x1="146" y1="115" x2="255" y2="115" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
-
-                    <!-- 15 ohm vertical -->
-                    <line x1="185" y1="115" x2="185" y2="172" stroke="#38BDF8" stroke-width="2.6"/>
-                    ${cktResV(185, 172, '15Ω', '#38BDF8', -14)}
-                    <line x1="185" y1="228" x2="185" y2="282" stroke="#10B981" stroke-width="2.6"/>
-
-                    <!-- 6 || 12 parallel block -->
-                    <line x1="255" y1="90" x2="255" y2="140" stroke="#F472B6" stroke-width="2.4"/>
-                    <line x1="342" y1="90" x2="342" y2="140" stroke="#F472B6" stroke-width="2.4"/>
-                    <line x1="255" y1="90" x2="270" y2="90" stroke="#F472B6" stroke-width="2.4"/>
-                    <line x1="326" y1="90" x2="342" y2="90" stroke="#F472B6" stroke-width="2.4"/>
-                    ${cktResH(270, 90, '6Ω', '#F472B6', -10)}
-                    <line x1="255" y1="140" x2="270" y2="140" stroke="#C084FC" stroke-width="2.4"/>
-                    <line x1="326" y1="140" x2="342" y2="140" stroke="#C084FC" stroke-width="2.4"/>
-                    ${cktResH(270, 140, '12Ω', '#C084FC', 21)}
-
-                    <!-- Bridge to 20 || 80 -->
-                    <line x1="342" y1="115" x2="430" y2="115" stroke="#10B981" stroke-width="2.6"/>
-                    <line x1="430" y1="115" x2="430" y2="165" stroke="#10B981" stroke-width="2.6"/>
-
-                    <!-- 20 || 80 parallel block -->
-                    <line x1="395" y1="165" x2="465" y2="165" stroke="#10B981" stroke-width="2.4"/>
-                    <line x1="395" y1="165" x2="395" y2="180" stroke="#10B981" stroke-width="2.4"/>
-                    ${cktResV(395, 180, '20Ω', '#10B981', -12)}
-                    <line x1="395" y1="236" x2="395" y2="254" stroke="#10B981" stroke-width="2.4"/>
-                    <line x1="465" y1="165" x2="465" y2="180" stroke="#38BDF8" stroke-width="2.4"/>
-                    ${cktResV(465, 180, '80Ω', '#38BDF8', 12)}
-                    <line x1="465" y1="236" x2="465" y2="254" stroke="#38BDF8" stroke-width="2.4"/>
-                    <line x1="395" y1="254" x2="465" y2="254" stroke="#10B981" stroke-width="2.4"/>
-                    <line x1="430" y1="254" x2="430" y2="282" stroke="#10B981" stroke-width="2.6"/>
-
-                    <!-- Bottom Ground Rail -->
-                    <line x1="518" y1="282" x2="65" y2="282" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
-
-                    <!-- Highlighted Nodes showing 60Ω connects Node 1 to Ground -->
-                    <circle cx="185" cy="115" r="6" fill="#00F0FF" class="ckt-node-pulse"/>
-                    <text x="165" y="102" fill="#00F0FF" font-size="11.5" font-weight="800" text-anchor="end">Node 1</text>
-                    <circle cx="518" cy="282" r="5.5" fill="#10B981" class="ckt-node-pulse"/>
-                    <text x="292" y="308" fill="#10B981" font-size="13" font-weight="800" text-anchor="middle">━━━ সম্পূর্ণ নিচের তারটি গ্রাউন্ড ➔ তাই 60Ω সরাসরি 15Ω-এর প্যারালাল! ━━━</text>
-                  </svg>
-                </div>
+            morphGroup: "dpdc14",
+            morphStage: 0,
+            script: "এবার চলে আসি ২ নম্বর সার্কিটে—যেটা এসেছিল DPDC-14 জব পরীক্ষায়। প্রথমেই মূল পরীক্ষার সার্কিটটা ভালো করে দেখে নিন! এখানে ৪০ ভোল্ট সোর্স, একটি ৫ ওহম রোধ, আর একদম উপরে ছাদের মতো হয়ে বসে আছে ৬০ ওহম রোধটি। একটু খেয়াল করুন—উপরের ৬০ ওহমের বাম মাথা ১৫ ওহমের উপরে, আর ডান মাথা সরাসরি গ্রাউন্ডে!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">📋 প্রবলেম ২ • DPDC-14 (মূল প্রশ্ন)</span>
+              <h1 style="font-weight:800; color:#FFF;">মূল সার্কিটটি আগে ভালো করে দেখি</h1>
+              <p style="color:var(--text-secondary);">পরীক্ষার প্রশ্নপত্রে সার্কিটটি ঠিক এভাবেই দেওয়া ছিল। আমাদের বের করতে হবে <strong style="color:#00F0FF;">R<sub>eq</sub></strong> এবং <strong style="color:#FACC15;">I</strong>।</p>
+              <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #FACC15; font-size:13.5px; color:#E2E8F0;">
+                👀 <strong style="color:#FACC15;">পরের ধাপে দেখুন:</strong> উপরের <strong>60Ω</strong> রোধটি কীভাবে ধীরে ধীরে ঘুরে নিচে নেমে ১৫ ওহমের পাশে প্যারালালে দাঁড়ায়!
               </div>
-            `
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">${buildDpdcMorphSvg(0)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ২ • ধাপ ১: 60Ω নিচে নামিয়ে রি-ড্র (DPDC-14)",
-            script: "এবার চলে আসি ২ নম্বর সার্কিটে, যেটা এসেছিল DPDC-14 পরীক্ষায়। এখানে ৪০ ভোল্ট সোর্স দেওয়া আছে—আমাদের R_eq আর কারেন্ট I বের করতে হবে। সবচেয়ে মজার ট্রিক হলো উপরের ৬০ ওহম রোধটি! দেখুন এর বাম প্রান্ত ১৫ ওহমের মাথায়, আর ডান প্রান্ত সরাসরি গ্রাউন্ডে—মানে ৬০ ওহম আসলে ১৫ ওহমের সাথে সরাসরি প্যারালাল!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
-                <div style="flex:0.92; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">⚡ প্রবলেম ২ • DPDC-14</span>
-                  <h1 style="font-weight:800; color:#FFF;">R<sub>eq</sub> এবং মোট কারেন্ট (I) নির্ণয়</h1>
-                  <p style="color:var(--text-secondary);">উপরের <strong style="color:#FACC15;">60Ω</strong> রোধটিকে নিচে নামিয়ে রি-ড্র করলেই দেখা যায় এটি <strong style="color:#38BDF8;">15Ω</strong>-এর সাথে সরাসরি প্যারালাল!</p>
-                  <div style="padding:12px 14px; border-radius:12px; background:var(--bg-card); border:1px solid #A855F7; font-size:14px; color:#E2E8F0;">
-                    🔍 ডানদিকের ব্রাঞ্চে: <strong style="color:#F472B6;">(6Ω ∥ 12Ω)</strong> এবং <strong style="color:#10B981;">(20Ω ∥ 80Ω)</strong> একে অপরের সাথে সিরিজে আছে।
-                  </div>
-                </div>
-                <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">
-                  <svg width="530" height="315" viewBox="0 0 530 315" fill="none">
-                    <!-- Battery 40V -->
-                    <line x1="65" y1="80" x2="65" y2="145" stroke="#94A3B8" stroke-width="2.5"/>
-                    ${cktBatteryV(65, 145, '40V', '#FACC15')}
-                    <line x1="65" y1="193" x2="65" y2="265" stroke="#94A3B8" stroke-width="2.5"/>
-                    <!-- Top rail from battery through 5 ohm -->
-                    <line x1="65" y1="80" x2="90" y2="80" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
-                    <text x="78" y="68" fill="#FACC15" font-size="14" font-weight="900">I ➔</text>
-                    ${cktResH(90, 80, '5Ω', '#FACC15', -14)}
-                    <line x1="146" y1="80" x2="315" y2="80" stroke="#00F0FF" stroke-width="2.8" class="ckt-flow"/>
-                    <!-- 15 ohm vertical -->
-                    <line x1="185" y1="80" x2="185" y2="142" stroke="#38BDF8" stroke-width="2.5"/>
-                    ${cktResV(185, 142, '15Ω', '#38BDF8', -14)}
-                    <line x1="185" y1="198" x2="185" y2="265" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 60 ohm vertical (redrawn neatly parallel!) -->
-                    <line x1="265" y1="80" x2="265" y2="142" stroke="#FACC15" stroke-width="2.8"/>
-                    ${cktResV(265, 142, '60Ω', '#FACC15', 14)}
-                    <line x1="265" y1="198" x2="265" y2="265" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- 6 || 12 horizontal parallel block -->
-                    <rect x="308" y="34" width="88" height="90" rx="12" fill="rgba(244,114,182,0.1)" stroke="#F472B6" stroke-dasharray="5 4" class="ckt-box-pulse"/>
-                    <line x1="315" y1="54" x2="315" y2="106" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="388" y1="54" x2="388" y2="106" stroke="#F472B6" stroke-width="2.5"/>
-                    ${cktResH(324, 54, '6Ω', '#F472B6', -10)}
-                    ${cktResH(324, 106, '12Ω', '#F472B6', 20)}
-                    <line x1="315" y1="54" x2="324" y2="54" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="380" y1="54" x2="388" y2="54" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="315" y1="106" x2="324" y2="106" stroke="#F472B6" stroke-width="2.5"/>
-                    <line x1="380" y1="106" x2="388" y2="106" stroke="#F472B6" stroke-width="2.5"/>
-                    <!-- Bridge to 20 || 80 -->
-                    <line x1="388" y1="80" x2="455" y2="80" stroke="#10B981" stroke-width="2.8"/>
-                    <line x1="455" y1="80" x2="455" y2="132" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 20 || 80 vertical parallel block -->
-                    <rect x="398" y="132" width="114" height="96" rx="12" fill="rgba(16,185,129,0.1)" stroke="#10B981" stroke-dasharray="5 4" class="ckt-box-pulse"/>
-                    <line x1="422" y1="132" x2="488" y2="132" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="422" y1="132" x2="422" y2="148" stroke="#10B981" stroke-width="2.5"/>
-                    ${cktResV(422, 148, '20Ω', '#10B981', -12)}
-                    <line x1="422" y1="204" x2="422" y2="222" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="488" y1="132" x2="488" y2="148" stroke="#10B981" stroke-width="2.5"/>
-                    ${cktResV(488, 148, '80Ω', '#10B981', 12)}
-                    <line x1="488" y1="204" x2="488" y2="222" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="422" y1="222" x2="488" y2="222" stroke="#10B981" stroke-width="2.5"/>
-                    <line x1="455" y1="222" x2="455" y2="265" stroke="#10B981" stroke-width="2.8"/>
-                    <!-- Bottom Return Rail (Right -> Left back to battery negative) -->
-                    <line x1="455" y1="265" x2="65" y2="265" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
-                    <circle cx="185" cy="80" r="5" fill="#00F0FF"/>
-                    <circle cx="265" cy="80" r="5" fill="#FACC15"/>
-                  </svg>
-                </div>
+            title: "প্রবলেম ২ • ধাপ ১: 60Ω ঘুরে নিচে নেমে রি-ড্র!",
+            morphGroup: "dpdc14",
+            morphStage: 1,
+            script: "দেখুন তো চোখের সামনে কী সুন্দর ঘটল! উপরের ৬০ ওহম রোধটা ধীরে ধীরে ৯০ ডিগ্রি ঘুরে নিচে নেমে একদম ১৫ ওহমের পাশে প্যারালাল হয়ে দাঁড়িয়ে গেল! আর ডানপাশে (৬ প্যারালাল ১২) এবং (২০ প্যারালাল ৮০) একদম স্পষ্ট দেখা যাচ্ছে।",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ১ • স্লো-মোশন রি-ড্র</span>
+              <h1 style="font-weight:800; color:#FFF;">60Ω এখন 15Ω-এর প্যারালাল!</h1>
+              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(244,114,182,0.1); border:1.5px solid #F472B6; font-family:'Fira Code', monospace; font-size:16px; font-weight:800; color:#FFF;">
+                6Ω ∥ 12Ω = 4 Ω
               </div>
-            `
+              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(16,185,129,0.1); border:1.5px solid #10B981; font-family:'Fira Code', monospace; font-size:16px; font-weight:800; color:#FFF; animation-delay:0.5s;">
+                20Ω ∥ 80Ω = 16 Ω
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">${buildDpdcMorphSvg(1)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ২ • সমাধান: R_eq = 12.5 Ω এবং I = 3.2 A",
-            script: "এবার হিসাবটা দেখুন কত সহজ! ৬ প্যারালাল ১২ সমান ৪ ওহম, আর ২০ প্যারালাল ৮০ সমান ১৬ ওহম। ৪ আর ১৬ সিরিজে যোগ করলে হয় ২০ ওহম। এবার ১৫, ৬০ এবং ২০—তিনটি প্যারালাল করলে পাই ৭.৫ ওহম। শুরুর ৫ ওহম যোগ করলে R_eq সমান ১২.৫ ওহম! আর ওহমের সূত্র মতে কারেন্ট I সমান ৪০ ভাগ ১২.৫, অর্থাৎ ৩.২ অ্যাম্পিয়ার!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:26px;">
-                <div style="flex:1.15; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ DPDC-14 • ধাপে ধাপে হিসাব</span>
-                  <h1 style="font-weight:800; color:#FFF;">R<sub>eq</sub> = <span style="color:#00F0FF;">12.5 Ω</span> &nbsp;|&nbsp; I = <span style="color:#FACC15;">3.2 A</span></h1>
-                  <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:14px 18px; font-family:'Fira Code', monospace; font-size:14px; line-height:1.8; color:#E2E8F0;">
-                    <div>R<sub>eq</sub> = 5 + 15 ∥ 60 ∥ { (6∥12) + (20∥80) }</div>
-                    <div style="color:#F472B6;">&nbsp;&nbsp;&nbsp;&nbsp;= 5 + 15 ∥ 60 ∥ { 4 + 16 }</div>
-                    <div style="color:#38BDF8;">&nbsp;&nbsp;&nbsp;&nbsp;= 5 + 15 ∥ 60 ∥ 20</div>
-                    <div style="color:#10B981; font-weight:800;">&nbsp;&nbsp;&nbsp;&nbsp;= 5 + 7.5 = 12.5 Ω</div>
-                  </div>
-                </div>
-                <div style="flex:0.9; display:flex; flex-direction:column; gap:14px; align-items:center;">
-                  <div class="bob" style="width:100%; padding:18px 20px; border-radius:16px; background:rgba(250,204,21,0.12); border:2px solid #FACC15; text-align:center;">
-                    <div style="font-size:13px; color:#FACC15; font-weight:700;">ওহমের সূত্র (Ohm's Law)</div>
-                    <div style="font-size:26px; font-weight:900; color:#FFF; font-family:'Fira Code', monospace; margin:6px 0;">I = 40 / 12.5</div>
-                    <div style="font-size:32px; font-weight:900; color:#FACC15; font-family:'Fira Code', monospace;">= 3.2 A ⚡</div>
-                  </div>
-                  <svg width="260" height="110" viewBox="0 0 260 110" fill="none">
-                    <line x1="40" y1="22" x2="210" y2="22" stroke="#FACC15" stroke-width="3" class="ckt-flow"/>
-                    <line x1="210" y1="90" x2="40" y2="90" stroke="#94A3B8" stroke-width="3" class="ckt-flow"/>
-                    ${cktBatteryV(40, 32, '40V', '#FACC15')}
-                    <line x1="40" y1="22" x2="40" y2="32" stroke="#FACC15" stroke-width="2.5"/>
-                    <line x1="40" y1="80" x2="40" y2="90" stroke="#94A3B8" stroke-width="2.5"/>
-                    ${cktResV(210, 28, '12.5Ω', '#00F0FF', -14)}
-                    <line x1="210" y1="22" x2="210" y2="28" stroke="#00F0FF" stroke-width="2.5"/>
-                    <line x1="210" y1="84" x2="210" y2="90" stroke="#94A3B8" stroke-width="2.5"/>
-                    <text x="125" y="15" fill="#FACC15" font-size="13" font-weight="800" text-anchor="middle">I = 3.2 A ➔</text>
-                  </svg>
-                </div>
+            title: "প্রবলেম ২ • ধাপ ২: মার্জ হয়ে 4Ω এবং 16Ω (সিরিজ)!",
+            morphGroup: "dpdc14",
+            morphStage: 2,
+            script: "এবার দেখুন ৬ আর ১২ একসাথে মিশে হয়ে গেল ৪ ওহম, আর ২০ আর ৮০ একসাথে মিশে হয়ে গেল ১৬ ওহম! এখন ৪ ওহম আর ১৬ ওহম একই তারে সিরিজে যুক্ত—তাই ৪ যোগ ১৬ সমান ২০ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.16); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ২ • প্রথম মার্জ</span>
+              <h1 style="font-weight:800; color:#FFF;">4Ω ও 16Ω এখন সিরিজে!</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #10B981; font-family:'Fira Code', monospace; font-size:19px; font-weight:800; color:#10B981;">
+                4Ω + 16Ω = 20 Ω
               </div>
-            `
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">${buildDpdcMorphSvg(2)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "প্রবলেম ২ • ধাপ ৩: তিনটি প্যারালাল 15Ω ∥ 60Ω ∥ 20Ω!",
+            morphGroup: "dpdc14",
+            morphStage: 3,
+            script: "৪ আর ১৬ মিশে গিয়ে হয়ে গেল একটি মাত্র ২০ ওহম রোধ! এখন দেখুন ১৫, ৬০ এবং ২০—তিনটি রোধই একদম পাশাপাশি প্যারালালে দাঁড়িয়ে আছে। এই তিনটি প্যারালাল করলে পাওয়া যায় ৭.৫ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.16); color:#00F0FF; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ৩ • ৩টি প্যারালাল</span>
+              <h1 style="font-weight:800; color:#FFF;">15Ω ∥ 60Ω ∥ 20Ω</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #00F0FF; font-family:'Fira Code', monospace; font-size:15px; line-height:1.8; color:#E2E8F0;">
+                <div>• 15Ω ∥ 60Ω = 12 Ω</div>
+                <div style="color:#00F0FF; font-size:18px; font-weight:900;">• 12Ω ∥ 20Ω = 7.5 Ω</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">${buildDpdcMorphSvg(3)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "প্রবলেম ২ • চূড়ান্ত সমাধান: R_eq = 12.5 Ω ও I = 3.2 A",
+            morphGroup: "dpdc14",
+            morphStage: 4,
+            script: "তিনটি প্যারালাল রোধ একসাথে মিশে হয়ে গেল ৭.৫ ওহম! এবার শুরুর ৫ ওহমের সাথে ৭.৫ ওহম যোগ করলেই R_eq সমান ১২.৫ ওহম! আর ওহমের সূত্রে ৪০ ভাগ ১২.৫ সমান ৩.২ অ্যাম্পিয়ার। পরের ধাপে দেখব এই ৩.২ অ্যাম্পিয়ার প্রতিটি তারে কীভাবে ভাগ হয়ে যায়!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ DPDC-14 • চূড়ান্ত উত্তর</span>
+              <h1 style="font-weight:800; color:#FFF;">R<sub>eq</sub> = <span style="color:#00F0FF;">12.5Ω</span> | I = <span style="color:#FACC15;">3.2A</span></h1>
+              <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:12px 16px; font-family:'Fira Code', monospace; font-size:14px; line-height:1.8; color:#E2E8F0;">
+                <div>R<sub>eq</sub> = 5 + 7.5 = <strong style="color:#00F0FF;">12.5 Ω</strong></div>
+                <div style="color:#FACC15; font-size:18px; font-weight:900;">I = 40 / 12.5 = 3.2 A ⚡</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="dpdc14" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.9; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.3; display:flex; justify-content:center; align-items:center;">${buildDpdcMorphSvg(4)}</div>
+                </div>
+              `;
+            }
           },
           {
             title: "প্রবলেম ২ • লাইভ কারেন্ট ফ্লো ও KCL বিভাজন (3.2A ➔ 3.2A)",
@@ -2672,98 +3006,98 @@
             `
           },
           {
-            title: "প্রবলেম ৩ (PGCB-15): ক্রস-ওয়্যার সার্কিট ও নোড ম্যাজিক",
-            script: "এবার শেষ প্রবলেম—PGCB-15 এর বিখ্যাত ক্রস-ওয়্যার সার্কিট! মাঝখানে ৬ ওহম আর ১২ ওহম ক্রস আকারে থাকায় অনেকেই ভাবেন এটা ডেল্টা-ওয়াই করতে হবে। কিন্তু একটু খেয়াল করুন! নিচের পুরো তারটাই একই গ্রাউন্ড নোড G! তাই ৬ ওহম আসলে ৩ ওহমের সাথে প্যারালাল, আর ১২ ওহম হলো ৪ ওহমের সাথে প্যারালাল!",
-            renderVisual: () => `
-              <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:24px;">
-                <div style="flex:0.95; display:flex; flex-direction:column; gap:12px;">
-                  <span style="padding:5px 14px; border-radius:14px; background:rgba(168,85,247,0.18); color:#C084FC; font-size:13px; font-weight:800; align-self:flex-start;">⚡ প্রবলেম ৩ • PGCB-15</span>
-                  <h1 style="font-weight:800; color:#FFF;">ক্রস-ওয়্যার দেখে ভয় পাবেন না!</h1>
-                  <p style="color:var(--text-secondary);">কোনো ডেল্টা-ওয়াই লাগবে না! শুধু তিনটি নোড (<strong style="color:#FACC15;">A</strong>, <strong style="color:#38BDF8;">B</strong> ও <strong style="color:#10B981;">G</strong>) চিহ্নিত করুন:</p>
-                  <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #FACC15; font-size:14px; color:#E2E8F0;">
-                    🟡 <strong>নোড A ➔ G:</strong> 3Ω এবং 6Ω সরাসরি প্যারালাল!
-                  </div>
-                  <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #38BDF8; font-size:14px; color:#E2E8F0;">
-                    🔵 <strong>নোড B ➔ G:</strong> 12Ω, 4Ω এবং (1Ω+5Ω) তিনটিই প্যারালাল!
-                  </div>
-                </div>
-                <div style="flex:1.25; display:flex; justify-content:center; align-items:center;">
-                  <svg width="510" height="300" viewBox="0 0 510 300" fill="none">
-                    <!-- Top rail -->
-                    <line x1="30" y1="55" x2="65" y2="55" stroke="#94A3B8" stroke-width="2.8"/>
-                    ${cktResH(65, 55, '10Ω', '#F472B6', -14)}
-                    <line x1="121" y1="55" x2="200" y2="55" stroke="#FACC15" stroke-width="2.8"/>
-                    ${cktResH(200, 55, '1Ω', '#00F0FF', -14)}
-                    <line x1="256" y1="55" x2="345" y2="55" stroke="#38BDF8" stroke-width="2.8"/>
-                    ${cktResH(345, 55, '1Ω', '#A855F7', -14)}
-                    <line x1="401" y1="55" x2="465" y2="55" stroke="#A855F7" stroke-width="2.8"/>
-                    <!-- 3 ohm vertical (A to G) -->
-                    <line x1="165" y1="55" x2="165" y2="115" stroke="#FACC15" stroke-width="2.5"/>
-                    ${cktResV(165, 115, '3Ω', '#FACC15', -14)}
-                    <line x1="165" y1="171" x2="165" y2="245" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 4 ohm vertical (B to G) -->
-                    <line x1="305" y1="55" x2="305" y2="115" stroke="#38BDF8" stroke-width="2.5"/>
-                    ${cktResV(305, 115, '4Ω', '#38BDF8', 14)}
-                    <line x1="305" y1="171" x2="305" y2="245" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- 5 ohm vertical (C to G) -->
-                    <line x1="465" y1="55" x2="465" y2="115" stroke="#A855F7" stroke-width="2.5"/>
-                    ${cktResV(465, 115, '5Ω', '#A855F7', -14)}
-                    <line x1="465" y1="171" x2="465" y2="245" stroke="#10B981" stroke-width="2.5"/>
-                    <!-- Diagonal 6 ohm (Node A to G) -->
-                    <line x1="165" y1="55" x2="305" y2="245" stroke="#FACC15" stroke-width="2.8" class="ckt-flow"/>
-                    <rect x="200" y="102" width="38" height="22" rx="6" fill="#080C16" stroke="#FACC15" stroke-width="1.5"/>
-                    <text x="219" y="118" fill="#FACC15" font-size="13" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">6Ω</text>
-                    <!-- Diagonal 12 ohm (Node B to G) -->
-                    <line x1="305" y1="55" x2="165" y2="245" stroke="#38BDF8" stroke-width="2.8" class="ckt-flow"/>
-                    <rect x="226" y="176" width="42" height="22" rx="6" fill="#080C16" stroke="#38BDF8" stroke-width="1.5"/>
-                    <text x="247" y="192" fill="#38BDF8" font-size="13" font-weight="800" text-anchor="middle" font-family="'Fira Code', monospace">12Ω</text>
-                    <!-- Bottom Ground Rail G (Right -> Left return) -->
-                    <line x1="465" y1="245" x2="30" y2="245" stroke="#10B981" stroke-width="3.2" class="ckt-flow"/>
-                    <!-- Nodes -->
-                    <circle cx="165" cy="55" r="7" fill="#FACC15" class="ckt-node-pulse"/>
-                    <text x="165" y="38" fill="#FACC15" font-size="15" font-weight="900" text-anchor="middle">Node A</text>
-                    <circle cx="305" cy="55" r="7" fill="#38BDF8" class="ckt-node-pulse"/>
-                    <text x="305" y="38" fill="#38BDF8" font-size="15" font-weight="900" text-anchor="middle">Node B</text>
-                    <text x="250" y="274" fill="#10B981" font-size="14" font-weight="800" text-anchor="middle">━━━ গ্রাউন্ড নোড (G) ━━━</text>
-                  </svg>
-                </div>
+            title: "প্রবলেম ৩ (PGCB-15): মূল ক্রস-ওয়্যার সার্কিট পরিচিতি",
+            morphGroup: "pgcb15",
+            morphStage: 0,
+            script: "এবার আমাদের শেষ প্রবলেম—PGCB-15 এর বিখ্যাত ক্রস-ওয়্যার সার্কিট! মূল প্রশ্নপত্রে ৬ ওহম আর ১২ ওহম মাঝখানে ক্রস আকারে দেওয়া থাকে। অনেকেই ভয় পেয়ে ডেল্টা-ওয়াই করতে যান, কিন্তু পরের ধাপে দেখুন ক্রস তার দুটি কীভাবে নিজে নিজে খুলে সোজা প্যারালাল হয়ে যায়!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(168,85,247,0.18); color:#C084FC; font-size:13px; font-weight:800; align-self:flex-start;">📋 প্রবলেম ৩ • PGCB-15 (মূল প্রশ্ন)</span>
+              <h1 style="font-weight:800; color:#FFF;">ক্রস-ওয়্যার দেখে ভয় পাবেন না!</h1>
+              <p style="color:var(--text-secondary);">কোনো ডেল্টা-ওয়াই লাগবে না! নিচের পুরো তারটি একই গ্রাউন্ড <strong style="color:#10B981;">G</strong>—তাই ক্রস তার দুটি আসলে সোজা প্যারালাল!</p>
+              <div style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border-left:4px solid #FACC15; font-size:13.5px; color:#E2E8F0;">
+                👀 পরের ধাপে দেখুন <strong>6Ω</strong> ও <strong>12Ω</strong> কীভাবে ধীরে ধীরে সোজা হয়ে প্যারালালে বসে!
               </div>
-            `
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(0)}</div>
+                </div>
+              `;
+            }
           },
           {
-            title: "প্রবলেম ৩ • চূড়ান্ত সমাধান (R_eq = 11.2 Ω) ও সামারি",
-            script: "তাহলে দেখুন কত দ্রুত সমাধান হয়ে গেল! নোড A থেকে G-তে ৩ প্যারালাল ৬ সমান ২ ওহম। নোড B থেকে G-তে ১২, ৪ আর ৬—তিনটি প্যারালাল করলে পাই ২ ওহম। এবার ১ ওহমের সাথে ২ ওহম যোগ হয়ে ৩ ওহম, আর ২ প্যারালাল ৩ সমান ১.২ ওহম। শুরুর ১০ ওহম যোগ করলেই চূড়ান্ত উত্তর ১১.২ ওহম! আশা করি তিনটি সার্কিটই একদম পানির মতো পরিষ্কার হয়ে গেছে।",
-            renderVisual: () => `
-              <div style="display:flex; flex-direction:column; width:100%; height:100%; justify-content:center; gap:18px;">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
-                  <div style="flex:1.1; display:flex; flex-direction:column; gap:10px;">
-                    <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">✅ PGCB-15 • চূড়ান্ত হিসাব</span>
-                    <h1 style="font-weight:800; color:#FFF;">R<sub>eq</sub> = <span style="color:#10B981;">11.2 Ω</span></h1>
-                    <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:12px 16px; font-family:'Fira Code', monospace; font-size:13.5px; line-height:1.75; color:#E2E8F0;">
-                      <div style="color:#FACC15;">• Node A–G: 3Ω ∥ 6Ω = 2 Ω</div>
-                      <div style="color:#38BDF8;">• Node B–G: 12Ω ∥ 4Ω ∥ (1+5)Ω = 2 Ω</div>
-                      <div style="color:#C084FC;">• R<sub>eq</sub> = 10 + [ 2 ∥ (1 + 2) ] = 10 + (2 ∥ 3)</div>
-                      <div style="color:#10B981; font-size:16px; font-weight:800;">• R<sub>eq</sub> = 10 + 1.2 = 11.2 Ω (Ans.)</div>
-                    </div>
-                  </div>
-                  <div style="flex:0.9; display:flex; flex-direction:column; gap:10px;">
-                    <div style="font-size:13px; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:1px;">🏆 আজকের ৩টি জব এক্সাম রেজাল্ট</div>
-                    <div class="bob" style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border:1px solid #38BDF8; display:flex; justify-content:space-between; align-items:center;">
-                      <span style="font-weight:700; color:#FFF;">১. NWPGCL-15</span>
-                      <span style="font-family:'Fira Code', monospace; font-weight:900; color:#38BDF8;">R<sub>ab</sub> = 12 Ω</span>
-                    </div>
-                    <div class="bob" style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border:1px solid #FACC15; display:flex; justify-content:space-between; align-items:center; animation-delay:0.4s;">
-                      <span style="font-weight:700; color:#FFF;">২. DPDC-14</span>
-                      <span style="font-family:'Fira Code', monospace; font-weight:900; color:#FACC15;">12.5 Ω | 3.2 A</span>
-                    </div>
-                    <div class="bob" style="padding:10px 14px; border-radius:12px; background:var(--bg-card); border:1px solid #10B981; display:flex; justify-content:space-between; align-items:center; animation-delay:0.8s;">
-                      <span style="font-weight:700; color:#FFF;">৩. PGCB-15</span>
-                      <span style="font-family:'Fira Code', monospace; font-weight:900; color:#10B981;">R<sub>eq</sub> = 11.2 Ω</span>
-                    </div>
-                  </div>
-                </div>
+            title: "প্রবলেম ৩ • ধাপ ১: ক্রস খুলে সোজা প্যারালাল!",
+            morphGroup: "pgcb15",
+            morphStage: 1,
+            script: "দেখুন ম্যাজিক! বাঁকা ৬ ওহম সোজা হয়ে ৩ ওহমের পাশে প্যারালাল হয়ে গেল, আর বাঁকা ১২ ওহম সোজা হয়ে ৪ ওহম ও (১+৫) ওহমের সাথে প্যারালাল হয়ে গেল! এখন বামে ৩ প্যারালাল ৬ সমান ২ ওহম, আর ডানে ১২ প্যারালাল ৪ প্যারালাল ৬ সমান ২ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(250,204,21,0.16); color:#FACC15; font-size:13px; font-weight:800; align-self:flex-start;">🪢 ধাপ ১ • ক্রস খুলে রি-অ্যারেঞ্জ</span>
+              <h1 style="font-weight:800; color:#FFF;">ক্রস খুলে সোজা প্যারালাল!</h1>
+              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(250,204,21,0.1); border:1.5px solid #FACC15; font-family:'Fira Code', monospace; font-size:16px; font-weight:800; color:#FFF;">
+                Node A–G: 3Ω ∥ 6Ω = 2 Ω
               </div>
-            `
+              <div class="bob" style="padding:10px 14px; border-radius:12px; background:rgba(56,189,248,0.1); border:1.5px solid #38BDF8; font-family:'Fira Code', monospace; font-size:15px; font-weight:800; color:#FFF; animation-delay:0.5s;">
+                Node B–G: 12∥4∥(1+5) = 2 Ω
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(1)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "প্রবলেম ৩ • ধাপ ২: মার্জ হয়ে 2Ω ∥ (1Ω + 2Ω)!",
+            morphGroup: "pgcb15",
+            morphStage: 2,
+            script: "সবগুলো মিলে কত ছোট হয়ে গেল দেখুন! বামে ২ ওহম, আর ডানে ১ ওহমের সাথে ২ ওহম সিরিজে হয়ে ৩ ওহম। এবার ২ ওহম আর ৩ ওহম প্যারালাল করলেই পাই ১.২ ওহম!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(0,240,255,0.16); color:#00F0FF; font-size:13px; font-weight:800; align-self:flex-start;">🧲 ধাপ ২ • শাখা মার্জ</span>
+              <h1 style="font-weight:800; color:#FFF;">2Ω ∥ (1Ω + 2Ω) = 1.2Ω</h1>
+              <div style="padding:12px 16px; border-radius:14px; background:var(--bg-card); border:1.5px solid #00F0FF; font-family:'Fira Code', monospace; font-size:16px; line-height:1.8; color:#E2E8F0;">
+                <div>• ডান শাখা: 1Ω + 2Ω = 3 Ω</div>
+                <div style="color:#00F0FF; font-weight:900;">• 2Ω ∥ 3Ω = (2×3)/5 = 1.2 Ω</div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(2)}</div>
+                </div>
+              `;
+            }
+          },
+          {
+            title: "প্রবলেম ৩ • চূড়ান্ত উত্তর: 11.2 Ω ও ৩টি এক্সাম সামারি",
+            morphGroup: "pgcb15",
+            morphStage: 3,
+            script: "চূড়ান্ত মার্জ হয়ে গেল ১.২ ওহম—আর শুরুর ১০ ওহম যোগ করলেই আমাদের উত্তর ১১.২ ওহম! আশা করি আজকের তিনটি জব এক্সামের সার্কিটই একদম পানির মতো পরিষ্কার হয়ে গেছে। ধন্যবাদ সবাইকে!",
+            renderLeftPanel: () => `
+              <span style="padding:5px 14px; border-radius:14px; background:rgba(16,185,129,0.18); color:#10B981; font-size:13px; font-weight:800; align-self:flex-start;">🏆 ৩টি জব এক্সাম সম্পন্ন</span>
+              <h1 style="font-weight:800; color:#FFF;">PGCB-15: <span style="color:#10B981;">11.2 Ω</span></h1>
+              <div style="display:flex; flex-direction:column; gap:7px; font-size:13.5px;">
+                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #38BDF8; display:flex; justify-content:space-between;"><span>১. NWPGCL-15</span><strong style="color:#38BDF8; font-family:'Fira Code', monospace;">12 Ω</strong></div>
+                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #FACC15; display:flex; justify-content:space-between;"><span>২. DPDC-14</span><strong style="color:#FACC15; font-family:'Fira Code', monospace;">12.5 Ω | 3.2 A</strong></div>
+                <div style="padding:8px 12px; border-radius:10px; background:var(--bg-card); border:1px solid #10B981; display:flex; justify-content:space-between;"><span>৩. PGCB-15</span><strong style="color:#10B981; font-family:'Fira Code', monospace;">11.2 Ω</strong></div>
+              </div>
+              <button type="button" class="btn-replay-morph" onclick="replayCurrentMorph()">🔄 স্লো-মোশন আবার দেখান</button>
+            `,
+            renderVisual: function() {
+              return `
+                <div data-morph-group="pgcb15" style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:20px;">
+                  <div id="morphLeftPanel" style="flex:0.92; display:flex; flex-direction:column; gap:12px;">${this.renderLeftPanel()}</div>
+                  <div style="flex:1.28; display:flex; justify-content:center; align-items:center;">${buildPgcbMorphSvg(3)}</div>
+                </div>
+              `;
+            }
           }
         ]
       },
@@ -3002,7 +3336,7 @@
                   </div>
                   <div style="flex:1; background:var(--bg-card); border:1.5px solid var(--border-color); border-radius:18px; padding:22px;">
                     <div style="color:var(--text-secondary); font-size:14px;">কাচের তারে আলোর গতি</div>
-                    <div style="color:var(--accent); font-size:34px; font-weight:800; margin:4px 0;">২,০০,০০০ <span style="font-size:18px; color:var(--text-secondary);">কিমি/সে.</span></div>
+                    <div style="color:var(--accent); font-size:34px; font-weight:800; margin:4px 0;">২,০০,০০০ <span style="font-size: 18px;  color:var(--text-secondary);">কিমি/সে.</span></div>
                     <div style="color:var(--accent); font-size:13px; font-weight:700;">লেজার অপটিক্যাল পালস</div>
                   </div>
                   <div style="flex:1; background:linear-gradient(135deg, var(--bg-card), rgba(0,240,255,0.15)); border:2px solid var(--accent); border-radius:18px; padding:22px;">
@@ -3020,7 +3354,7 @@
           },
           {
             title: "রিক্যাপ ও সমাপ্তি",
-            script: "ফোন থেকে টাওয়ার, টাওয়ার থেকে মাটির নিচের তার, আর সমুদ্রের তলদেশ ছুঁয়ে চোখের পলকে তথ্য ফিরে আসা, এই তিন ধাপেই চলে আমাদের পুরো ইন্টারনেট। পরের বার যখন ইন্টারনেটের গতি কমে মেজাজ খারাপ হবে, ভাববেন আপনার ক্লিকে ডেটা কিন্তু মাত্রই বঙ্গোপসাগরের তলা ঘুরে ফিরে এসেছে। আপনার যে বন্ধুটি এখনো ভাবে ইন্টারনেট আকাশ থেকে নামে, তাকে এই ভিডিওটা পাঠিয়ে সত্যিটা জানিয়ে দিন।",
+            script: "ফোন থেকে টাওয়ার, টাওয়ার থেকে মাটির নিচের তার, আর সমুদ্রের তলদেশ ছুঁয়ে চোখের পলকে তথ্য ফিরে আসা, এই তিন ধাপেই চলে আমাদের পুরো ইন্টারনেট। পরের বার যখন ইন্টারনেটের গতি কমে মেজাজ খারাপ হবে, ভাববেন আপনার ক্লিকে ডেটা কিন্তু মাত্রই বঙ্গোপসাগরের তলা ঘুরে ফিরে এসেছে। আপনার যে বন্ধুট ি এখন ো ভাবে ইন্টারনেট আকাশ থেকে নামে, তাকে এই ভিডিওটা পাঠিয়ে সত্যিটা জানিয়ে দিন।",
             renderVisual: () => `
               <div style="width:100%; display:flex; flex-direction:column; align-items:center; gap:18px;">
                 <div style="text-align:center;">
@@ -3083,8 +3417,8 @@
                 <div style="width:70px; height:70px; border-radius:20px; background:linear-gradient(135deg, #f7df1e, #38bdf8); display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 0 25px rgba(247,223,30,0.4);" class="bob">⚡</div>
                 <span style="padding:6px 18px; border-radius:20px; background:rgba(217,70,239,0.15); border:1px solid #d946ef; color:#d946ef; font-size:14px; font-weight:700;">ধাপ ০১ • ক্লাসের সূচনা</span>
                 <h1 style="font-size:42px; font-weight:800; color:#FFF;">NODE.JS & JAVASCRIPT এর ম্যাজিক!</h1>
-                <p style="color:var(--text-secondary); font-size:18px; max-width:650px;">আজ আমরা একদম গল্পের ছলে শিখব কীভাবে কোড ব্রাউজার ছাড়িয়ে সার্ভারে দৌড়ায়!</p>
-                <div style="padding:10px 24px; border-radius:24px; background:linear-gradient(135deg, rgba(217,70,239,0.2), rgba(6,182,212,0.2)); border:1.5px solid var(--accent); color:#FFF; font-weight:700;">
+                <p style="color:var(--text-secondary); font-size:18px; m50px;">আজ আমরা একদম গল্পের ছলে শিখব কীভাবে কোড ব্রাউজার ছাড়িয়ে সার্ভারে দৌড়ায়!</p>
+                <div style="padding:10prder-radius:24px; background:linear-gradient(135deg, rgba(217,70,239,0.2), rgba(6,182,212,0.2)); border:1.5px solid var(--accent); color:#FFF; font-weight:700;">
                   🚀 PROGRAMMING HERO MASTERCLASS
                 </div>
               </div>
@@ -3122,7 +3456,7 @@
             renderVisual: () => `
               <div style="display:flex; width:100%; height:100%; align-items:center; justify-content:space-between; gap:30px;">
                 <div style="flex:1; display:flex; flex-direction:column; gap:16px;">
-                  <span style="padding:6px 14px; border-radius:14px; background:rgba(0,240,255,0.12); color:var(--accent); font-size:13px; font-weight:700; align-self:flex-start;">⚡ ধাপ ০১ • মূল ধারণা</span>
+                  <span style="padding:6px 14px; border-radius:14px; background:rgba(0,240,255,0.12); color:var(--accent); font-size:13eight:700; align-self:flex-start;">⚡ ধাপ ০১ • মূল ধারণা</span>
                   <h1 style="font-size:36px; font-weight:800; line-height:1.2; color:#FFF;">RAM হলো প্রসেসরের<br/>কাজের টেবিল!</h1>
                   <p style="color:var(--text-secondary); font-size:16px; line-height:1.5;">হার্ডডিস্কের ধীরগতির ড্রয়ার থেকে তথ্য তুলে এনে RAM তাৎক্ষণিকভাবে প্রসেসরের সামনে সাজিয়ে রাখে।</p>
                   <div style="padding:10px 16px; border-radius:12px; background:rgba(0,240,255,0.1); border:1px solid var(--accent); color:var(--accent); font-size:13px; font-weight:700;">
@@ -3134,7 +3468,7 @@
                     <rect x="40" y="70" width="340" height="150" rx="14" fill="#111827" stroke="var(--accent)" stroke-width="2.5"/>
                     <rect x="60" y="90" width="60" height="70" rx="6" fill="#1F2937" stroke="#38BDF8"/>
                     <rect x="140" y="90" width="60" height="70" rx="6" fill="#1F2937" stroke="#38BDF8"/>
-                    <rect x="220" y="90" width="60" height="70" rx="6" fill="#1F2937" stroke="#38BDF8"/>
+                    <rect x="220" y="90" width="60" height="7 0" rx="6" fill="#1F2937" stroke="#38BDF8"/>
                     <rect x="300" y="90" width="60" height="70" rx="6" fill="#1F2937" stroke="#38BDF8"/>
                     <circle cx="90" cy="125" r="8" fill="#00F0FF" class="pulse-ring"/>
                     <circle cx="170" cy="125" r="8" fill="#00F0FF" class="pulse-ring" style="animation-delay:0.3s;"/>
@@ -3190,7 +3524,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v5.8_dpdc_original_circuit_first';
+    const STUDIO_STORAGE_VERSION = 'v6.0_all_circuits_live_morph';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);
@@ -3234,7 +3568,7 @@
     }
 
     // Auto load saved theme on startup
-    if (localStorage.getItem('abm_studio_theme') === 'light') {
+    if (localStorage.getItem('abm_studio_theme') ===  'light') {
       document.body.classList.add('light-theme');
       setTimeout(() => updateThemeUI(true), 50);
     }
@@ -3248,8 +3582,8 @@
     let audioCtx = null;
 
     function getAudioContext() {
-      if (!audioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+           dioCtx) {
+        const AudioCtx = window.Audi        | window.webkitAudioContext;
         if (AudioCtx) audioCtx = new AudioCtx();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
@@ -3289,7 +3623,7 @@
           const notes = direction === 'next' ? [659.25, 987.77] : [783.99, 523.25];
           notes.forEach((freq, idx) => {
             const start = now + idx * 0.085;
-            const osc = ctx.createOscillator();
+            const osc = ctx.createOscillat or(); 
             const overtone = ctx.createOscillator();
             const gain = ctx.createGain();
             const overGain = ctx.createGain();
@@ -3425,8 +3759,8 @@
             osc.start(now + idx * 0.04);
             osc.stop(now + idx * 0.04 + 0.23);
           });
-        }
-        else if (currentSoundPreset === 'paper') {
+         }
+         else if (currentSoundPreset === 'paper') {
           // 4. Paper Flip: Organic page-turning slide
           const bufferSize = Math.floor(ctx.sampleRate * 0.14);
           const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -3450,14 +3784,14 @@
 
           noise.connect(filter);
           filter.connect(gain);
-          gain.connect(ctx.destination);
+          gain.con nect(ctx.destination);
           noise.start(now);
           noise.stop(now + 0.15);
         }
-        else if (currentSoundPreset === 'blip') {
+        else i f (currentSoundPreset === 'blip') {
           // 5. Tech Blip: Crisp UI frequency chirp
           const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const gain = ctx.createGain(); 
           osc.type = 'triangle';
 
           const f1 = direction === 'next' ? 440 : 880;
@@ -3569,7 +3903,7 @@
         }
 
         // Render Visual — Live Morphing if staying inside the same morphGroup!
-        const viewport = document.getElementById('sceneViewport');
+        const vi ewport = document.getElementById('sceneViewport');
         if (viewport) {
           const existingMorph = viewport.querySelector('[data-morph-group]');
           if (scene.morphGroup && existingMorph && existingMorph.getAttribute('data-morph-group') === scene.morphGroup) {
@@ -3583,10 +3917,10 @@
                 leftPanel.style.opacity = '1';
               });
             }
-            // Trigger slow-motion GPU morph on the persistent SVG!
-            const morphSvg = document.getElementById('nwpgclSvg');
+            // Trigger slow-motion GPU morph on ANY persistent morph SVG (NWPGCL, DPDC, PGCB, etc.)!
+            const morphSvg = viewport.querySelector('.morph-svg');
             if (morphSvg && typeof scene.morphStage === 'number') {
-              morphSvg.className.baseVal = `stage-${scene.morphStage}`;
+              morphSvg.className.baseVal = `morph-svg stage-${scene.morphStage}`;
             }
           } else {
             viewport.classList.remove('scene-fade-in');
@@ -3599,7 +3933,7 @@
         // Buttons
         const prev = document.getElementById('btnPrev');
         if (prev) prev.disabled = currentSceneIndex === 0;
-        const next = document.getElementById('btnNext');
+        const next = document.getElem entById('btnNext');
         if (next) next.disabled = currentSceneIndex === total - 1;
 
         // Dots
@@ -3660,7 +3994,7 @@
 
     // IN-PLACE SCRIPT EDIT & PERSIST
     function saveScriptEdit() {
-      const text = document.getElementById('teleprompterText').innerText.trim();
+      const text = document.getElementById('teleprompterText').innerText.t rim();
       currentProject.scenes[currentSceneIndex].script = text;
       updateKaraokeText(text);
 
@@ -3704,8 +4038,8 @@
 
     function initBgPresets() {
       const presets = {
-        studio: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><defs><linearGradient id="stGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0f1d"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient><radialGradient id="stHalo" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32"/><stop offset="45%" stop-color="#0284c7" stop-opacity="0.12"/><stop offset="85%" stop-color="#020617" stop-opacity="0"/></radialGradient><linearGradient id="neonBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/><stop offset="50%" stop-color="#00f0ff" stop-opacity="0.8"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><rect width="960" height="720" fill="url(#stGrad)"/><g opacity="0.2"><line x1="80" y1="0" x2="80" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="120" y1="0" x2="120" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="160" y1="0" x2="160" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="200" y1="0" x2="200" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="760" y1="0" x2="760" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="800" y1="0" x2="800" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="840" y1="0" x2="840" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="880" y1="0" x2="880" y2="720" stroke="#38bdf8" stroke-width="3"/></g><circle cx="480" cy="300" r="320" fill="url(#stHalo)"/><rect x="240" y="24" width="480" height="4" rx="2" fill="url(#neonBar)"/><rect x="0" y="580" width="960" height="140" fill="#040814" opacity="0.85"/><line x1="0" y1="580" x2="960" y2="580" stroke="#1e293b" stroke-width="2"/></svg>`,
-        office: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><defs><linearGradient id="libGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#181310"/><stop offset="100%" stop-color="#0a0705"/></linearGradient><radialGradient id="warmLamp" cx="80%" cy="30%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/><stop offset="50%" stop-color="#d97706" stop-opacity="0.12"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="960" height="720" fill="url(#libGrad)"/><g opacity="0.32"><rect x="60" y="80" width="840" height="16" fill="#38281b" rx="2"/><rect x="60" y="240" width="840" height="16" fill="#38281b" rx="2"/><rect x="60" y="400" width="840" height="16" fill="#38281b" rx="2"/><rect x="100" y="110" width="22" height="130" fill="#991b1b" rx="2"/><rect x="126" y="125" width="28" height="115" fill="#1e3a8a" rx="2"/><rect x="158" y="100" width="20" height="140" fill="#b45309" rx="2"/><rect x="182" y="118" width="24" height="122" fill="#065f46" rx="2"/><rect x="210" y="130" width="30" height="110" fill="#78350f" rx="2"/><rect x="680" y="265" width="26" height="135" fill="#1e3a8a" rx="2"/><rect x="710" y="280" width="22" height="120" fill="#991b1b" rx="2"/><rect x="736" y="255" width="30" height="145" fill="#d97706" rx="2"/><rect x="770" y="270" width="24" height="130" fill="#047857" rx="2"/></g><rect width="960" height="720" fill="url(#warmLamp)"/></svg>`,
+        studio: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><def <linearGradient id="stGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0f1d"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient><radialGr ient id="stHalo" cx="50%" cy="3 " r="55%"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32"/><stop offset="45% stop-color="#0284c7" stop-opacity="0.12"/><stop offset="85%" stop-color=" 20617" stop-opacity="0"/></radialGradient><linearGradient id="neonBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/><stop offset="50%" stop-color="#00f0ff" stop-opacity="0.8"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><rect width="960" height="720" fill="url(#stGrad)"/><g opacity="0.2"><line x1="80" y1="0" x2="80" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="120" y1="0" x2="120" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="160" y1="0" x2="160" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="200" y1="0" x2="200" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="760" y1="0" x2="760" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="800" y1="0" x2="800" y2="720" stroke="#38bdf8" stroke-width="3"/><line x1="840" y1="0" x2="840" y2="720" stroke="#38bdf8" stroke-width="4"/><line x1="880" y1="0" x2="880" y2="720" stroke="#38bdf8" stroke-width="3"/></g><circle cx="480" cy="300" r="320" fill="url(#stHalo)"/><rect x="240" y="24" width="480" height="4" rx="2" fill="url(#neonBar)"/><rect x="0" y="580" width="960" height="140" fill="#040814" opacity="0.85"/><line x1="0" y1="580" x2="960" y2="580" stroke="#1e293b" stroke-width="2"/></svg>`,
+        office: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><defs><linearGradient id="libGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#181310"/><stop offset="100%" stop-color="#0a0705"/></linearGradient><radialGradient id="warmLamp" cx="80%" cy="30%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/><stop offset="50%" stop-color="#d97706" stop-opacity="0.12"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="960" height="720" fill="url(#libGrad)"/><g opacity="0.32"><rect x="60" y="80" width="840" height="16" fill="#38281b" rx="2"/><rect x="60" y="240" width="840" height="16" fill="#38281b" rx="2"/><rect x="60" y="400" width="840" height="16" fill="#38281b" rx="2"/><rect x="100" y="110" width="22" height="130" fill="#991b1b" rx="2"/><rect x="126" y="125" width="28" height="115" fill="#1e3a8a" rx="2"/><rect x="158" y="100" width="20" height="140" fill="#b45309" rx="2"/><rect x="182" y="118" width="24" height="122" fill="#065f46" rx="2"/><rect x="210" y="130" width="30" height="110" fill="#78350f" rx="2"/><rect x="680" y="265" width="26" height="135" fill="#1e3a8a" rx="2"/><rect x="710" y="280" width="22" height="120 "  fill="#991b1b" rx="2"/><rect x="736" y="255" width="30" height="145" fill="#d97706" rx="2"/><rect x="770" y="270" width="24" height="130" fill="#047857" rx="2"/></g><rect width="960" height="720" fill="url(#warmLamp)"/></svg>`,
         gradient: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><defs><radialGradient id="m1" cx="20%" cy="30%" r="65%"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/><stop offset="50%" stop-color="#0284c7" stop-opacity="0.15"/><stop offset="100%" stop-color="#020617" stop-opacity="0"/></radialGradient><radialGradient id="m2" cx="80%" cy="70%" r="60%"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.4"/><stop offset="50%" stop-color="#4338ca" stop-opacity="0.12"/><stop offset="100%" stop-color="#020617" stop-opacity="0"/></radialGradient></defs><rect width="960" height="720" fill="#030712"/><rect width="960" height="720" fill="url(#m1)"/><rect width="960" height="720" fill="url(#m2)"/></svg>`
       };
 
@@ -3734,7 +4068,7 @@
       return presetBgImages[bgMode] || null;
     }
 
-    function drawCoverImage(ctx, img, w, h) {
+      function drawCoverImage(ctx, img, w, h) {
       if (!img || !img.width || !img.height) return;
       const imgRatio = img.width / img.height;
       const canvasRatio = w / h;
@@ -3791,7 +4125,7 @@
       let customOpt = select.querySelector('option[value="custom"]');
       if (!customOpt) {
         customOpt = document.createElement('option');
-        customOpt.value = 'custom';
+        customOpt.value = 'cust o m';
         const uploadOpt = select.querySelector('option[value="upload"]');
         if (uploadOpt && uploadOpt.nextSibling) {
           select.insertBefore(customOpt, uploadOpt.nextSibling);
@@ -3862,9 +4196,9 @@
       if (isBgRemovalOn && bgMode !== 'real') {
         // 1. Draw human segmentation mask (white silhouette)
         ctx.drawImage(results.segmentationMask, 0, 0, w, h);
-        // 2. Composite source-in: keeps video pixels only inside human mask!
+        // 2. Composite source-in: keeps video pixels on l y inside human mask!
         ctx.globalCompositeOperation = 'source-in';
-        ctx.drawImage(results.image, 0, 0, w, h);
+        ctx.drawI m age(results.image, 0, 0, w, h);
 
         // 3. Virtual Background Image (if not transparent cutout)
         if (bgMode !== 'cutout') {
@@ -3885,7 +4219,7 @@
       ctx.restore();
     }
 
-    async function webcamRenderLoop() {
+    asyn c fun ction webcamRenderLoop() {
       if (!isWebcamOn) return;
       const video = document.getElementById('webcamVideo');
       const canvas = document.getElementById('webcamCanvas');
@@ -3981,11 +4315,11 @@
         if (bubbleIcon) bubbleIcon.innerText = '✂️';
       } else {
         isBgRemovalOn = true;
-        if (btn) btn.classList.add('active');
+        i f (btn)  btn.classList.add('active');
         if (text) text.innerText = mode === 'cutout' ? 'BG কাটআউট (অন)' : 'ভার্চুয়াল BG (অন)';
 
         if (bubble) {
-          if (mode === 'cutout') {
+          if  (mode === 'cutout') {
             bubble.classList.add('bg-mode-cutout', 'bg-removed');
             bubble.classList.remove('bg-mode-image');
             if (bubbleIcon) bubbleIcon.innerText = '🔘';
@@ -4048,7 +4382,7 @@
         startY = e.clientY;
         const rect = el.getBoundingClientRect();
         origX = rect.left;
-        origY = rect.top;
+         origY = rect.top;
         el.style.cursor = 'grabbing';
       });
 
@@ -4157,7 +4491,7 @@
       } else if (theme === 'business') {
         return `
           <div style="width:100%; display:flex; flex-direction:column; align-items:center; gap:24px; text-align:center;">
-            <span style="padding:6px 18px; border-radius:20px; background:rgba(245,158,11,0.15); border:1px solid #f59e0b; color:#f59e0b; font-size:14px; font-weight:700;">💼 ধাপ ০${idx + 1} • বিজনেস মডেল ও ফ্রেমওয়ার্ক</span>
+             <span style="padding:6px 18px; border-radius:20px; background:rgba(245,158,11,0.15); border:1px solid #f59e0b; color:#f59e0b; font-size: 14px; font-weight:700;">💼 ধাপ ০${idx + 1} • বিজনেস মডেল ও ফ্রেমওয়ার্ক</span>
             <h1 style="font-size:38px; font-weight:800; color:#FFF;">${title}</h1>
             <div style="display:flex; gap:20px; width:100%;">
               <div class="bob" style="flex:1; background:var(--bg-card); border:1.5px solid #f59e0b; border-radius:18px; padding:20px;">
@@ -4165,8 +4499,8 @@
                 <div style="color:#f59e0b; font-size:18px; font-weight:800; margin:6px 0;">কৌশল ও প্ল্যান</div>
                 <div style="color:var(--text-secondary); font-size:14px;">${script.substring(0, 60)}...</div>
               </div>
-              <div class="bob" style="flex:1; background:var(--bg-card); border:1.5px solid var(--accent); border-radius:18px; padding:20px; animation-delay:0.4s;">
-                <div style="font-size:30px;">🚀</div>
+              <div class="bob" style="flex:1; background:var(--bg-card); border:1.5px solid var(--accent); border-radius:18px; paddin g :20px; animation-delay : 0.4s;">
+                  <div style="font-size:30px;">🚀</div>
                 <div style="color:var(--accent); font-size:18px; font-weight:800; margin:6px 0;">এক্সিকিউশন</div>
                 <div style="color:var(--text-secondary); font-size:14px;">ধাপে ধাপে বাস্তবায়ন ও কার্যকর পদ্ধতি</div>
               </div>
@@ -4180,14 +4514,14 @@
         `;
       } else {
         return `
-          <div style="width:100%; display:flex; flex-direction:column; align-items:center; gap:24px; text-align:center;">
+          <div style="width:100%; display:flex; flex-directio column; align-items:center; gap:24px; text-align:center;">
             <span style="padding:6px 18px; border-radius:20px; background:rgba(0,240,255,0.12); border:1px solid var(--accent); color:var(--accent); font-size:14px; font-weight:700;">⚡ ধাপ ০${idx + 1} • টেক আর্কিটেকচার</span>
             <h1 style="font-size:38px; font-weight:800; color:#FFF;">${title}</h1>
             <div style="display:flex; gap:24px; width:100%; justify-content:center; align-items:center;">
               <div class="bob" style="background:var(--bg-card); border:1.5px solid var(--accent); border-radius:18px; padding:22px; width:320px;">
                 <div style="font-size:32px; margin-bottom:6px;">💻</div>
                 <div style="color:var(--accent); font-weight:800; font-size:18px;">ইনপুট ও প্রসেসিং</div>
-                <div style="color:var(--text-secondary); font-size:14px; margin-top:6px;">${script.substring(0, 75)}...</div>
+              <le="color:var(--text-secondary); font-size:14px; margin-top:6px;">${script.substring(0, 75)}...</div>
               </div>
               <div style="font-size:34px; color:var(--accent); font-weight:800;">➔</div>
               <div class="bob" style="background:var(--bg-card); border:1.5px solid var(--accent-purple); border-radius:18px; padding:22px; width:320px; animation-delay:0.5s;">

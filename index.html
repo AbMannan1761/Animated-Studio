@@ -1422,11 +1422,12 @@
       <div class="sound-select-box" title="Slide Transition Sound (স্লাইড ট্রানজিশন সাউন্ড)">
         <span style="font-size:0.75rem; cursor:pointer;" onclick="previewCurrentSound()" title="ক্লিক করে সাউন্ড টেস্ট করুন">🔊</span>
         <select class="sound-select-dropdown" id="soundPresetSelect" onchange="onSoundPresetChange(this.value)">
-          <option value="swoosh">💨 Keynote Swoosh</option>
-          <option value="pop">🔘 Minimal Pop</option>
+          <option value="edubeep" selected>🎵 এনিমেটেড বিপ-বিপ</option>
+          <option value="funpop">✨ পপ ও স্পার্ক (Fun)</option>
           <option value="chime">🔔 Crystal Chime</option>
-          <option value="paper">📄 Paper Flip</option>
           <option value="blip">⚡ Tech Blip</option>
+          <option value="pop">🔘 Minimal Pop</option>
+          <option value="swoosh">💨 Keynote Swoosh</option>
           <option value="camera">📸 Camera Click</option>
           <option value="none">🔇 Mute</option>
         </select>
@@ -1853,6 +1854,7 @@
       svg.className.baseVal = `stage-${prevStage}`;
       void svg.getBoundingClientRect();
       setTimeout(() => {
+        playTransitionSound('next');
         svg.className.baseVal = `stage-${scene.morphStage}`;
       }, 220);
     }
@@ -2665,7 +2667,11 @@
     }
 
     // ===== ANIMATED SCENE TRANSITION SOUND SYSTEM (MULTI-PRESET) =====
-    let currentSoundPreset = localStorage.getItem('abm_sound_preset') || 'swoosh';
+    if (localStorage.getItem('abm_sound_ver') !== 'v2_edubeep') {
+      localStorage.setItem('abm_sound_preset', 'edubeep');
+      localStorage.setItem('abm_sound_ver', 'v2_edubeep');
+    }
+    let currentSoundPreset = localStorage.getItem('abm_sound_preset') || 'edubeep';
     let audioCtx = null;
 
     function getAudioContext() {
@@ -2705,7 +2711,77 @@
         if (!ctx) return;
         const now = ctx.currentTime;
 
-        if (currentSoundPreset === 'swoosh') {
+        if (currentSoundPreset === 'edubeep') {
+          // ✨ Animated Edu Beep-Beep: Cheerful, warm, modern two-tone animated synth beep
+          const notes = direction === 'next' ? [659.25, 987.77] : [783.99, 523.25];
+          notes.forEach((freq, idx) => {
+            const start = now + idx * 0.085;
+            const osc = ctx.createOscillator();
+            const overtone = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const overGain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.03, start + 0.04);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.19, start + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.14);
+
+            overGain.gain.setValueAtTime(0.001, start);
+            overGain.gain.linearRampToValueAtTime(0.045, start + 0.01);
+            overGain.gain.exponentialRampToValueAtTime(0.0005, start + 0.09);
+
+            osc.connect(gain);
+            overtone.connect(overGain);
+            gain.connect(ctx.destination);
+            overGain.connect(ctx.destination);
+
+            osc.start(start);
+            overtone.start(start);
+            osc.stop(start + 0.15);
+            overtone.stop(start + 0.11);
+          });
+        }
+        else if (currentSoundPreset === 'funpop') {
+          // ✨ Fun Pop & Spark: Bouncy animated bubble pop + tiny bright sparkle
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          if (direction === 'next') {
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.07);
+          } else {
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(280, now + 0.07);
+          }
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+
+          if (direction === 'next') {
+            const spark = ctx.createOscillator();
+            const sGain = ctx.createGain();
+            spark.type = 'triangle';
+            spark.frequency.setValueAtTime(1174.66, now + 0.065);
+            sGain.gain.setValueAtTime(0.001, now + 0.065);
+            sGain.gain.linearRampToValueAtTime(0.11, now + 0.075);
+            sGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+            spark.connect(sGain);
+            sGain.connect(ctx.destination);
+            spark.start(now + 0.065);
+            spark.stop(now + 0.23);
+          }
+        }
+        else if (currentSoundPreset === 'swoosh') {
           // 1. Classic Keynote Swoosh: Pure silky aerodynamic air rush (low-passed, smooth)
           const bufferSize = Math.floor(ctx.sampleRate * 0.18);
           const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);

@@ -2654,9 +2654,9 @@
     // PRELOADED EDUCATIONAL PROJECTS
     let defaultProjects = [
       {
-        id: "proj_eee_equivalent_resistance",
-        title: "⚡ EEE জব সলিউশন: ইকুইভ্যালেন্ট রেজিস্ট্যান্স (NWPGCL-15, DPDC-14, PGCB-15)",
-        category: "EEE সার্কিট ক্লাস",
+        id: "proj_eee_nwpgcl15",
+        title: "⚡ NWPGCL-15: তুল্য রোধ সমাধান (R_ab = 12 Ω • স্লো-মোশন অ্যানিমেটেড)",
+        category: "EEE সার্কিট • NWPGCL-15",
         scenes: [
           {
             title: "প্রবলেম ১ (NWPGCL-15): মূল সার্কিট ও নোড পরিচিতি",
@@ -2789,6 +2789,13 @@
               `;
             }
           },
+        ]
+      },
+      {
+        id: "proj_eee_dpdc14",
+        title: "⚡ DPDC-14: তুল্য রোধ ও লাইভ কারেন্ট ফ্লো (12.5 Ω | 3.2 A)",
+        category: "EEE সার্কিট • DPDC-14",
+        scenes: [
           {
             title: "প্রবলেম ২ (DPDC-14): মূল প্রশ্ন ও সার্কিট পরিচিতি",
             morphGroup: "dpdc14",
@@ -3003,6 +3010,13 @@
               </div>
             `
           },
+        ]
+      },
+      {
+        id: "proj_eee_pgcb15",
+        title: "⚡ PGCB-15: ক্রস-ওয়্যার সার্কিট সমাধান (R_eq = 11.2 Ω)",
+        category: "EEE সার্কিট • PGCB-15",
+        scenes: [
           {
             title: "প্রবলেম ৩ (PGCB-15): মূল ক্রস-ওয়্যার সার্কিট পরিচিতি",
             morphGroup: "pgcb15",
@@ -3522,7 +3536,7 @@
     ];
 
     // Auto version refresh to load latest projects including EEE Circuit Masterclass
-    const STUDIO_STORAGE_VERSION = 'v6.1_clean_slow_current_labels';
+    const STUDIO_STORAGE_VERSION = 'v6.2_separate_eee_projects';
     if (localStorage.getItem('abm_studio_ver') !== STUDIO_STORAGE_VERSION) {
       localStorage.removeItem('abm_studio_projects');
       localStorage.setItem('abm_studio_ver', STUDIO_STORAGE_VERSION);
